@@ -20,6 +20,7 @@ import { clientIp } from '../client-ip.mjs';
 import { notifyOrder } from './notify.mjs';
 import { applyFulfil, applyClaim, addRefund, refundedOf, stageOf, fulfilNow, customerView, shipSettings, saveShipSettings, saveSettleSettings, settleSettings, settlement, tplItemName, courierName, trackUrl, claimLabel, claimOpen, refundSuggest, FulfilError, COURIERS, CLAIM_TYPE, shipDue, isLate, dueLabel, customerClaim } from './fulfil.mjs';
 import { notifyClaim } from './notify.mjs';
+import { trackOne, CARRIER, STATE_KO } from './track.mjs';   // 택배 배송 조회(배송 완료 자동 반영)
 import { orderSource, srcText } from '../admin/stats.mjs';   // 결제 유입 경로(주문서가 보낸 '들어온 곳'을 방문 집계와 같은 묶음으로)
 import * as MEMBER from '../member/store.mjs';   // 홈페이지 회원·적립금(주문에 회원 표시, 적립금 사용·적립·회수)   // 손님이 직접 한 취소·반품·교환 요청을 텔레그램으로
 import { sendSms, msgSettings, saveMsgSettings, smsStatus, orderVars, fill, MSG_EVENTS } from './sms.mjs';   // 손님 안내 문자(솔라피)   // 배송·취소·반품·교환·환불·정산   // 결제 완료·확인 필요 주문 텔레그램 알림(기다리지 않음, 실패는 로그만)
@@ -594,6 +595,7 @@ export function listOrders({ all = false, from = '', to = '' } = {}) {
         items: o.items.map(x => `${x.name}${x.opt ? ` (${x.opt})` : ''} × ${x.qty}`), qty: o.items.reduce((a, x) => a + x.qty, 0), receiver: o.receiver.name, tel: o.receiver.tel, zip: o.receiver.zip,
         addr: `${o.receiver.addr1} ${o.receiver.addr2}`.trim(), memo: o.receiver.memo || '', jeju: !!o.receiver.jeju, fail: (o.fail || {}).msg || (abandoned(o) ? '결제창에서 결제를 끝내지 않았습니다(창을 닫았거나 인증을 중단함)' : ''),
         fulfil: f.status, shippedAt: f.shippedAt || '', courier: f.invoice ? courierName(f.courier) : '', invoice: f.invoice || '', track: f.invoice ? trackUrl(f.courier, f.invoice) : '',
+        confirm: !!f.confirm && !claimOpen(c), trace: o.trace && o.trace.invoice === f.invoice ? { ...o.trace, label: STATE_KO[o.trace.state] || '' } : null, autoTrack: !!(f.invoice && CARRIER[f.courier]),
         stage: st.key, stageName: st.label, stageTone: st.tone, refunded: refundedOf(o), memo2: o.adminMemo || '',
         due: o.paidAt ? shipDue(o, cfg, hol) : '', late: isLate(o, cfg, hol),
         claim: c ? { type: c.type, status: c.status, open: claimOpen(c), label: claimLabel(c), byCustomer: c.by === 'customer' } : null };
@@ -603,17 +605,60 @@ export function listOrders({ all = false, from = '', to = '' } = {}) {
 export const todoCount = () => { const cfg = shipSettings(DIR()); return allOrders().filter(o => o.status === 'paid' && ['new', 'prep'].includes(fulfilNow(o, cfg).status) && !claimOpen(o.claim)).length; };
 // 어드민 홈 '처리할 일': 날짜와 상관없이 지금 손이 가야 하는 주문 수
 export function taskCounts() {
-  const cfg = shipSettings(DIR()), hol = holidays(), t = { new: 0, prep: 0, late: 0, claim: 0, claimCustomer: 0, check: 0, failed: 0 }, day = Date.now() - 864e5;
+  const cfg = shipSettings(DIR()), hol = holidays(), t = { new: 0, prep: 0, late: 0, claim: 0, claimCustomer: 0, check: 0, failed: 0, confirm: 0 }, day = Date.now() - 864e5;
   for (const o of allOrders()) {
     if (o.status === 'check') t.check++;
     if (failStage(o) === 'approval' && Date.parse(o.createdAt) > day) t.failed++;   // 최근 24시간 카드 승인 안 된 결제(손님에게 연락할 수 있게)
     if (o.status !== 'paid') continue;
     if (claimOpen(o.claim)) { t.claim++; if (o.claim.by === 'customer' && o.claim.status === 'requested') t.claimCustomer++; continue; }
-    const f = fulfilNow(o, cfg).status;
+    const fn = fulfilNow(o, cfg), f = fn.status;
     if (f === 'new') t.new++; else if (f === 'prep') t.prep++;
+    if (fn.confirm) t.confirm++;   // 송장 입력 뒤 N일이 지났는데 택배 조회로 배송 완료가 확인되지 않은 주문
     if (isLate(o, cfg, hol)) t.late++;
   }
   return t;
+}
+
+// ───────── 택배 배송 조회 → 배송 완료 자동 반영(2026-11-30)
+//   대상: 결제 완료 · 배송 중(저장된 상태) · 송장번호 있음 · 자동 조회 되는 택배사 · 송장 입력 30일 안.
+//   주문마다 3시간에 한 번(배달 출발이면 1시간), 서버가 1시간마다 돌린다(tools/serve.mjs). 어드민 '지금 배송 조회'는 force.
+//   배달 완료면 배송 완료로 저장(배송 완료 시각 = 택배사 배달 시각), 처리 기록·배송 완료 문자(켜져 있으면). 조회가 안 되면 단계는 그대로 두고 기록만.
+const TRACK_EVERY = 3 * 3600e3, TRACK_SOON = 3600e3, TRACK_WINDOW = 30 * 864e5;
+let TRACKING = false, LAST_TRACK = null;
+export const trackStatus = () => LAST_TRACK;
+export async function trackSweep({ force = false, fetchImpl, pause = 300 } = {}) {
+  if (TRACKING) return { busy: true };
+  TRACKING = true;
+  const out = { at: new Date().toISOString(), checked: 0, delivered: 0, errors: 0, none: 0, list: [] };
+  try {
+    for (const o0 of allOrders()) {
+      const f0 = o0.fulfil || {}, now = Date.now();
+      if (o0.status !== 'paid' || f0.status !== 'shipped' || !f0.invoice || !CARRIER[f0.courier]) continue;
+      const sAt = Date.parse(f0.shippedAt || f0.at || '');
+      if (!(now - sAt < TRACK_WINDOW)) continue;
+      const tr = o0.trace || {};
+      if (!force && tr.at && tr.invoice === f0.invoice && now - Date.parse(tr.at) < (tr.state === 'out_for_delivery' ? TRACK_SOON : TRACK_EVERY)) continue;
+      const r = await trackOne(f0.courier, f0.invoice, fetchImpl ? { fetchImpl } : {});
+      out.checked++;
+      const o = load(o0.moid), f = (o && o.fulfil) || {};
+      if (!o || o.status !== 'paid' || f.status !== 'shipped' || f.invoice !== f0.invoice) continue;   // 조회하는 사이 바뀐 주문
+      o.trace = { at: new Date().toISOString(), invoice: f.invoice, state: r.state, text: r.text || '', last: r.last || '', lastAt: r.lastAt || '', err: r.ok ? '' : (r.error || '조회 실패'), fails: r.ok ? 0 : ((o.trace || {}).fails || 0) + 1 };
+      if (!r.ok) out.errors++; else if (r.state === 'none') out.none++;
+      if (r.ok && r.state === 'delivered') {
+        const before = { ...f };
+        try {
+          hist(o, '배송', applyFulfil(o, { status: 'delivered' }, { id: 'auto', name: `택배 조회 자동 — ${courierName(f.courier)} ${r.text || '배달 완료'}${r.last ? ` · ${r.last}` : ''}` }));
+          const da = Date.parse(r.deliveredAt);
+          if (Number.isFinite(da) && da <= Date.now() && da >= sAt) o.fulfil.deliveredAt = new Date(da).toISOString();
+          save(o); afterFulfil(o, before); out.delivered++; out.list.push(o.moid);
+        } catch (e) { if (!(e instanceof FulfilError)) throw e; o.trace.err = e.message; save(o); }
+      } else save(o);
+      if (pause) await new Promise(res => setTimeout(res, pause));
+    }
+  } finally { TRACKING = false; }
+  LAST_TRACK = out;
+  if (out.checked) log('track', `조회 ${out.checked} · 배송 완료 ${out.delivered} · 조회 실패 ${out.errors}`);
+  return out;
 }
 // 구매평 쓰기용 구매 확인(tools/reviews/api.mjs): 조회 주소(o·t) 또는 주문번호+휴대폰. 보낸 뒤(배송 중·배송 완료)부터 쓸 수 있다
 export function reviewOrder({ o, t, no, tel } = {}) {
@@ -704,6 +749,7 @@ export function getOrderAdmin(id) {
   return { ...rest, statusName: LABEL[o.status] || o.status, stage: stageOf(o, cfg), fulfilNow: f, refunded: refundedOf(o), remain: o.amount - refundedOf(o),
     due: o.paidAt ? dueLabel(shipDue(o, cfg, holidays())) : '', late: isLate(o, cfg, holidays()),
     track: f.invoice ? trackUrl(f.courier, f.invoice) : '', courierName: f.invoice ? courierName(f.courier) : '',
+    autoTrack: !!(f.invoice && CARRIER[f.courier]), traceLabel: o.trace && o.trace.invoice === f.invoice ? STATE_KO[o.trace.state] || '' : '',
     claimView: c ? { ...c, label: claimLabel(c), open: claimOpen(c), typeName: CLAIM_TYPE[c.type],
       pickupTrack: c.pickup && c.pickup.invoice ? trackUrl(c.pickup.courier, c.pickup.invoice) : '', pickupName: c.pickup ? courierName(c.pickup.courier) : '',
       resendTrack: c.resend ? trackUrl(c.resend.courier, c.resend.invoice) : '', resendName: c.resend ? courierName(c.resend.courier) : '' } : null,

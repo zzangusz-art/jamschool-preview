@@ -552,12 +552,14 @@ route('GET', '/api/admin/payments', 'client', async ({ query, user }) => {
   const owner = user.role === 'owner', st = PAY.adminStatus(), cfg = PAY.shipCfg();
   const base = { enabled: st.enabled, canCancel: canRefund(user), canRefund: canRefund(user), orders: PAY.listOrders({ all: query.get('all') === '1', from: query.get('from') || '', to: query.get('to') || '' }), todo: PAY.todoCount(),
     formats: Object.entries(SHIP_FORMATS).map(([k, f]) => [k, f.label]), since: ordersSince(), couriers: COURIER_LIST(), courier: cfg.courier, autoDays: cfg.autoDeliverDays, shipReady: !!(cfg.from.addr1 && cfg.from.tel),
-    tasks: { ...PAY.taskCounts(), rvPending: RVSITE.counts().pending || 0 }, sms: PAY.msgCfg().status.ready };
+    tasks: { ...PAY.taskCounts(), rvPending: RVSITE.counts().pending || 0 }, sms: PAY.msgCfg().status.ready, trackLast: PAY.trackStatus() };
   return owner ? { ...st, ...base, notify: NOTIFY.notifyStatus() } : base;
 });
 // 고른 결제 완료 주문: 배송 단계 한꺼번에(발주 확인·발송 처리·배송 완료·신규로) / 택배사·3PL 엑셀 / 송장 일괄 입력
 route('POST', '/api/admin/payments-ship', 'client', async ({ data, user }) => PAY.shipMany(data.moids, ['new', 'prep', 'shipped', 'delivered'].includes(data.status) ? data.status : 'shipped', user));
 route('POST', '/api/admin/payments-invoices', 'client', async ({ data, user }) => PAY.invoiceMany(data.text, String(data.courier || ''), user));
+// 지금 배송 조회(배송 중 주문 모두 택배사에 다시 물어봄 — 배달 완료면 배송 완료로 저장)
+route('POST', '/api/admin/payments-track', 'client', async () => { const r = await PAY.trackSweep({ force: true }); if (r.busy) throw new HttpError(409, '배송 조회가 이미 진행 중입니다. 잠시 뒤 다시 눌러 주세요'); return r; });
 route('POST', '/api/admin/payments-export', 'client', async ({ data, user }) => {
   const orders = PAY.ordersForExport(data.moids), f = shipExport(orders, String(data.format || ''), PAY.exportCtx());
   console.log(`[admin] 발송 엑셀 ${user.id} ${data.format} ${orders.length}건`);

@@ -205,8 +205,8 @@
         <div class="kpi"><span>최근 7일 방문자</span><b>${num(u7)}명</b><small>${delta(u7, up7)} 직전 7일 ${num(up7)}명</small></div>
         <div class="kpi"><span>오늘 결제</span><b>${num(paidToday.length)}건</b><small>${won(paidToday.reduce((a, o) => a + o.amount, 0))}</small></div>
         <div class="kpi"><span>발송 전 주문</span><b>${num(p ? p.todo : 0)}건</b><small>${p && p.todo ? '<a href="#/payments" id="go-todo">보낼 주문 보기 →</a>' : '보낼 주문 없음'}</small></div></div>
-      ${p && p.tasks ? (() => { const t = p.tasks, items = [['todo', '신규 주문(발주 확인 전)', t.new], ['todo', '상품 준비 중(송장 입력 전)', t.prep], ['late', '출고 지연', t.late], ['claim', '취소·반품·교환 처리 중', t.claim], ['claim', '손님 새 요청', t.claimCustomer], ['issue', '결제 확인 필요', t.check], ['failed', '결제 실패(최근 24시간, 카드 승인 안 됨)', t.failed], ['rv', '승인 대기 구매평', t.rvPending]].filter(x => x[2]);
-        return `<div class="card todo-card"><h2>처리할 일</h2>${items.length ? `<div class="todo-list">${items.map(([st, label, n]) => `<a href="#/payments" data-go="${st}" class="${st === 'late' || label === '손님 새 요청' || st === 'issue' ? 'warn' : ''}"><span>${h(label)}</span><b>${num(n)}건</b></a>`).join('')}</div>` : '<p class="help">지금 처리할 주문이 없습니다.</p>'}</div>`; })() : ''}
+      ${p && p.tasks ? (() => { const t = p.tasks, items = [['todo', '신규 주문(발주 확인 전)', t.new], ['todo', '상품 준비 중(송장 입력 전)', t.prep], ['late', '출고 지연', t.late], ['claim', '취소·반품·교환 처리 중', t.claim], ['claim', '손님 새 요청', t.claimCustomer], ['issue', '결제 확인 필요', t.check], ['confirm', '배송 완료 확인(송장 입력 뒤 오래됨)', t.confirm], ['failed', '결제 실패(최근 24시간, 카드 승인 안 됨)', t.failed], ['rv', '승인 대기 구매평', t.rvPending]].filter(x => x[2]);
+        return `<div class="card todo-card"><h2>처리할 일</h2>${items.length ? `<div class="todo-list">${items.map(([st, label, n]) => `<a href="#/payments" data-go="${st}" class="${st === 'late' || label === '손님 새 요청' || st === 'issue' || st === 'confirm' ? 'warn' : ''}"><span>${h(label)}</span><b>${num(n)}건</b></a>`).join('')}</div>` : '<p class="help">지금 처리할 주문이 없습니다.</p>'}</div>`; })() : ''}
       <div class="cols"><div class="card"><div class="ch"><div><h2>방문자</h2><p class="h-sub">최근 14일 · 마우스를 올리면 그날 숫자</p></div><a class="btn sm" href="#/traffic/30">자세히</a></div><div class="lcbox" id="d-visit">${s ? '' : empty('방문 기록을 불러오지 못했습니다.')}</div></div>
         <div class="card"><div class="ch"><div><h2>결제 금액</h2><p class="h-sub">최근 14일 결제 완료(취소 제외) · 14일 합계 ${won(paySum.reduce((a, b) => a + b, 0))}</p></div><a class="btn sm" href="#/payments">자세히</a></div><div class="lcbox" id="d-pay"></div></div></div>
       <div class="cols"><div class="card"><div class="ch"><div><h2>최근 결제 주문</h2><p class="h-sub">최근 14일 중 최신 5건</p></div><a class="btn sm" href="#/payments">결제 주문</a></div>
@@ -500,7 +500,7 @@
   const PAYF = { range: '30', from: '', to: '', st: 'paid' };
   const RANGES = [['0', '오늘'], ['1', '어제'], ['7', '최근 7일'], ['30', '최근 30일'], ['all', '전체 기간'], ['pick', '날짜 고르기']];
   const mdK = s => s ? `${+s.slice(5, 7)}월 ${+s.slice(8, 10)}일` : '';
-  const OST = [['todo', '발송 전'], ['late', '출고 지연'], ['ship', '배송 중'], ['done', '배송 완료'], ['claim', '취소·반품·교환'], ['refund', '환불'], ['paid', '결제 완료 전체'], ['issue', '확인 필요·결제 취소'], ['failed', '결제 실패'], ['tries', '결제 시도 전체']];
+  const OST = [['todo', '발송 전'], ['late', '출고 지연'], ['ship', '배송 중'], ['confirm', '배송 완료 확인'], ['done', '배송 완료'], ['claim', '취소·반품·교환'], ['refund', '환불'], ['paid', '결제 완료 전체'], ['issue', '확인 필요·결제 취소'], ['failed', '결제 실패'], ['tries', '결제 시도 전체']];
   // 결제 실패 종류: approval = 카드 인증 뒤 승인 거절, auth = 결제창에서 취소·인증 실패, abandon = 결제창을 닫음(1시간 넘게 결과 없음)
   const FST = { approval: '카드 승인 안 됨', auth: '결제창에서 취소·인증 실패', abandon: '결제창 닫음' };
   const kToday = (back = 0) => new Date(Date.now() + 9 * 3600e3 - back * 864e5).toISOString().slice(0, 10);
@@ -510,7 +510,13 @@
   const open = o => !!(o.claim && o.claim.open);
   const stOk = (o, st) => st === 'todo' ? o.status === 'paid' && ['new', 'prep'].includes(o.fulfil) && !open(o) : st === 'ship' ? o.status === 'paid' && o.fulfil === 'shipped' && !open(o)
     : st === 'done' ? o.status === 'paid' && o.fulfil === 'delivered' && !open(o) : st === 'claim' ? !!o.claim || o.status === 'cancelled' || o.refunded > 0 : st === 'refund' ? o.refunded > 0 : st === 'paid' ? o.status === 'paid'
-    : st === 'late' ? !!o.late : st === 'issue' ? ['check', 'cancelled', 'approving'].includes(o.status) : st === 'failed' ? !!o.failStage : true;
+    : st === 'late' ? !!o.late : st === 'issue' ? ['check', 'cancelled', 'approving'].includes(o.status) : st === 'failed' ? !!o.failStage
+    : st === 'confirm' ? o.status === 'paid' && !!o.confirm : true;
+  // 택배 조회 한 줄(배송 중 주문): 마지막 조회 결과·시각, 조회 실패, 자동 조회가 안 되는 택배사
+  const traceTxt = o => !o.invoice || o.fulfil !== 'shipped' ? '' : !o.autoTrack ? '택배 조회 자동 안 됨(이 택배사) — 배송되면 직접 배송 완료로 바꿔 주세요'
+    : !o.trace ? '택배 조회 전 — 한 시간 안에 자동으로 조회합니다'
+    : `택배 조회 ${o.trace.err ? `실패(${o.trace.err})` : `${o.trace.label || o.trace.text}${o.trace.last ? ` · ${o.trace.last}` : ''}`} · ${dt(o.trace.at)} 조회`;
+  const daysSince = s => s ? Math.floor((Date.now() - Date.parse(s)) / 864e5) : 0;
   // 서버가 준 엑셀 파일을 내려받기(이름은 Content-Disposition 의 filename*)
   async function download(url, data) {
     const res = await fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'X-Jam-Admin': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -560,20 +566,24 @@
           <p class="o-to"><b>${h(o.receiver)}</b> · ${h(telFmt(o.tel))} · (${h(o.zip)}) ${h(o.addr)}${o.jeju ? ' · <b class="o-warn">제주·도서산간</b>' : ''}</p>
           ${o.memo ? `<p class="o-memo">배송 메모: ${h(o.memo)}</p>` : ''}${o.memo2 ? `<p class="o-memo o-admin">관리자 메모: ${h(o.memo2)}</p>` : ''}${o.fail && o.status !== 'paid' ? `<p class="o-memo">${o.failStage ? `<b class="${o.failStage === 'approval' ? 'o-warn' : ''}">${h(FST[o.failStage] || '결제 안 됨')}</b> · ` : ''}${h(o.fail)}</p>` : ''}
           ${o.failStage ? `<p class="o-memo">주문자 ${h(o.buyer || o.receiver)}${o.member ? ` · 회원 ${h(o.member)}` : ' · 비회원'} — 돈은 빠져나가지 않았습니다${o.failStage === 'approval' ? '. 필요하면 손님께 연락해 다른 카드·네이버페이·카카오페이를 안내하세요' : ''}</p>` : ''}
-          ${o.late ? `<p class="o-memo"><b class="o-warn">출고 지연</b> 출고 예정일(${h(mdK(o.due))})이 지났습니다</p>` : o.status === 'paid' && ['new', 'prep'].includes(o.fulfil) && o.due ? `<p class="o-memo">출고 예정 ${h(mdK(o.due))}</p>` : ''}${o.claim && o.claim.byCustomer && o.claim.open ? '<p class="o-memo"><b class="o-warn">손님이 직접 요청</b></p>' : ''}
+          ${o.late ? `<p class="o-memo"><b class="o-warn">출고 지연</b> 출고 예정일(${h(mdK(o.due))})이 지났습니다</p>` : o.status === 'paid' && ['new', 'prep'].includes(o.fulfil) && o.due ? `<p class="o-memo">출고 예정 ${h(mdK(o.due))}</p>` : ''}
+          ${o.status === 'paid' && traceTxt(o) ? `<p class="o-memo">${h(traceTxt(o))}</p>` : ''}
+          ${o.status === 'paid' && o.confirm ? `<p class="o-memo"><b class="o-warn">송장 입력 뒤 ${daysSince(o.shippedAt)}일 — 배송 완료 확인 필요</b> 택배 조회(송장 링크)로 배달됐는지 보고 처리해 주세요 <button class="btn sm" type="button" data-dlv="${h(o.moid)}">배송 완료 처리</button></p>` : ''}${o.claim && o.claim.byCustomer && o.claim.open ? '<p class="o-memo"><b class="o-warn">손님이 직접 요청</b></p>' : ''}
           ${o.src && o.src.last ? `<p class="o-memo o-src">유입 <b>${h(srcLabel(o.src.last))}</b> · ${o.src.visits > 1 ? `${num(o.src.visits)}번째 방문` : '첫 방문'}${o.device ? ` · ${h(o.device)}` : ''}</p>` : ''}
           <p class="o-id">${h(o.moid)} · ${h(o.payLabel || '')}</p></div>
         <div class="o-side"><b>${won(o.amount)}</b><span class="tag ${PST[o.status] || ''}">${h(o.statusName)}</span>${o.stageName ? `<span class="tag ${h(o.stageTone || '')}">${h(o.stageName)}</span>` : ''}${o.invoice ? `<a class="o-inv" href="${h(o.track)}" target="_blank" rel="noopener">${h(o.courier)} ${h(o.invoice)} ↗</a>` : ''}<a class="btn sm" href="#/payments/${h(o.moid)}">자세히</a></div></div>`;
     v.innerHTML = `${ownerBox}${d.shipReady ? '' : '<div class="box info"><b>배송 설정이 비어 있습니다.</b> <a href="#/shipset">배송 설정</a>에서 발송지·회수지 주소와 기본 택배사를 넣어 주세요(택배 엑셀·반품 안내에 쓰입니다).</div>'}${FLOW(d.autoDays)}
       <div class="card ofbar"><div class="seg wrap" role="group" aria-label="기간">${RANGES.map(([k, t]) => `<a href="#" data-range="${k}" class="${PAYF.range === k ? 'on' : ''}">${t}</a>`).join('')}</div>
         <div class="ofpick" ${PAYF.range === 'pick' ? '' : 'hidden'}><input type="date" id="of-from" value="${h(PAYF.from)}" aria-label="시작 날짜"> ~ <input type="date" id="of-to" value="${h(PAYF.to)}" aria-label="끝 날짜"><button class="btn sm" type="button" id="of-go">보기</button></div>
-        <div class="seg wrap" role="group" aria-label="상태">${OST.map(([k, t]) => `<a href="#" data-st="${k}" class="${PAYF.st === k ? 'on' : ''}">${t}${k === 'late' && d.tasks && d.tasks.late ? ` <b class="o-warn">${d.tasks.late}</b>` : k === 'claim' && d.tasks && d.tasks.claim ? ` <b class="o-warn">${d.tasks.claim}</b>` : k === 'failed' && failIn.length ? ` <b class="o-warn">${failIn.length}</b>` : ''}</a>`).join('')}</div>
+        <div class="seg wrap" role="group" aria-label="상태">${OST.map(([k, t]) => `<a href="#" data-st="${k}" class="${PAYF.st === k ? 'on' : ''}">${t}${k === 'late' && d.tasks && d.tasks.late ? ` <b class="o-warn">${d.tasks.late}</b>` : k === 'claim' && d.tasks && d.tasks.claim ? ` <b class="o-warn">${d.tasks.claim}</b>` : k === 'failed' && failIn.length ? ` <b class="o-warn">${failIn.length}</b>` : k === 'confirm' && d.tasks && d.tasks.confirm ? ` <b class="o-warn">${d.tasks.confirm}</b>` : ''}</a>`).join('')}</div>
         <input type="search" id="o-q" class="o-q" placeholder="주문번호·이름·전화·송장·상품 찾기" aria-label="주문 찾기"></div>
       <div class="kpis"><div class="kpi"><span>결제 완료</span>${kpiN('paid', '결제 완료', paidIn.length)}<small>${won(paidIn.reduce((a, o) => a + o.amount, 0))}</small></div>
         <div class="kpi"><span>발송 전</span>${kpiN('todo', '발송 전', todoIn.length)}<small>${d.tasks && d.tasks.late ? `<b class="o-warn">출고 지연 ${num(d.tasks.late)}건</b> · ` : ''}${d.todo !== todoIn.length ? `기간 밖까지 모두 ${num(d.todo)}건 · <a href="#" id="all-todo">모두 보기</a>` : '이 기간 기준'}</small></div>
         <div class="kpi"><span>배송 중</span>${kpiN('ship', '배송 중', shipIn.length)}<small>${h(from ? (from === to ? dayLabel(from) : `${from} ~ ${to || '오늘'}`) : '전체 기간')}</small></div>
         <div class="kpi"><span>취소·반품·교환</span>${kpiN('claim', '취소·반품·교환', claimIn.length)}<small>${d.tasks && d.tasks.claimCustomer ? `<b class="o-warn">손님 새 요청 ${num(d.tasks.claimCustomer)}건</b> · ` : ''}${claimOpenIn.length ? `<b class="o-warn">처리 중 ${num(claimOpenIn.length)}건</b>` : '처리 중인 요청 없음'}${claimIn.length > claimOpenIn.length ? ` · 끝난 것 ${num(claimIn.length - claimOpenIn.length)}건` : ''}</small></div></div>
       ${failIn.length && PAYF.st !== 'failed' ? `<p class="help">이 기간 결제가 안 된 시도 ${num(failIn.length)}건${failCard.length ? `(카드 승인 안 됨 <b class="o-warn">${num(failCard.length)}건</b>)` : ''} — <a href="#" data-st="failed">결제 실패 보기</a></p>` : ''}
+      ${d.tasks && d.tasks.confirm && PAYF.st !== 'confirm' ? `<div class="box warn"><b>배송 완료 확인 ${num(d.tasks.confirm)}건</b> 송장을 넣은 지 ${num(d.autoDays)}일이 지났는데 택배 조회로 배송 완료가 확인되지 않았습니다. 송장 링크로 배달됐는지 보고 '배송 완료 처리'를 눌러 주세요(여러 건은 고른 뒤 아래 '배송 완료'). <a href="#" id="go-confirm">확인할 주문 보기 →</a></div>` : ''}
+      <p class="help">택배 조회: 배송 중인 주문을 한 시간마다 택배사에 물어 배달 완료면 자동으로 배송 완료 처리합니다${d.trackLast ? ` · 마지막 ${h(dt(d.trackLast.at))} — 조회 ${num(d.trackLast.checked)}건, 배송 완료 ${num(d.trackLast.delivered)}건${d.trackLast.errors ? `, 조회 실패 ${num(d.trackLast.errors)}건` : ''}` : ''} <button class="btn sm" type="button" id="trk-now">지금 배송 조회</button></p>
       ${d.sms ? '' : '<p class="help">손님 안내 문자(결제 완료·발송·환불)가 아직 연결되지 않았습니다 — <a href="#/shipset">배송 설정 › 손님 안내 문자</a></p>'}
       <div class="obar"><label class="chk"><input type="checkbox" id="o-all"> 보이는 결제 완료 주문 모두 고르기</label><span class="o-n" id="o-n">0건 고름</span>
         <select id="o-fmt" aria-label="엑셀 양식">${(d.formats || []).map(([k, t]) => `<option value="${h(k)}">${h(t)}</option>`).join('')}</select>
@@ -597,6 +607,18 @@
     // 기간·상태
     v.querySelectorAll('[data-range]').forEach(a => a.onclick = e => { e.preventDefault(); PAYF.range = a.dataset.range; if (PAYF.range === 'pick') { if (!PAYF.from) { PAYF.from = kToday(6); PAYF.to = kToday(); } } payments(); });
     v.querySelectorAll('[data-st]').forEach(a => a.onclick = e => { e.preventDefault(); PAYF.st = a.dataset.st; PAYF.jump = !!a.dataset.jump; payments(); });
+    // 배송 완료 확인: 기간과 상관없이 모두 보기 · 한 건 배송 완료 처리 · 지금 배송 조회
+    const gc = $('#go-confirm'); if (gc) gc.onclick = e => { e.preventDefault(); PAYF.range = 'all'; PAYF.st = 'confirm'; PAYF.jump = true; payments(); };
+    v.querySelectorAll('[data-dlv]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try { await api('POST', `/api/admin/payments/${encodeURIComponent(b.dataset.dlv)}/fulfil`, { status: 'delivered' }); toast('배송 완료로 바꿨습니다'); payments(); }
+      catch (e) { toast(e.message); b.disabled = false; }
+    });
+    const tn = $('#trk-now'); if (tn) tn.onclick = async () => {
+      tn.disabled = true; tn.textContent = '조회 중…';
+      try { const r = await api('POST', '/api/admin/payments-track', {}); toast(r.checked ? `택배 조회 ${r.checked}건 — 배송 완료 ${r.delivered}건${r.errors ? `, 조회 실패 ${r.errors}건` : ''}` : '조회할 배송 중 주문(자동 조회 되는 택배사)이 없습니다'); payments(); }
+      catch (e) { toast(e.message); tn.disabled = false; tn.textContent = '지금 배송 조회'; }
+    };
     // 숫자 칸에서 왔으면 그 탭의 주문 목록 첫 줄로(위에 붙는 선택 막대·휴대폰 머리 메뉴 높이만큼 띄움)
     if (PAYF.jump) {
       PAYF.jump = false;
@@ -679,7 +701,7 @@
   }
   // 주문 처리 흐름(결제 주문 목록 위 · 상세 안내)
   const FLOW = days => `<details class="flowbox"><summary>주문 처리 흐름 보기 — 배송·취소·반품·교환·환불</summary><div class="flow">
-      <div class="fl"><b>정상 배송</b><span>결제 완료</span><i>→</i><span>발주 확인<small>상품 준비 중</small></span><i>→</i><span>송장 입력<small>배송 중</small></span><i>→</i><span>배송 완료<small>${days ? `발송 ${days}일 뒤 자동` : '직접 누름'}</small></span></div>
+      <div class="fl"><b>정상 배송</b><span>결제 완료</span><i>→</i><span>발주 확인<small>상품 준비 중</small></span><i>→</i><span>송장 입력<small>배송 중</small></span><i>→</i><span>배송 완료<small>택배 조회로 자동${days ? ` · ${days}일 지나면 확인 알림` : ''}</small></span></div>
       <div class="fl"><b>발송 전 취소</b><span>취소 요청</span><i>→</i><span>전액 환불<small>결제 취소</small></span><i>→</i><span>취소 완료</span></div>
       <div class="fl"><b>반품</b><span>반품 요청<small>고객·판매자 사유</small></span><i>→</i><span>회수 접수<small>회수 송장</small></span><i>→</i><span>회수 완료<small>검수</small></span><i>→</i><span>환불<small>고객 사유면 왕복 배송비 차감</small></span><i>→</i><span>반품 완료</span></div>
       <div class="fl"><b>교환</b><span>교환 요청</span><i>→</i><span>회수 접수</span><i>→</i><span>회수 완료</span><i>→</i><span>재발송<small>새 송장</small></span><i>→</i><span>교환 완료</span></div>
@@ -707,6 +729,10 @@
         ${f.status !== 'new' ? `<button class="btn sm" data-ful="${f.status === 'prep' ? 'new' : 'prep'}">${f.status === 'prep' ? '신규로 되돌리기' : '상품 준비 중으로 되돌리기'}</button>` : ''}</div>` : '';
     const dueTxt = paid && ['new', 'prep'].includes(f.status) && o.due ? `<br>${o.late ? '<b class="o-warn">출고 지연</b> · ' : ''}${h(o.due)}` : '';
     const shipCard = `<div class="card"><h2>배송</h2><p class="h-sub">${stageTag} ${f.invoice ? link(o.track, `${o.courierName} ${f.invoice} 배송 조회`) : paid ? '송장 미입력' : ''}${dueTxt}</p>${dl([
+        ['택배 조회', f.invoice && f.status === 'shipped' ? (!o.autoTrack ? '자동 조회 안 됨(이 택배사) — 배송되면 직접 배송 완료' : !o.trace ? '조회 전 — 한 시간 안에 자동 조회'
+          : `${o.trace.err ? `<b class="o-warn">조회 실패</b> ${h(o.trace.err)}` : `<b>${h(o.traceLabel || o.trace.text)}</b>${o.trace.last ? ` · ${h(o.trace.last)}` : ''}${o.trace.lastAt ? ` (${h(dt(o.trace.lastAt))})` : ''}`} <small class="sub">${h(dt(o.trace.at))} 조회</small>`)
+          + (f.confirm ? `<br><b class="o-warn">송장 입력 뒤 ${d.autoDays || ''}일이 지났는데 배송 완료가 확인되지 않았습니다 — 배달됐으면 '배송 완료'를 눌러 주세요</b>` : '')
+          : f.status === 'delivered' && f.by === 'auto' ? `택배사 배달 완료로 자동 처리(${h(dt(f.deliveredAt))})` : ''],
         ['받는 분', h(rc.name)], ['연락처', h(telFmt(rc.tel))], ['주소', h(`(${rc.zip}) ${rc.addr1} ${rc.addr2}`)], ['배송 메모', h(rc.memo || '')],
         ['제주·도서산간', rc.jeju ? '<b>추가 배송비 안내 필요</b>' : ''], ['주문하는 분', h(`${by.name} · ${telFmt(by.tel)}${by.email ? ' · ' + by.email : ''}`)],
       ])}${shipForm}</div>`;
@@ -833,7 +859,7 @@
     v.innerHTML = `<div class="card"><h2>발송지(보내는 곳)</h2><p class="h-sub">택배 접수용 엑셀의 송하인으로 들어갑니다. 3PL 이 보내면 3PL 창고 주소를 넣어 주세요.</p>${addr('fr', c.from, '보내는 분')}</div>
       <div class="card"><h2>회수지(반품·교환 받는 곳)</h2><label class="chk"><input type="checkbox" id="rt-same" ${c.ret.same ? 'checked' : ''}> 발송지와 같음</label><div id="rt-box" ${c.ret.same ? 'hidden' : ''}>${addr('rt', c.ret, '받는 분')}</div><p class="help">반품·교환 요청을 받으면 주문 상세에 이 주소가 보입니다. 회수 택배 접수 때 쓰세요.</p></div>
       <div class="card"><h2>택배·출고</h2><div class="fgrid"><div><label for="s-cr">기본 택배사</label>${courierSel('s-cr', d.couriers, c.courier)}</div><div><label for="s-ct">신용(계약) 코드 <small>선택</small></label><input type="text" id="s-ct" value="${h(c.contract || '')}"></div><div><label for="s-co">당일 출고 마감</label><input type="time" id="s-co" value="${h(c.cutoff)}"></div></div>
-        <div class="fgrid"><div><label for="s-ad">발송 뒤 자동 배송 완료(일) <small>0 = 직접 누름</small></label><input type="number" id="s-ad" min="0" max="30" value="${c.autoDeliverDays}"></div></div></div>
+        <div class="fgrid"><div><label for="s-ad">배송 완료 확인 알림(송장 입력 뒤 일) <small>택배 조회로 배달 완료가 확인되면 자동 처리, 이 날이 지나도 안 되면 알림 · 0 = 알림 안 함</small></label><input type="number" id="s-ad" min="0" max="30" value="${c.autoDeliverDays}"></div></div></div>
       <div class="card"><h2>반품 배송비(고객 사유)</h2><p class="h-sub">반품 환불 때 자동으로 빼는 금액입니다. 판매자 사유(불량·오배송)면 빼지 않습니다.</p><div class="fgrid"><div><label for="rf-m">매트리스 왕복</label><input type="number" id="rf-m" value="${c.returnFee.mattress}"></div><div><label for="rf-o">그 밖의 상품 왕복</label><input type="number" id="rf-o" value="${c.returnFee.other}"></div><div><label for="rf-j">제주·도서산간 추가</label><input type="number" id="rf-j" value="${c.returnFee.jeju}"></div></div></div>
       <div class="card"><h2>3PL 발주서</h2><p class="h-sub">결제 주문 › 엑셀 '3PL 발주서'의 받는분·품목명 규칙입니다. 품목명 = 상품별 이름 + 두께형(cm)_사이즈 / 색상</p>
         <div class="fgrid"><div><label for="t-sf">받는분 뒤 판매처 표시</label><input type="text" id="t-sf" value="${h(c.tpl.suffix)}" placeholder="(공)"></div><div><label for="t-fr">운임구분</label><input type="text" id="t-fr" value="${h(c.tpl.fare)}"></div></div>

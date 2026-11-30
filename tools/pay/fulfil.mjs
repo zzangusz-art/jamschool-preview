@@ -49,12 +49,13 @@ export const claimLabel = c => c ? (CLAIM_STEP[c.type] || {})[c.status] || '' : 
 export const claimOpen = c => !!c && !['done', 'rejected'].includes(c.status);
 export const refundedOf = o => (o.refunds || []).reduce((a, r) => a + (r.amount || 0), 0) || (o.status === 'cancelled' && o.cancel && !(o.refunds || []).length ? o.amount : 0);
 
-// 발송 뒤 autoDeliverDays 일이 지나면 배송 완료로 본다(조회 API 없이 표시만, 저장은 하지 않음)
+// 지금 배송 단계. 배송 완료는 저장된 것만(택배 조회 자동 반영 — seedpay.mjs trackSweep, 또는 관리자가 누름).
+//   송장 입력(발송) 뒤 autoDeliverDays 일이 지나도 배송 중이면 confirm = true → 어드민 '배송 완료 확인' 알림(2026-11-30: 예전엔 이때 표시만 배송 완료로 바꿨음)
 export function fulfilNow(o, cfg = SHIP_DEFAULT) {
-  const f = { ...(o.fulfil || {}) }; let st = f.status || 'new', auto = false;
+  const f = { ...(o.fulfil || {}) }, st = f.status || 'new';
   if (st === 'shipped' && !f.shippedAt && f.at) f.shippedAt = f.at;   // 예전 '발송 처리'(송장 없이 상태만) 주문
-  if (st === 'shipped' && cfg.autoDeliverDays > 0 && f.shippedAt && Date.now() - Date.parse(f.shippedAt) > cfg.autoDeliverDays * 864e5) { st = 'delivered'; auto = true; }
-  return { ...f, status: st, auto };
+  const confirm = st === 'shipped' && cfg.autoDeliverDays > 0 && !!f.shippedAt && Date.now() - Date.parse(f.shippedAt) > cfg.autoDeliverDays * 864e5;
+  return { ...f, status: st, auto: false, confirm };
 }
 // 목록·손님 화면에 보이는 한 단계(결제 상태 + 배송 + 클레임 + 환불)
 export function stageOf(o, cfg = SHIP_DEFAULT) {
@@ -188,7 +189,7 @@ export const SHIP_DEFAULT = {
   ret: { same: true, name: '잠스쿨 반품', tel: '', zip: '', addr1: '', addr2: '' },  // 회수지(반품·교환 상품 받는 곳)
   courier: 'logen', contract: '', cutoff: '13:00',                                  // 기본 택배사·신용 계약 코드·당일 출고 마감
   returnFee: { mattress: 36000, other: 6000, jeju: 7000 },                          // 고객 사유 반품 왕복 배송비(공식몰 안내 기준)
-  autoDeliverDays: 7,                                                               // 발송 뒤 이 날이 지나면 배송 완료로 보기(0 = 안 함)
+  autoDeliverDays: 7,                                                               // 송장 입력 뒤 이 날이 지나도 배송 완료가 아니면 '배송 완료 확인' 알림(0 = 안 함)
   tpl: { suffix: '(공)', fare: '1', names: { 29: '3단 매트리스', 30: '떡실신 매트리스', 39: '양면 매트리스', 40: '엄마품 토퍼', 36: '다리베개', 37: '경추베개', 38: '삼각등쿠션', 43: '정착베개', 44: '듀라론 쿨매트', 41: '하픽 손목보호대' } },
 };   // 환불(결제 취소)은 로그인한 관리자 모두(2026-11-19 요청) — 권한 설정 없음
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -212,7 +213,7 @@ export function saveShipSettings(dir, d, user) {
   if (d.contract != null) n.contract = line(d.contract, 30);
   if (d.cutoff != null) { const s = line(d.cutoff, 5); if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(s)) bad('출고 마감 시간은 13:00 형식'); n.cutoff = s; }
   if (d.returnFee) { const f = {}; for (const k of ['mattress', 'other', 'jeju']) { const v = toInt(d.returnFee[k]); if (!(v >= 0 && v <= 200000)) bad('반품 배송비를 확인해 주세요'); f[k] = v; } n.returnFee = f; }
-  if (d.autoDeliverDays != null) { const v = toInt(d.autoDeliverDays); if (!(v >= 0 && v <= 30)) bad('자동 배송 완료 날 수는 0~30'); n.autoDeliverDays = v; }
+  if (d.autoDeliverDays != null) { const v = toInt(d.autoDeliverDays); if (!(v >= 0 && v <= 30)) bad('배송 완료 확인 알림 날 수는 0~30'); n.autoDeliverDays = v; }
   if (d.tpl) {
     const names = {}; for (const [k, v] of Object.entries(d.tpl.names || {})) { if (/^\d{1,4}$/.test(k) && line(v, 40)) names[k] = line(v, 40); }
     n.tpl = { suffix: line(d.tpl.suffix, 12), fare: line(d.tpl.fare, 4) || '1', names: { ...cur.tpl.names, ...names } };
