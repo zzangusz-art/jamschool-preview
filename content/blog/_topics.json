@@ -1096,7 +1096,9 @@
     "angle": "폭신탄탄 양면 매트리스(상품 39): 고정 벨트 증정, 미끌림 방지 기능, 8cm, 109,000원. 「미끄럼 방지 매트리스」 글과 겹치지 않게 양면 제품 사용법 중심.",
     "category": "사용 팁",
     "product": 39,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-strap-belt",
+    "date": "2026-11-30"
   },
   {
     "id": "tencel-topper",
@@ -1109,7 +1111,9 @@
     "angle": "엄마품 메모리폼 토퍼(상품 40): 천연 텐셀 겉커버, 60kg 고밀도 메모리폼, 보관용 고리. 텐셀 일반 설명은 짧게, 수치 만들지 않음.",
     "category": "제품 이야기",
     "product": 40,
-    "status": "todo"
+    "status": "done",
+    "slug": "tencel-topper",
+    "date": "2026-11-30"
   },
   {
     "id": "firm-topper",
@@ -1122,7 +1126,9 @@
     "angle": "3단 12cm를 토퍼로 쓰는 구매평(soka****) 인용, 탄탄한 쪽과 폭신한 쪽(메모리폼 토퍼) 비교. 「탄탄한 매트리스」 글과 각도 다르게 토퍼 용도 중심.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "firm-topper",
+    "date": "2026-11-30"
   },
   {
     "id": "stone-bed-topper",
