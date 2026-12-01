@@ -1141,7 +1141,9 @@
     "angle": "열에 강한 소재 — 전기장판·돌침대·온열 제품과 함께 사용 가능(사실 목록). 온도 수치 만들지 않음. 「전기장판」 글과 겹치지 않게 돌침대 위 사용 중심.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "stone-bed-topper",
+    "date": "2026-12-01"
   },
   {
     "id": "soft-floor-mattress",
@@ -1154,7 +1156,9 @@
     "angle": "떡실신 매트리스(상품 30) 바닥용 12cm 사이즈표, 스트랩 부착, 64,000원, 세탁 주의. 「떡실신 매트리스」 글과 겹치지 않게 바닥용 옵션 중심.",
     "category": "구매 가이드",
     "product": 30,
-    "status": "todo"
+    "status": "done",
+    "slug": "soft-floor-mattress",
+    "date": "2026-12-01"
   },
   {
     "id": "two-mattress-together",
@@ -1167,7 +1171,9 @@
     "angle": "폭 조합: 슈퍼싱글 110+멀티싱글 75 등 합계 cm 계산(사실 폭만), wmk0*** 구매평 \"두개 깔고 자니 좋네요\" 인용. 미끄럼 방지 코팅.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "two-mattress-together",
+    "date": "2026-12-01"
   },
   {
     "id": "anti-slip-topper",
