@@ -1186,7 +1186,9 @@
     "angle": "3단 12cm를 침대 위 토퍼로 쓸 때 바닥면 미끄럼 방지 코팅. 「미끄럼 방지 매트리스」 글과 겹치지 않게 침대 위 토퍼 용도 중심. 짧은 구매평 '바닥에 미끄럼방지는 좋은데 같은 색상 그레이로 됐으면 좋았을듯요' 원문 인용 가능.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "anti-slip-topper",
+    "date": "2026-12-02"
   },
   {
     "id": "hygiene-mattress",
@@ -1199,7 +1201,9 @@
     "angle": "출고 전 기본 탈취→자연 건조→자외선 살균 소독 3단계, 4단계 유해물질 제거 공정, 지퍼 3개 커버 분리 세탁, 방수 속커버 권장. 세균 수치·효능 단정 금지.",
     "category": "제품 이야기",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "hygiene-mattress",
+    "date": "2026-12-02"
   },
   {
     "id": "mattress-sweat",
@@ -1212,7 +1216,9 @@
     "angle": "상세페이지 안내 문구 '성인은 자는 동안 땀을 약 250ml'(브랜드 안내로 표기), 방수 속커버 권장·이벤트 기간 씌워 발송, 겉커버 세탁법. 「방수커버」 글과 겹치지 않게 땀·얼룩 관리 중심.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-sweat",
+    "date": "2026-12-02"
   },
   {
     "id": "mattress-deodorizer",
