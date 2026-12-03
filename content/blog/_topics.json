@@ -1231,7 +1231,9 @@
     "angle": "섬유 탈취제(페브리즈 등) 사용 시 반품 어려움, 출고 전 3단계 탈취, 압축 개봉 후 환기·복원 약 2일. 「3단 접이식 매트리스 냄새」 글과 겹치지 않게 탈취제 사용 전 확인 중심. 제품명은 사실 목록 표기 그대로만.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-deodorizer",
+    "date": "2026-12-03"
   },
   {
     "id": "cover-dryer",
@@ -1244,7 +1246,9 @@
     "angle": "뜨거운 물·건조기는 수축 원인, 찬물 단독 세탁·중성세제·세탁망, 지퍼 3개로 세 칸 분리. 떡실신·쿨매트 제공고시 세탁 주의도 표로 비교. 「커버 분리 세탁」 글과 겹치지 않게 건조 단계 중심.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "cover-dryer",
+    "date": "2026-12-03"
   },
   {
     "id": "folding-mattress-noise",
@@ -1257,7 +1261,9 @@
     "angle": "hsk2*** 구매평 '밟으면 서걱거리는 소리가 처음엔 다소 거슬렸는데 적응되니 괜찮고' 원문 인용(허리 문장 제외), 원인 추정 금지, 단점형으로 솔직하게. 반품 조건 안내.",
     "category": "제품 이야기",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "folding-mattress-noise",
+    "date": "2026-12-03"
   },
   {
     "id": "quilted-cover",
