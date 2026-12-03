@@ -3,7 +3,7 @@
 //   GET  /api/reviews/img/<파일>                       손님이 올린 구매평 사진
 //   POST /api/reviews/verify { o,t | no,tel }          구매 확인(홈페이지 주문) → 쓸 수 있는 상품
 //   POST /api/reviews/write  { pid, stars, text, photos[], o,t | src,name }   구매평 쓰기(tools/reviews/site.mjs)
-//   한 상품의 목록 = 잠스쿨이 고른 BEST(어드민 '구매평' › BEST 구매평) → 홈페이지 손님 구매평(게시) → 네이버 스마트스토어 구매평(content/reviews, 숨긴 글 제외)
+//   한 상품의 목록 = 잠스쿨이 고른 BEST(어드민 '구매평' › BEST 구매평) → 홈페이지 손님 구매평(게시) → 네이버 스마트스토어 구매평(content/reviews + 어드민에서 올린 엑셀 + 어드민에서 직접 넣은 글, 추천순으로 섞음, 숨긴 글 제외)
 //   스마트스토어 파일은 tools/reviews/import-ss.py 가 추천순으로 저장한다. 고른 조건별 순서는 300개까지 기억하고, 글이 바뀌면 다시 만든다
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,13 +63,20 @@ function data(pid) {
     const extra = mineA.filter(no => !inRepo.has(no)).map(no => rec(AI[no]));
     if (extra.length || touched) ss = [...ss, ...extra].sort(recCmp);
   }
+  // 잠스쿨이 직접 넣은 글(site.mjs manualPublic): 추천순 자리에 섞는다. 같은 내용(앞 60자, 10자 이상)의 스마트스토어 글이 이미 있으면 그 글만 보인다
+  const dup = new Set(), MAN = SITE.manualPublic(pid);
+  if (MAN.length) {
+    const ssT = new Set(ss.map(x => norm(x.t)));
+    const man = MAN.filter(x => { const t = norm(x.t); if (t.length >= 10 && ssT.has(t)) { dup.add(x.n); return false; } return true; }).map(x => ({ ...x, k: topicsOf(pid, x.t) }));
+    if (man.length) ss = [...ss, ...man].sort(recCmp);
+  }
   const picks = (JAM.jam.REVIEWS || []).filter(r => String(r.pid) === String(pid) && r.text).map((r, i) => ({ n: `B${pid}-${i + 1}`, i: r.id || '', d: '', s: 5, t: r.text, b: 1, pk: 1, ...(r.opt ? { o: r.opt } : {}), k: topicsOf(pid, r.text) }));
   const mine = SITE.publicItems(pid).map(x => ({ ...x, k: topicsOf(pid, x.t) }));
   const seen = new Set(picks.map(x => norm(x.t)));
   const RP = SITE.ssState().reply;   // 스마트스토어 글에 단 잠스쿨 답글
   const list = [...picks, ...mine, ...ss.filter(x => !seen.has(norm(x.t))).map(x => RP[x.n] ? { ...x, rp: RP[x.n].text } : x)];
   const idx = list.map((x, i) => i);
-  const out = { v, list,
+  const out = { v, list, dup,
     byNew: idx.slice().sort((a, b) => (list[b].d || '').localeCompare(list[a].d || '') || a - b),
     byStar: idx.slice().sort((a, b) => (list[b].s - list[a].s) || a - b),
     byPhoto: idx.slice().sort((a, b) => ((list[b].p ? 1 : 0) - (list[a].p ? 1 : 0)) || a - b) };
@@ -153,6 +160,8 @@ export function ssInfo() {
   return { uploads: A.uploads.slice(0, 10), last, added: Object.keys(A.items).length, names: ssMap().names };
 }
 // 어드민: 리뷰글번호로 한 건(BEST 로 올리기)
+// 직접 넣은 글이 같은 내용의 스마트스토어 글 때문에 상품 페이지에서 빠졌는지(어드민 표시용)
+export const manualDup = (pid, id) => data(String(pid)).dup.has(id);
 export function one(pid, no) { const { list } = data(String(pid)); return list.find(x => String(x.n) === String(no)) || null; }
 export const summaryOf = () => summary();
 export const topicSets = () => topics();

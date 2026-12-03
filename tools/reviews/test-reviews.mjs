@@ -8,7 +8,7 @@ import os from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { query, one, handleReviews, connect, ssUpload, ssInfo, countsOf, topicsOf, SsError } from './api.mjs';
+import { query, one, handleReviews, connect, ssUpload, ssInfo, countsOf, topicsOf, SsError, manualDup } from './api.mjs';
 import * as SITE from './site.mjs';
 import { parseSs, recCmp } from './ss-rows.mjs';
 import { xlsx, zip, readXlsx } from '../admin/xlsx.mjs';
@@ -235,6 +235,50 @@ try {
     assert.throws(() => ssUpload(Buffer.from('PK'), { file: 'x.xlsx', user: u }), SsError);
   }
   ok('스마트스토어 구매평 올리기: 새 글 2건(목록·최신순·추천순·포토/한 달/BEST/주제 숫자), 다시 올리면 그대로, 고친 글, 블라인드 숨김·다시 보임, 저장소 글 고침, 올린 기록·마지막 날짜');
+
+  // 12) 어드민 '구매평 직접 넣기': 넣기(이름·전화번호 가림, 사진, 한 달 사용, 구매처), 상품 페이지 목록·추천순 자리·숫자, 고치기(사진 바꾸기·남기기, 가린 이름 그대로),
+  //     숨기기·답글·지우기(사진 파일도), 같은 내용의 스마트스토어 글이 있으면 그 글만, 잘못된 값 거절
+  {
+    const u = { id: 'tester', name: '시험' }, IMGD = path.join(process.env.DATA_DIR, 'reviews', 'img'), t39 = Q('pid=39').body.total, c39 = countsOf(39);
+    const JPG = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]).toString('base64'), JPG2 = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 9, 9]).toString('base64');
+    const base = { pid: 39, stars: 5, day: '2026-11-15', name: '김잠스', src: 'smartstore', text: '전화로 받은 후기입니다. 양면이라 계절 따라 뒤집어 써요. 010-1234-5678', photos: [JPG], month: true };
+    const find = id => { for (let p = 1; ; p++) { const b = Q(`pid=39&n=30&page=${p}`).body; const x = b.items.find(y => y.n === id); if (x || p >= b.pages) return x; } };
+    const r = SITE.manualAdd(base, u);
+    assert.equal(r.name, '김*스'); assert.ok(r.text.includes('(전화번호 가림)') && !r.text.includes('1234-5678')); assert.equal(r.status, 'shown'); assert.equal(r.photos.length, 1);
+    assert.ok(fs.existsSync(path.join(IMGD, r.photos[0])));
+    assert.equal(Q('pid=39').body.total, t39 + 1); assert.equal(Q('pid=39').body.site, 0, '홈페이지 손님 글로 세지 않음');
+    const it = find(r.id);
+    assert.deepEqual({ src: it.src, m: it.m, d: it.d, i: it.i, s: it.s, p: it.p, a: it.a, w: it.w }, { src: '네이버 스마트스토어', m: 1, d: '2026-11-15', i: '김*스', s: 5, p: `/api/reviews/img/${r.photos[0]}`, a: 1, w: undefined });
+    assert.ok(!('by' in it) && !('at' in it), '손님 화면에 넣은 사람·때 없음');
+    const all39 = []; for (let p = 1, b; (b = Q(`pid=39&n=30&page=${p}`).body) && b.items.length; p++) all39.push(...b.items);
+    const rest = all39.filter(x => !x.pk && !x.w); assert.ok(rest.some(x => x.n === r.id)); assert.ok(rest.every((x, i) => !i || recCmp(rest[i - 1], x) <= 0), '직접 넣은 글도 추천순 자리에');
+    const c = countsOf(39); assert.equal(c.photo, c39.photo + 1); assert.equal(c.month, c39.month + 1);
+    // 고치기: 사진 두 장으로 바꿈(새 이름, 예전 파일 지움), 구매처 직접 적기, 한 달 사용 끔
+    const r2 = SITE.manualUpdate(r.id, { ...base, edit: true, name: r.name, stars: 4, src: 'etc', srcText: '쿠팡', month: false, keep: [], photos: [JPG2, JPG] }, u);
+    assert.equal(r2.name, '김*스', '가린 이름은 그대로'); assert.equal(r2.stars, 4); assert.equal(r2.srcText, '쿠팡'); assert.ok(!r2.month); assert.equal(r2.photos.length, 2); assert.ok(r2.changedAt);
+    assert.ok(!r2.photos.includes(r.photos[0]), '새 사진은 새 이름'); assert.ok(!fs.existsSync(path.join(IMGD, r.photos[0])), '뺀 사진 파일은 지움');
+    const it2 = find(r.id); assert.equal(it2.src, '쿠팡'); assert.ok(!it2.m); assert.equal(it2.ps.length, 2); assert.equal(it2.s, 4);
+    const r3 = SITE.manualUpdate(r.id, { ...base, edit: true, name: r.name, src: 'none', keep: [r2.photos[1], 'R00000000000000AAAAAA-1.jpg'], photos: [] }, u);
+    assert.deepEqual(r3.photos, [r2.photos[1]], '남길 사진만(모르는 이름은 무시)'); assert.ok(!fs.existsSync(path.join(IMGD, r2.photos[0]))); assert.equal(r3.srcText, undefined); assert.equal(find(r.id).src, undefined, '구매처 표시 안 함');
+    assert.throws(() => SITE.manualUpdate(r.id, { ...base, edit: true, keep: r3.photos, photos: [JPG, JPG, JPG] }, u), /3장/);
+    // 숨기기·답글
+    SITE.manualUpdate(r.id, { status: 'hidden' }, u); assert.equal(Q('pid=39').body.total, t39); assert.equal(find(r.id), undefined);
+    SITE.manualUpdate(r.id, { status: 'shown', reply: '고맙습니다' }, u); assert.equal(find(r.id).rp, '고맙습니다');
+    SITE.manualUpdate(r.id, { reply: ' ' }, u); assert.equal(find(r.id).rp, undefined);
+    assert.throws(() => SITE.manualUpdate(r.id, { status: 'pending' }, u), /상태/);
+    // 같은 내용의 스마트스토어 글이 이미 있으면 상품 페이지에는 그 글만(어드민 표시용 manualDup)
+    const ssx = ssOf(39).find(x => norm(x.t).length >= 10 && [...x.t].length < 1500 && !/[0-9]{3,}|@|www|http/.test(x.t));
+    const rd = SITE.manualAdd({ ...base, text: ssx.t, photos: [] }, u);
+    assert.equal(Q('pid=39').body.total, t39 + 1); assert.ok(manualDup(39, rd.id)); assert.ok(!manualDup(39, r.id));
+    // 지우기(사진 파일도)
+    SITE.manualDelete(rd.id); SITE.manualDelete(r.id); assert.equal(Q('pid=39').body.total, t39); assert.ok(!fs.existsSync(path.join(IMGD, r3.photos[0])));
+    assert.throws(() => SITE.manualDelete(r.id), e => e.status === 404);
+    // 잘못된 값
+    for (const [bad, re] of [[{ day: '2099-01-01' }, /오늘보다 뒤/], [{ day: '2026-02-30' }, /날짜/], [{ src: 'etc', srcText: '' }, /구매처 이름/], [{ name: ' ' }, /작성자/], [{ src: 'toString' }, /구매처/],
+      [{ photos: ['data:image/png;base64,AAAA'] }, /JPG/], [{ stars: 0 }, /별점/], [{ text: '좋' }, /내용/], [{ pid: 0 }, /상품/]]) assert.throws(() => SITE.manualAdd({ ...base, ...bad }, u), re);
+    assert.equal(SITE.manualAll().length, 0);
+  }
+  ok('구매평 직접 넣기: 넣기(이름·전화번호 가림·사진·한 달 사용·구매처), 추천순 자리·숫자, 고치기(사진 바꾸기·남기기), 숨기기·답글·지우기, 같은 스마트스토어 글이면 빠짐, 잘못된 값 거절');
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 
 console.log(`\n구매평 시험 ${n}개 통과`);

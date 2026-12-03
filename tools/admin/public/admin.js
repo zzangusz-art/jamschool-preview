@@ -909,12 +909,95 @@
   //   홈페이지 손님 구매평: 이 홈페이지에서 산 손님(주문 확인) = 바로 게시, 다른 곳에서 샀다고 적은 손님 = 승인 대기. 게시·숨기기·답글은 바로 반영
   //   모든 구매평: 상품 페이지 '구매평 모아 보기'와 같은 목록(BEST → 홈페이지 → 스마트스토어). 스마트스토어 글 숨기기·BEST 로 올리기는 저장 → 약 2분 뒤 반영
   const RVF = { tab: 'all', status: 'pending', pid: '', f: 'all', sort: 'rec', q: '', vis: 'all', page: 1 }, RVP = { pending: 0, up: null };
+  // 직접 넣는 구매평: edit = 고치는 글 id, keep = 고치는 글에서 남길 사진 이름(null = 아직 안 정함), photos = 새로 고른 사진(JPEG data URL), last = 마지막에 넣은 상품·구매처(이어서 넣기 편하게)
+  const RVM = { edit: '', keep: null, photos: [], last: null };
+  const rvmReset = () => { RVM.edit = ''; RVM.keep = null; RVM.photos = []; };
+  async function rvManual(v, tabs, bindTabs) {
+    const d = await api('GET', '/api/admin/reviews-manual');
+    const E = RVM.edit ? d.list.find(r => r.id === RVM.edit) || null : null;
+    if (!E) rvmReset(); else if (RVM.keep == null) RVM.keep = E.photos.slice();
+    const L = RVM.last || {};
+    const f = E || { pid: +L.pid || +RVF.pid || (d.products[0] || {}).id, stars: 5, day: kToday(), name: '', src: L.src || 'smartstore', srcText: L.srcText || '', month: false, text: '' };
+    const had = E ? E.photos.map((n, i) => [n, E.photoUrls[i]]) : [];
+    const one = r => `<div class="rvm${r.status === 'hidden' ? ' is-hid' : ''}" data-id="${h(r.id)}">
+      <div class="rvm__top"><span class="rvm__s" aria-label="별점 ${r.stars}점">${STARS(r.stars)}</span><span class="tag ${r.status === 'hidden' ? 'bad' : 'live'}">${r.status === 'hidden' ? '숨김' : '게시'}</span>${r.month ? '<span class="tag">한 달 사용</span>' : ''}<b>${h(r.product)}</b><span>${h(r.name)}${r.srcName ? ' · ' + h(r.srcName) + ' 구매' : ''} · 글 날짜 ${h(r.day)} · 넣은 때 ${h(dt(r.at))}${r.changedAt ? ' · 고친 때 ' + h(dt(r.changedAt)) : ''}</span></div>
+      ${r.dup ? '<p class="help">같은 내용의 스마트스토어 구매평이 엑셀로 들어와 있어서 상품 페이지에는 그 글만 보입니다. 이 글은 지워도 됩니다.</p>' : ''}<p class="rvm__t clamp">${h(r.text)}</p>
+      ${r.photoUrls.length ? `<div class="rvm__ph">${r.photoUrls.map((p, i) => `<a href="${h(p)}" target="_blank" rel="noopener"><img src="${h(p)}" alt="구매평 사진 ${i + 1}" loading="lazy"></a>`).join('')}</div>` : ''}
+      <details class="rvm__rd"${r.reply ? ' open' : ''}><summary>잠스쿨 답글${r.reply ? ' — 달려 있음' : ' 달기'}</summary><label class="sr-only" for="rp-${h(r.id)}">잠스쿨 답글</label><textarea id="rp-${h(r.id)}" rows="2" maxlength="500" placeholder="상품 페이지 이 구매평 아래에 보입니다. 비우고 저장하면 지웁니다">${h(r.reply ? r.reply.text : '')}</textarea><div class="actions static"><button class="btn sm" data-reply>답글 저장</button></div></details>
+      <div class="actions static"><button class="btn sm" data-edit>고치기</button><button class="btn sm" data-st="${r.status === 'hidden' ? 'shown' : 'hidden'}">${r.status === 'hidden' ? '다시 보이기' : '숨기기'}</button><button class="btn sm danger" data-del>지우기</button></div></div>`;
+    v.innerHTML = `<div class="card ofbar">${tabs}</div>
+      <div class="card" id="mf"><h2>${E ? '직접 넣은 구매평 고치기' : '구매평 직접 넣기'}</h2>
+        <p class="help">${E ? `<b>${h(E.product)}</b> · ${h(E.name)} · ${h(E.day)} 글을 고칩니다. 저장하면 1분 안에 상품 페이지에 반영됩니다.` : '전화·카톡·매장에서 받은 후기나 엑셀로 옮기지 못한 구매평을 한 건씩 넣습니다. 저장하면 1분 안에 상품 페이지 「구매평 모아 보기」에 스마트스토어 글과 같은 추천순으로 섞여 보입니다(다시 배포하지 않음).'} 스마트스토어 구매평은 되도록 첫 번째 탭의 <b>엑셀 올리기</b>로 넣어 주세요. 직접 넣은 글과 같은 내용이 엑셀로 들어오면 상품 페이지에는 엑셀 글만 보입니다.</p>
+        <div class="fgrid">
+          <div><label for="mf-pid">상품</label><select id="mf-pid">${d.products.map(p => `<option value="${p.id}" ${p.id === +f.pid ? 'selected' : ''}>${h(p.short)}</option>`).join('')}</select></div>
+          <div><label for="mf-st">별점</label><select id="mf-st">${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${n === +f.stars ? 'selected' : ''}>${STARS(n)} ${n}점</option>`).join('')}</select></div>
+          <div><label for="mf-day">글 날짜</label><input type="date" id="mf-day" value="${h(f.day)}" min="2015-01-01" max="${kToday()}"></div>
+          <div><label for="mf-name">작성자 <small>가려서 보임</small></label><input type="text" id="mf-name" maxlength="20" value="${h(f.name)}" placeholder="김잠스 → 김*스 · abc*** 는 그대로" autocomplete="off"></div>
+          <div><label for="mf-src">구매처</label><select id="mf-src">${Object.entries(d.sources).map(([k, t]) => `<option value="${h(k)}" ${f.src === k ? 'selected' : ''}>${h(t)}</option>`).join('')}</select></div>
+          <div id="mf-srcw"${f.src === 'etc' ? '' : ' hidden'}><label for="mf-srct">구매처 이름</label><input type="text" id="mf-srct" maxlength="20" value="${h(f.srcText || '')}" placeholder="예: 쿠팡" autocomplete="off"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="mf-month" ${f.month ? 'checked' : ''}> 한 달 사용 구매평</label>
+        <label for="mf-text">내용 <small>2자 이상 · 2,000자까지 · 전화번호·메일은 가려서 보입니다</small></label><textarea id="mf-text" rows="6" maxlength="2000">${h(f.text)}</textarea>
+        <label>사진 <small>3장까지 · 큰 사진은 줄여서 올립니다</small></label>
+        <div class="thumbs" id="mf-ph"></div>
+        <div class="actions static"><button class="btn sm" type="button" id="mf-add">사진 고르기</button></div>
+        <div class="actions static"><button class="btn pri" type="button" id="mf-save">${E ? '고친 내용 저장' : '구매평 넣기'}</button>${E ? '<button class="btn" type="button" id="mf-cancel">고치기 그만</button>' : ''}</div></div>
+      <div class="card"><h2>직접 넣은 구매평 ${num(d.total)}건</h2><p class="help">최근에 넣은 글부터 보입니다. 숨기기·답글·지우기는 1분 안에 상품 페이지에 반영됩니다.</p>
+        ${d.list.length ? d.list.map(one).join('') : '<p class="help">아직 직접 넣은 구매평이 없습니다.</p>'}</div>`;
+    bindTabs();
+    const drawPh = () => {
+      const cur = had.filter(([n]) => (RVM.keep || []).includes(n)).map(([n, u]) => `<figure><img src="${h(u)}" alt=""><figcaption><span>지금 사진</span><button class="btn sm" type="button" data-rmk="${h(n)}">빼기</button></figcaption></figure>`);
+      const add = RVM.photos.map((p, i) => `<figure><img src="${p}" alt=""><figcaption><span>새 사진</span><button class="btn sm" type="button" data-rmn="${i}">빼기</button></figcaption></figure>`);
+      $('#mf-ph').innerHTML = [...cur, ...add].join('') || '<p class="help">사진 없음</p>';
+    };
+    drawPh();
+    $('#mf-ph').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.rmk != null) RVM.keep = RVM.keep.filter(n => n !== b.dataset.rmk); else RVM.photos.splice(+b.dataset.rmn, 1); drawPh(); };
+    $('#mf-src').onchange = e => { $('#mf-srcw').hidden = e.target.value !== 'etc'; };
+    $('#mf-add').onclick = async () => {
+      const room = 3 - (E ? RVM.keep.length : 0) - RVM.photos.length;
+      if (room <= 0) { toast('사진은 3장까지입니다. 있는 사진을 빼고 골라 주세요'); return; }
+      const files = await pickFiles(true);
+      if (files.length > room) toast(`사진은 3장까지라 ${room}장만 넣었습니다`);
+      for (const file of files.slice(0, room)) {
+        try { if (file.type === 'image/gif') throw new Error('GIF 는 넣을 수 없습니다(JPG·PNG·WebP)'); RVM.photos.push((await prepImage(file, 1280)).data); }
+        catch (err) { toast(err.message, 5000); }
+      }
+      drawPh();
+    };
+    if ($('#mf-cancel')) $('#mf-cancel').onclick = () => { rvmReset(); reviewsMgr(); };
+    $('#mf-save').onclick = async () => {
+      const b = $('#mf-save'), body = { pid: +$('#mf-pid').value, stars: +$('#mf-st').value, day: $('#mf-day').value, name: $('#mf-name').value, src: $('#mf-src').value, srcText: $('#mf-srct').value, month: $('#mf-month').checked, text: $('#mf-text').value, photos: RVM.photos, ...(E ? { edit: true, keep: RVM.keep } : {}) };
+      b.disabled = true; b.textContent = '저장하는 중…';
+      try {
+        await api('POST', E ? `/api/admin/reviews-manual/${encodeURIComponent(E.id)}` : '/api/admin/reviews-manual', body);
+        toast(E ? '고친 내용을 저장했습니다. 1분 안에 상품 페이지에 반영됩니다.' : '구매평을 넣었습니다. 1분 안에 상품 페이지에 보입니다.');
+        RVM.last = { pid: body.pid, src: body.src, srcText: body.srcText }; rvmReset(); reviewsMgr();
+      } catch (err) { fail(err); b.disabled = false; b.textContent = E ? '고친 내용 저장' : '구매평 넣기'; }
+    };
+    v.querySelectorAll('.rvm').forEach(box => box.onclick = async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const id = box.dataset.id, url = `/api/admin/reviews-manual/${encodeURIComponent(id)}`;
+      if (b.dataset.edit != null) { rvmReset(); RVM.edit = id; await reviewsMgr(); const m = $('#mf'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      if (b.dataset.del != null && !confirm('이 구매평을 지울까요? 사진도 함께 지워지고 되돌릴 수 없습니다. 상품 페이지에서만 빼려면 「숨기기」를 눌러 주세요.')) return;
+      b.disabled = true;
+      try {
+        if (b.dataset.del != null) { await api('DELETE', url); toast('지웠습니다. 1분 안에 상품 페이지에서도 빠집니다.'); if (RVM.edit === id) rvmReset(); reviewsMgr(); return; }
+        if (b.dataset.st) { await api('POST', url, { status: b.dataset.st }); toast(b.dataset.st === 'hidden' ? '숨겼습니다. 1분 안에 상품 페이지에서 빠집니다.' : '다시 보이게 했습니다. 1분 안에 반영됩니다.'); reviewsMgr(); return; }
+        if (b.dataset.reply != null) {
+          const r = await api('POST', url, { reply: box.querySelector('textarea').value }); b.disabled = false;
+          toast(r.review.reply ? '답글을 저장했습니다. 1분 안에 상품 페이지에 보입니다.' : '답글을 지웠습니다.');
+          const s = box.querySelector('.rvm__rd summary'); if (s) s.textContent = r.review.reply ? '잠스쿨 답글 — 달려 있음' : '잠스쿨 답글 달기';
+        }
+      } catch (err) { fail(err); b.disabled = false; }
+    });
+  }
   const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
   const RV_ST = { shown: ['live', '게시'], pending: ['draft', '승인 대기'], hidden: ['bad', '숨김'] };
   async function reviewsMgr() {
-    const v = shell('구매평 관리', { desc: '상품 페이지 「구매평 모아 보기」에 보이는 구매평(스마트스토어에서 가져온 글 · 잠스쿨이 고른 BEST · 홈페이지 손님 글)을 상품별로 보고 숨기기·답글·BEST로 올리기를 합니다. 손님이 홈페이지에서 쓴 글의 승인은 두 번째 탭에서 합니다.' });
-    const tabsHTML = () => `<div class="seg" role="group" aria-label="구매평 관리 화면">${[['all', '스마트스토어·전체 구매평'], ['site', `홈페이지 손님 구매평${RVP.pending ? ` · 승인 대기 ${RVP.pending}` : ''}`]].map(([k, t]) => `<a href="#" data-tab="${k}" class="${RVF.tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>`;
-    const bindTabs = () => v.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); RVF.tab = a.dataset.tab; reviewsMgr(); });
+    const v = shell('구매평 관리', { desc: '상품 페이지 「구매평 모아 보기」에 보이는 구매평(스마트스토어에서 가져온 글 · 잠스쿨이 고른 BEST · 홈페이지 손님 글 · 직접 넣은 글)을 상품별로 보고 숨기기·답글·BEST로 올리기를 합니다. 손님이 홈페이지에서 쓴 글의 승인은 두 번째 탭, 후기를 한 건씩 직접 넣는 것은 세 번째 탭에서 합니다.' });
+    const tabsHTML = () => `<div class="seg" role="group" aria-label="구매평 관리 화면">${[['all', '스마트스토어·전체 구매평'], ['site', `홈페이지 손님 구매평${RVP.pending ? ` · 승인 대기 ${RVP.pending}` : ''}`], ['man', '구매평 직접 넣기']].map(([k, t]) => `<a href="#" data-tab="${k}" class="${RVF.tab === k ? 'on' : ''}">${t}</a>`).join('')}</div>`;
+    const bindTabs = () => v.querySelectorAll('[data-tab]').forEach(a => a.onclick = e => { e.preventDefault(); RVF.tab = a.dataset.tab; if (a.dataset.edit) { rvmReset(); RVM.edit = a.dataset.edit; } reviewsMgr(); });
+    if (RVF.tab === 'man') { await rvManual(v, tabsHTML(), bindTabs); return; }
     if (RVF.tab === 'site') {
       const d = await api('GET', `/api/admin/reviews-site?status=${RVF.status}`), C = d.counts; RVP.pending = C.pending || 0;
       const tabs = tabsHTML();
@@ -942,13 +1025,13 @@
     const qs = new URLSearchParams({ pid: RVF.pid, f: RVF.f, sort: RVF.sort, q: RVF.q, vis: RVF.vis, page: String(RVF.page), n: '20' });
     const d = await api('GET', `/api/admin/reviews-all?${qs}`); RVF.pid = String(d.pid); RVP.pending = d.pending || 0;
     const tabs = tabsHTML();
-    const KIND = { best: ['live', 'BEST(잠스쿨이 고름)'], site: ['ai', '홈페이지 손님'], ss: ['', '스마트스토어'] };
+    const KIND = { best: ['live', 'BEST(잠스쿨이 고름)'], site: ['ai', '홈페이지 손님'], man: ['draft', '직접 넣은 글'], ss: ['', '스마트스토어'] };
     const one = x => `<div class="rvm${x.hid ? ' is-hid' : ''}" data-no="${h(x.n)}">
       <div class="rvm__top"><span class="rvm__s" aria-label="별점 ${+x.s || 5}점">${STARS(+x.s || 5)}</span><span class="tag ${KIND[x.kind][0]}">${KIND[x.kind][1]}</span>${x.hid ? '<span class="tag bad">숨김</span>' : ''}${x.m ? '<span class="tag">한 달 사용</span>' : ''}<span>${h(x.i || '')}${x.d ? ' · ' + h(x.d) : ''}${x.kind === 'ss' ? ' · 글번호 ' + h(x.n) : ''}</span></div>
       ${x.o ? `<p class="rvm__o">${h(x.o)}</p>` : ''}<p class="rvm__t clamp">${h(x.t)}</p>
       ${x.ph.length ? `<div class="rvm__ph">${x.ph.map((p, i) => `<a href="${h(p.l)}" target="_blank" rel="noopener noreferrer"><img src="${h(p.s)}" alt="구매평 사진 ${i + 1}" loading="lazy" referrerpolicy="no-referrer"></a>`).join('')}</div>` : ''}
       ${x.kind === 'ss' ? `<details class="rvm__rd"${x.rp ? ' open' : ''}><summary>잠스쿨 답글${x.rp ? ' — 달려 있음' : ' 달기'}</summary><label class="sr-only" for="rp-${h(x.n)}">잠스쿨 답글</label><textarea id="rp-${h(x.n)}" rows="2" maxlength="500" placeholder="상품 페이지 이 구매평 아래에 보입니다. 비우고 저장하면 지웁니다">${h(x.rp || '')}</textarea><div class="actions static"><button class="btn sm" data-reply>답글 저장</button></div></details>` : ''}
-      <div class="actions static">${x.kind === 'ss' ? `<button class="btn sm" data-hide="${x.hid ? '' : '1'}">${x.hid ? '다시 보이기' : '숨기기'}</button>${x.hid ? '' : '<button class="btn sm ok" data-best>BEST로 올리기</button>'}` : x.kind === 'best' ? `<a class="btn sm" href="#/site/reviews/REVIEWS/${d.pid}">BEST 구매평에서 고치기·빼기</a>` : '<a class="btn sm" href="#" data-tab="site">홈페이지 손님 구매평에서 관리</a>'}</div></div>`;
+      <div class="actions static">${x.kind === 'ss' ? `<button class="btn sm" data-hide="${x.hid ? '' : '1'}">${x.hid ? '다시 보이기' : '숨기기'}</button>${x.hid ? '' : '<button class="btn sm ok" data-best>BEST로 올리기</button>'}` : x.kind === 'best' ? `<a class="btn sm" href="#/site/reviews/REVIEWS/${d.pid}">BEST 구매평에서 고치기·빼기</a>` : x.kind === 'man' ? `<a class="btn sm" href="#" data-tab="man" data-edit="${h(x.n)}">직접 넣은 구매평에서 고치기·숨기기</a>` : '<a class="btn sm" href="#" data-tab="site">홈페이지 손님 구매평에서 관리</a>'}</div></div>`;
     const P = d.products.find(p => p.id === d.pid) || {};
     // 스마트스토어 구매평 엑셀 올리기(서버 볼륨에 바로 — 1분 안 반영). 다음에 받을 기간을 알 수 있게 들어 있는 마지막 날짜를 보인다
     const S = d.ss || { uploads: [], last: '', names: {} };
@@ -970,7 +1053,7 @@
         <label>보기 <select id="rv-f">${[['all', '전체'], ['photo', '포토'], ['best', 'BEST'], ['site', '홈페이지 손님'], ['month', '한 달 사용'], ['r4', '별점 4점'], ['hidden', `숨긴 글 (${num(d.hiddenCount)})`]].map(([k, t]) => `<option value="${k}" ${(k === 'hidden' ? RVF.vis === 'hidden' : RVF.vis !== 'hidden' && RVF.f === k) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
         <label>정렬 <select id="rv-sort">${[['rec', '추천순'], ['new', '최신순'], ['star', '별점순'], ['photo', '포토리뷰순']].map(([k, t]) => `<option value="${k}" ${RVF.sort === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
         <form id="rv-qf"><input type="search" id="rv-q" value="${h(RVF.q)}" placeholder="글 내용·글번호로 찾기" aria-label="구매평 찾기"><button class="btn sm">찾기</button></form></div>
-        <p class="help">상품 페이지 「구매평 모아 보기」와 같은 순서입니다(BEST → 홈페이지 손님 → 스마트스토어). <b>${h(P.short || '')}</b> BEST ${num(P.best || 0)} · 홈페이지 ${num(P.site || 0)} · 스마트스토어 ${num(P.ss || 0)}. 스마트스토어 글의 <b>숨기기·답글은 1분 안에 바로</b> 반영되고, BEST로 올리기는 약 2분 뒤 반영됩니다(홈 리뷰에도 들어가 다시 배포).</p>
+        <p class="help">상품 페이지 「구매평 모아 보기」와 같은 순서입니다(BEST → 홈페이지 손님 → 스마트스토어). <b>${h(P.short || '')}</b> BEST ${num(P.best || 0)} · 홈페이지 ${num(P.site || 0)} · 스마트스토어 ${num(P.ss || 0)}${P.man ? ` · 직접 넣은 글 ${num(P.man)}` : ''}. 스마트스토어 글의 <b>숨기기·답글은 1분 안에 바로</b> 반영되고, BEST로 올리기는 약 2분 뒤 반영됩니다(홈 리뷰에도 들어가 다시 배포).</p>
         <p class="help"><b>${num(d.total)}건</b>${d.pages > 1 ? ` · ${d.page} / ${num(d.pages)}쪽` : ''}</p>
         ${d.items.length ? d.items.map(one).join('') : '<p class="help">조건에 맞는 구매평이 없습니다.</p>'}
         ${d.pages > 1 ? `<div class="actions static"><button class="btn sm" id="rv-prev" ${d.page <= 1 ? 'disabled' : ''}>이전</button><button class="btn sm" id="rv-next" ${d.page >= d.pages ? 'disabled' : ''}>다음</button></div>` : ''}</div>`;

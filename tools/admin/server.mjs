@@ -343,14 +343,15 @@ route('POST', '/api/admin/blocks/:name', 'client', async ({ params, data, user }
 const RV_PHOTO = 'https://phinf.pstatic.net/checkout.phinf/';
 // 네이버 동영상 구매평 썸네일(image.nmv)은 f300_300 이 없다(404) → w320
 const rvPhoto = (p, size) => { if (!p) return ''; if (/^\//.test(p)) return p; const u = /^https:/.test(p) ? p : RV_PHOTO + p; return size ? `${u}?type=${size === 'f300_300' && /\/image\.nmv\//.test(u) ? 'w320' : size}` : u; };
-const rvKind = x => x.pk ? 'best' : x.w ? 'site' : 'ss';
+const rvKind = x => x.pk ? 'best' : x.w ? 'site' : x.a ? 'man' : 'ss';
 async function rvProducts() {
   const S = RVAPI.summaryOf(), { cur } = await products(), counts = {};
   for (const r of RVSITE.all()) if (r.status === 'shown') counts[r.pid] = (counts[r.pid] || 0) + 1;
+  const man = {}; for (const r of RVSITE.manualAll()) if (r.status === 'shown') man[r.pid] = (man[r.pid] || 0) + 1;
   const picks = {}; for (const r of cur.REVIEWS || []) picks[r.pid] = (picks[r.pid] || 0) + 1;
-  return cur.PRODUCTS.map(p => ({ id: p.id, short: p.short, ss: (S.products[p.id] || {}).total || 0, site: counts[p.id] || 0, best: picks[p.id] || 0 }))
-    .map(p => ({ ...p, total: p.ss || p.site || p.best ? RVAPI.query(new URLSearchParams({ pid: String(p.id), n: '1' }), { admin: true }).body.total || 0 : 0 }))
-    .filter(p => p.ss || p.site || p.best);
+  return cur.PRODUCTS.map(p => ({ id: p.id, short: p.short, ss: (S.products[p.id] || {}).total || 0, site: counts[p.id] || 0, best: picks[p.id] || 0, man: man[p.id] || 0 }))
+    .map(p => ({ ...p, total: p.ss || p.site || p.best || p.man ? RVAPI.query(new URLSearchParams({ pid: String(p.id), n: '1' }), { admin: true }).body.total || 0 : 0 }))
+    .filter(p => p.ss || p.site || p.best || p.man);
 }
 route('GET', '/api/admin/reviews-site', 'client', async ({ query }) => {
   const st = ['pending', 'shown', 'hidden', 'all'].includes(query.get('status')) ? query.get('status') : 'pending';
@@ -385,6 +386,27 @@ route('POST', '/api/admin/reviews-ss-upload', 'client', async ({ data, user }) =
   try { r = RVAPI.ssUpload(buf, { file: data.name, user }); } catch (e) { if (e instanceof RVAPI.SsError) throw new HttpError(e.status || 400, e.message); throw e; }
   console.log(`[admin] 스마트스토어 구매평 올림 ${r.file} — 엑셀 ${r.rows} · 새로 ${r.added} · 바뀜 ${r.changed} · 같음 ${r.same} · 블라인드 ${r.blind} — ${user.id}`);
   return { ok: true, result: r, ss: RVAPI.ssInfo() };
+});
+// 직접 넣는 구매평(서버 볼륨 reviews/manual.json, 1분 안 반영): 목록 · 새 글 · 고치기(글·사진·숨기기·답글) · 지우기
+route('GET', '/api/admin/reviews-manual', 'client', async () => {
+  const { cur } = await products(), names = Object.fromEntries(cur.PRODUCTS.map(p => [p.id, p.short])), all = RVSITE.manualAll();
+  const list = all.slice(0, 500).map(r => ({ ...r, product: names[r.pid] || `상품 ${r.pid}`, srcName: RVSITE.manualSrcName(r), photoUrls: r.photos.map(f => `/api/reviews/img/${f}`), dup: r.status === 'shown' && RVAPI.manualDup(r.pid, r.id) }));
+  return { list, total: all.length, products: cur.PRODUCTS.map(p => ({ id: p.id, short: p.short })), sources: RVSITE.MAN_SRC };
+});
+route('POST', '/api/admin/reviews-manual', 'client', async ({ data, user }) => {
+  const r = RVSITE.manualAdd(data, user);
+  console.log(`[admin] 구매평 직접 넣음 ${r.id} 상품 ${r.pid} 사진 ${r.photos.length} — ${user.id}`);
+  return { ok: true, review: r };
+});
+route('POST', '/api/admin/reviews-manual/:id', 'client', async ({ params, data, user }) => {
+  const r = RVSITE.manualUpdate(params.id, { ...data, edit: !!data.edit }, user);
+  console.log(`[admin] 직접 넣은 구매평 ${r.id}${data.edit ? ' 고침' : ''}${data.status ? ' 상태 ' + data.status : ''}${data.reply != null ? ' 답글' : ''} — ${user.id}`);
+  return { ok: true, review: r };
+});
+route('DELETE', '/api/admin/reviews-manual/:id', 'client', async ({ params, user }) => {
+  const r = RVSITE.manualDelete(params.id);
+  console.log(`[admin] 직접 넣은 구매평 ${r.id} 지움 — ${user.id}`);
+  return { ok: true };
 });
 // 스마트스토어 글: 그 상품에 있는 글인지 확인하고 서버 볼륨에 바로 저장. 예전에 커밋으로 숨긴 글을 다시 보이게 할 때만 커밋도 한다
 const ssOne = (pid, no) => { const x = RVAPI.one(pid, no); need(x && typeof x.n === 'number', 404, '스마트스토어 구매평을 찾을 수 없습니다'); return x; };

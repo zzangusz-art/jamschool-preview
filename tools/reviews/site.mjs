@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { clean as ssClean } from './ss-rows.mjs';   // 전화번호·메일·주소 링크 가리기(스마트스토어 엑셀과 같은 규칙)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR = () => process.env.DATA_DIR ? path.join(process.env.DATA_DIR, 'reviews') : (process.env.SITE_REVIEWS_DIR || path.join(ROOT, '.data', 'reviews'));
@@ -22,7 +23,7 @@ export function all() {
   if (m !== CACHE.m) { let a = []; try { a = JSON.parse(fs.readFileSync(FILE(), 'utf8')); } catch { a = []; } CACHE = { m, list: Array.isArray(a) ? a : [] }; }
   return CACHE.list;
 }
-export const version = () => `${(all(), CACHE.m)}.${(ssState(), SSC.m)}.${(ssAdded(), SAC.m)}.${VER}`;
+export const version = () => `${(all(), CACHE.m)}.${(ssState(), SSC.m)}.${(ssAdded(), SAC.m)}.${(manualAll(), MAC.m)}.${VER}`;
 function write(list) {
   fs.mkdirSync(DIR(), { recursive: true });
   const tmp = `${FILE()}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify(list, null, 1)); fs.renameSync(tmp, FILE());
@@ -32,20 +33,21 @@ const mask = s => { s = String(s || '').replace(/\s+/g, ''); const a = [...s]; r
 const clean = (s, max) => String(s ?? '').normalize('NFC').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 const newId = () => 'R' + new Date(Date.now() + 9 * 3600e3).toISOString().replace(/\D/g, '').slice(0, 14) + crypto.randomBytes(3).toString('hex').toUpperCase();
 
-// 사진: data:image/jpeg;base64,... → img/<글번호>-<n>.jpg
+// 사진: data:image/jpeg;base64,... → img/<글번호>-<n>.jpg (다 확인한 뒤에 쓴다 — 한 장이라도 틀리면 아무것도 안 씀)
+//   사진 주소는 30일 동안 바뀌지 않는다고 알려 주므로(immutable) 한 번 쓴 파일 이름은 다른 사진에 다시 쓰지 않는다
 function savePhotos(id, photos) {
-  const out = [];
-  for (const [k, d] of (Array.isArray(photos) ? photos : []).slice(0, 3).entries()) {
+  const bufs = (Array.isArray(photos) ? photos : []).slice(0, 3).map(d => {
     const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(d || ''));
     if (!m) bad('사진은 JPG 로 올려 주세요');
     const buf = Buffer.from(m[1], 'base64');
     if (buf.length > 1.5 * 1024 * 1024) bad('사진이 너무 큽니다(장당 1.5MB까지)');
     if (buf[0] !== 0xff || buf[1] !== 0xd8) bad('사진 형식을 확인해 주세요');
-    fs.mkdirSync(IMG(), { recursive: true });
-    const name = `${id}-${k + 1}.jpg`; fs.writeFileSync(path.join(IMG(), name), buf); out.push(name);
-  }
-  return out;
+    return buf;
+  });
+  if (bufs.length) fs.mkdirSync(IMG(), { recursive: true });
+  return bufs.map((buf, k) => { const name = `${id}-${k + 1}.jpg`; fs.writeFileSync(path.join(IMG(), name), buf); return name; });
 }
+const rmPhotos = names => { for (const n of names) { if (imgFile(n)) { try { fs.unlinkSync(path.join(IMG(), n)); } catch { /* 이미 없음 */ } } } };
 export function imgFile(name) {
   if (!/^R\d{14}[0-9A-F]{6}-[1-3]\.jpg$/.test(String(name || ''))) return null;
   const f = path.join(IMG(), name); return fs.existsSync(f) ? f : null;
@@ -136,5 +138,75 @@ export function ssAddedWrite(d) {
   fs.mkdirSync(DIR(), { recursive: true });
   const tmp = `${SAF()}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify({ items: d.items, blind: d.blind, uploads: d.uploads.slice(0, 30) })); fs.renameSync(tmp, SAF());
   SAC = { m: -1, d: { items: {}, blind: {}, uploads: [] } }; VER++;
+}
+// ── 잠스쿨이 어드민에서 한 건씩 직접 넣은 구매평(전화·카톡·매장에서 받은 후기, 엑셀로 옮기지 못한 글 등) — DATA_DIR/reviews/manual.json(서버 볼륨, 배포 없이 바로 반영)
+//   [ { id, pid, stars, text, day:'YYYY-MM-DD', name, src, srcText?, month?, photos[], status:'shown'|'hidden', reply?, at, by, changedAt?, changedBy? } ]
+//   상품 페이지에서는 스마트스토어 글과 같은 추천순 자리에 섞인다(api.mjs data). 같은 내용의 스마트스토어 글이 엑셀로 들어오면 직접 넣은 글은 빠진다
+export const MAN_SRC = { smartstore: '네이버 스마트스토어', mall: '이전 공식몰', site: '홈페이지', etc: '그 밖의 곳(직접 적기)', none: '구매처 표시 안 함' };
+const MANF = () => path.join(DIR(), 'manual.json');
+let MAC = { m: -1, list: [] };
+export function manualAll() {
+  let m = 0; try { m = fs.statSync(MANF()).mtimeMs; } catch { m = 0; }
+  if (m !== MAC.m) { let a = []; try { a = JSON.parse(fs.readFileSync(MANF(), 'utf8')); } catch { a = []; } MAC = { m, list: Array.isArray(a) ? a : [] }; }
+  return MAC.list;
+}
+function manualWrite(list) {
+  fs.mkdirSync(DIR(), { recursive: true });
+  const tmp = `${MANF()}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify(list, null, 1)); fs.renameSync(tmp, MANF());
+  MAC = { m: -1, list: [] }; VER++;
+}
+const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+export const manualSrcName = r => r.src === 'etc' ? (r.srcText || '') : r.src === 'none' ? '' : (MAN_SRC[r.src] || '');
+// 새 글·고치기 공통 확인. 이름에 '*' 가 있으면 이미 가린 이름(스마트스토어 oys6*** 등)이라 그대로, 없으면 가린다(김잠스 → 김*스)
+function manualFields(d) {
+  const pid = +d.pid, stars = Math.round(+d.stars), text = clean(ssClean(d.text, 2000), 2000), day = String(d.day || '').trim();
+  if (!(pid > 0)) bad('상품을 골라 주세요');
+  if (!(stars >= 1 && stars <= 5)) bad('별점을 골라 주세요');
+  if ([...text].length < 2) bad('구매평 내용을 적어 주세요');
+  const t = Date.parse(day + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || isNaN(t) || new Date(t).toISOString().slice(0, 10) !== day || day < '2015-01-01') bad('글 날짜를 확인해 주세요');
+  if (day > kstDay()) bad('글 날짜가 오늘보다 뒤입니다');
+  const src = Object.hasOwn(MAN_SRC, d.src) ? d.src : bad('구매처를 골라 주세요');
+  const srcText = src === 'etc' ? clean(d.srcText, 20) : '';
+  if (src === 'etc' && !srcText) bad('구매처 이름을 적어 주세요(예: 쿠팡)');
+  const nm = clean(d.name, 20).replace(/\s+/g, '');
+  if (!nm) bad('작성자 이름(별명)을 적어 주세요');
+  return { pid, stars, text, day, src, ...(srcText ? { srcText } : {}), name: nm.includes('*') ? nm : mask(nm), ...(d.month ? { month: true } : {}) };
+}
+export function manualAdd(d, user) {
+  const f = manualFields(d), id = newId();
+  const r = { id, ...f, photos: savePhotos(id, d.photos), status: 'shown', at: new Date().toISOString(), by: user.id };
+  manualWrite([r, ...manualAll()]);
+  return r;
+}
+// d.status('shown'|'hidden') · d.reply(빈 글 = 지움) · d.edit(글 고치기: 위 칸 전부 + keep[남길 사진 이름] + photos[새 사진])
+export function manualUpdate(id, d, user) {
+  const list = manualAll().map(r => ({ ...r })), i = list.findIndex(x => x.id === id); if (i < 0) bad('구매평을 찾을 수 없습니다', 404);
+  let r = list[i], gone = [];
+  if (d.status != null) { if (d.status !== 'shown' && d.status !== 'hidden') bad('상태를 확인해 주세요'); r.status = d.status; }
+  if (d.reply != null) { const t = clean(d.reply, 500); if (t) r.reply = { text: t, at: new Date().toISOString(), by: user.name || user.id }; else delete r.reply; }
+  if (d.edit) {
+    const f = manualFields(d), keep = r.photos.filter(n => (Array.isArray(d.keep) ? d.keep : []).includes(n)), add = Array.isArray(d.photos) ? d.photos : [];
+    if (keep.length + add.length > 3) bad('사진은 3장까지입니다');
+    const photos = [...keep, ...savePhotos(newId(), add)];   // 새 사진은 새 이름으로(바뀐 사진이 예전 사진 주소로 남지 않게)
+    gone = r.photos.filter(n => !photos.includes(n));
+    const { month: _m, srcText: _s, ...rest } = r;
+    r = { ...rest, ...f, photos, changedAt: new Date().toISOString(), changedBy: user.id };
+  }
+  list[i] = r; manualWrite(list); rmPhotos(gone);
+  return r;
+}
+export function manualDelete(id) {
+  const list = manualAll(), r = list.find(x => x.id === id); if (!r) bad('구매평을 찾을 수 없습니다', 404);
+  manualWrite(list.filter(x => x.id !== id)); rmPhotos(r.photos);
+  return r;
+}
+// 손님 화면용(스마트스토어 글과 같은 모양 + a = 잠스쿨이 직접 넣은 글)
+export function manualPublic(pid) {
+  return manualAll().filter(r => r.pid === +pid && r.status === 'shown').map(r => {
+    const s = manualSrcName(r);
+    return { n: r.id, i: r.name, d: r.day, s: r.stars, t: r.text, a: 1, ...(s ? { src: s } : {}), ...(r.month ? { m: 1 } : {}),
+      ...(r.photos.length ? { p: `/api/reviews/img/${r.photos[0]}`, ps: r.photos.map(f => `/api/reviews/img/${f}`) } : {}), ...(r.reply ? { rp: r.reply.text } : {}) };
+  });
 }
 export const _test = { mask, DIR };
