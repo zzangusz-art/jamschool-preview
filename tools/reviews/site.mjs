@@ -22,7 +22,7 @@ export function all() {
   if (m !== CACHE.m) { let a = []; try { a = JSON.parse(fs.readFileSync(FILE(), 'utf8')); } catch { a = []; } CACHE = { m, list: Array.isArray(a) ? a : [] }; }
   return CACHE.list;
 }
-export const version = () => `${(all(), CACHE.m)}.${(ssState(), SSC.m)}.${VER}`;
+export const version = () => `${(all(), CACHE.m)}.${(ssState(), SSC.m)}.${(ssAdded(), SAC.m)}.${VER}`;
 function write(list) {
   fs.mkdirSync(DIR(), { recursive: true });
   const tmp = `${FILE()}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify(list, null, 1)); fs.renameSync(tmp, FILE());
@@ -116,5 +116,25 @@ export function ssReply(no, text, user) {
   no = ssNo(no); const t = clean(text, 500), d = ssState(), next = { hidden: { ...d.hidden }, reply: { ...d.reply } };
   if (t) next.reply[no] = { text: t, at: new Date().toISOString(), by: user.name || user.id }; else delete next.reply[no];
   ssWrite(next); return { no, reply: t };
+}
+// ── 어드민에서 올린 스마트스토어 구매평 엑셀(api.mjs ssUpload) — DATA_DIR/reviews/ss-added.json(서버 볼륨, 배포 없이 바로 반영)
+//   { items: { <리뷰글번호>: { pid, n, i, d, s, t, p?, m?, b?, h?, r?, k? } }   저장소(content/reviews)에 없는 글 + 내용이 바뀐 글(새 내용으로 덮음)
+//     blind: { <리뷰글번호>: { at } }                                            스마트스토어에서 블라인드된 글(숨김)
+//     uploads: [ { at, by, file, rows, added, changed, same, blind, skipped, products, from, to } ] }   올린 기록(최근 30번)
+const SAF = () => path.join(DIR(), 'ss-added.json');
+let SAC = { m: -1, d: { items: {}, blind: {}, uploads: [] } };
+export function ssAdded() {
+  let m = 0; try { m = fs.statSync(SAF()).mtimeMs; } catch { m = 0; }
+  if (m !== SAC.m) {
+    let d = {}; try { d = JSON.parse(fs.readFileSync(SAF(), 'utf8')); } catch { d = {}; }
+    const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    SAC = { m, d: { items: obj(d && d.items), blind: obj(d && d.blind), uploads: Array.isArray(d && d.uploads) ? d.uploads : [] } };
+  }
+  return SAC.d;
+}
+export function ssAddedWrite(d) {
+  fs.mkdirSync(DIR(), { recursive: true });
+  const tmp = `${SAF()}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify({ items: d.items, blind: d.blind, uploads: d.uploads.slice(0, 30) })); fs.renameSync(tmp, SAF());
+  SAC = { m: -1, d: { items: {}, blind: {}, uploads: [] } }; VER++;
 }
 export const _test = { mask, DIR };

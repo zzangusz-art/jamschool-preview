@@ -371,8 +371,20 @@ route('GET', '/api/admin/reviews-all', 'client', async ({ query }) => {
   query.set('pid', pid); if (!query.get('n')) query.set('n', '20');
   const r = RVAPI.query(query, { admin: true });
   need(r.status === 200, r.status, r.body.error);
-  return { products: prods, pid: +pid, hiddenCount: RVAPI.hiddenSet().size, pending: RVSITE.counts().pending || 0, ...r.body,
+  return { products: prods, pid: +pid, hiddenCount: RVAPI.hiddenSet().size, pending: RVSITE.counts().pending || 0, ss: RVAPI.ssInfo(), ...r.body,
     items: r.body.items.map(x => ({ ...x, kind: rvKind(x), ph: (x.ps || (x.p ? [x.p] : [])).slice(0, 3).map(p => ({ s: rvPhoto(p, 'f300_300'), l: rvPhoto(p, 'w640') })) })) };
+});
+// 스마트스토어 구매평 엑셀 올리기: { name, data: 'data:...;base64,...' } → 서버 볼륨에 바로 더함(reviews/api.mjs ssUpload). 엑셀 파일은 저장하지 않는다
+route('POST', '/api/admin/reviews-ss-upload', 'client', async ({ data, user }) => {
+  const m = /^data:[^;,]*;base64,([A-Za-z0-9+/=]+)$/.exec(String(data.data || ''));
+  need(m, 400, '엑셀 파일(.xlsx)을 골라 주세요');
+  need(/\.xlsx$/i.test(String(data.name || '')), 400, '스마트스토어에서 받은 엑셀(.xlsx) 파일만 올릴 수 있습니다');
+  const buf = Buffer.from(m[1], 'base64');
+  need(buf.length <= 30 * 1024 * 1024, 400, '엑셀 파일은 30MB 이하로 올려 주세요(기간을 나눠 내려받아 주세요)');
+  let r;
+  try { r = RVAPI.ssUpload(buf, { file: data.name, user }); } catch (e) { if (e instanceof RVAPI.SsError) throw new HttpError(e.status || 400, e.message); throw e; }
+  console.log(`[admin] 스마트스토어 구매평 올림 ${r.file} — 엑셀 ${r.rows} · 새로 ${r.added} · 바뀜 ${r.changed} · 같음 ${r.same} · 블라인드 ${r.blind} — ${user.id}`);
+  return { ok: true, result: r, ss: RVAPI.ssInfo() };
 });
 // 스마트스토어 글: 그 상품에 있는 글인지 확인하고 서버 볼륨에 바로 저장. 예전에 커밋으로 숨긴 글을 다시 보이게 할 때만 커밋도 한다
 const ssOne = (pid, no) => { const x = RVAPI.one(pid, no); need(x && typeof x.n === 'number', 404, '스마트스토어 구매평을 찾을 수 없습니다'); return x; };

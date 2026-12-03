@@ -58,3 +58,55 @@ export function xlsx(sheetName, rows, { widths = [] } = {}) {
     { name: 'xl/styles.xml', data: styles },
   ]);
 }
+
+// ── 엑셀 읽기(첫 시트 → 행 배열, 칸은 모두 글자) — 스마트스토어 구매평 엑셀 올리기(tools/reviews/api.mjs ssUpload)가 쓴다
+//   zip 목차(central directory)로 위치·크기를 찾는다(스마트스토어 파일은 로컬 머리에 크기가 0 인 data descriptor 방식).
+//   압축은 저장(0)·deflate(8)만. 풀린 크기는 파일마다 maxOut 까지(압축 폭탄 막기)
+export class XlsxError extends Error {}
+const XE = m => { throw new XlsxError(m); };
+export function unzip(buf, want, { maxOut = 80 * 1024 * 1024 } = {}) {
+  if (!Buffer.isBuffer(buf) || buf.length < 22) XE('엑셀 파일이 아닙니다');
+  let e = -1; for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (buf.readUInt32LE(i) === 0x06054b50) { e = i; break; }
+  if (e < 0) XE('엑셀 파일이 아닙니다(.xlsx 만 올릴 수 있습니다)');
+  const n = buf.readUInt16LE(e + 10), out = new Map(); let p = buf.readUInt32LE(e + 16);
+  for (let k = 0; k < n; k++) {
+    if (p + 46 > buf.length || buf.readUInt32LE(p) !== 0x02014b50) XE('엑셀 파일이 깨졌습니다');
+    const method = buf.readUInt16LE(p + 10), csize = buf.readUInt32LE(p + 20), nl = buf.readUInt16LE(p + 28), el = buf.readUInt16LE(p + 30), cl = buf.readUInt16LE(p + 32), lho = buf.readUInt32LE(p + 42);
+    const name = buf.toString('utf8', p + 46, p + 46 + nl); p += 46 + nl + el + cl;
+    if (!want(name)) continue;
+    if (lho + 30 > buf.length || buf.readUInt32LE(lho) !== 0x04034b50) XE('엑셀 파일이 깨졌습니다');
+    const at = lho + 30 + buf.readUInt16LE(lho + 26) + buf.readUInt16LE(lho + 28), raw = buf.subarray(at, at + csize);
+    if (raw.length !== csize) XE('엑셀 파일이 깨졌습니다');
+    try { out.set(name, method === 0 ? raw : method === 8 ? zlib.inflateRawSync(raw, { maxOutputLength: maxOut }) : XE('읽을 수 없는 압축 방식입니다')); }
+    catch (err) { if (err instanceof XlsxError) throw err; XE('엑셀 파일을 풀지 못했습니다(너무 크거나 깨짐)'); }
+  }
+  return out;
+}
+const unx = s => s.replace(/&(?:#x([0-9a-fA-F]+)|#(\d+)|(lt|gt|amp|quot|apos));/g, (m, hx, dc, nm) => hx ? String.fromCodePoint(parseInt(hx, 16)) : dc ? String.fromCodePoint(+dc) : { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'" }[nm])
+  .replace(/_x([0-9A-Fa-f]{4})_/g, (m, hx) => String.fromCharCode(parseInt(hx, 16)));
+const txt = s => unx((s.replace(/<rPh\b[\s\S]*?<\/rPh>/g, '').match(/<t\b[^>]*>[\s\S]*?<\/t>|<t\b[^>]*\/>/g) || []).map(t => t.replace(/^<t\b[^>]*>|<\/t>$|^<t\b[^>]*\/>$/g, '')).join(''));
+const colIx = ref => { let n = 0; for (const c of String(ref).replace(/\d+$/, '')) n = n * 26 + (c.charCodeAt(0) - 64); return n - 1; };
+export function readXlsx(buf) {
+  const files = unzip(buf, nm => /^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|worksheets\/[^/]+\.xml)$/.test(nm));
+  const wb = (files.get('xl/workbook.xml') || XE('엑셀 파일이 아닙니다(통합 문서 없음)')).toString('utf8');
+  const rid = (/<sheet\b[^>]*\br:id="([^"]+)"/.exec(wb) || [])[1], rels = (files.get('xl/_rels/workbook.xml.rels') || Buffer.alloc(0)).toString('utf8');
+  const rel = (rels.match(/<Relationship\b[^>]*>/g) || []).find(t => (/\bId="([^"]*)"/.exec(t) || [])[1] === rid);
+  let target = rel && (/\bTarget="([^"]+)"/.exec(rel) || [])[1];
+  target = target ? (target.startsWith('/') ? target.slice(1) : 'xl/' + target.replace(/^\.\//, '')) : 'xl/worksheets/sheet1.xml';
+  const sheet = (files.get(target) || XE('엑셀 첫 시트를 찾지 못했습니다')).toString('utf8');
+  const ss = files.get('xl/sharedStrings.xml'), shared = ss ? (ss.toString('utf8').match(/<si\b[^>]*>[\s\S]*?<\/si>|<si\b[^>]*\/>/g) || []).map(txt) : [];
+  const rows = [];
+  for (const m of sheet.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
+    const r = []; let ci = 0;
+    for (const c of (m[2] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const a = c[1], ref = (/\br="([A-Z]+\d+)"/.exec(a) || [])[1], t = (/\bt="([^"]+)"/.exec(a) || [])[1] || 'n', body = c[2] || '';
+      if (ref) ci = colIx(ref);
+      const v = (/<v\b[^>]*>([\s\S]*?)<\/v>/.exec(body) || [])[1];
+      const val = t === 's' ? (shared[+v] ?? '') : t === 'inlineStr' ? txt((/<is\b[^>]*>([\s\S]*?)<\/is>/.exec(body) || ['', ''])[1]) : v == null ? '' : unx(v);
+      r[ci++] = val;
+    }
+    const at = +(/\br="(\d+)"/.exec(m[1]) || [])[1];
+    if (at > 0) rows[at - 1] = r; else rows.push(r);
+  }
+  return Array.from(rows, r => Array.from(r || [], v => v ?? ''));
+}

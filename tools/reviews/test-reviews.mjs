@@ -8,8 +8,10 @@ import os from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { query, one, handleReviews, connect } from './api.mjs';
+import { query, one, handleReviews, connect, ssUpload, ssInfo, countsOf, topicsOf, SsError } from './api.mjs';
 import * as SITE from './site.mjs';
+import { parseSs, recCmp } from './ss-rows.mjs';
+import { xlsx, zip, readXlsx } from '../admin/xlsx.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), SRC = path.join(ROOT, 'content', 'reviews');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-rv-')), DIR = path.join(TMP, 'reviews-src');
@@ -174,6 +176,65 @@ try {
   const card = ctx.window.RENDER.rvCard({ n: 123456, s: 5, t: '좋아요', p: NMV, rp: '고맙습니다' }, 'x');
   assert.match(card, /data-n="123456" data-rp="1"/); assert.match(card, /aXs3penBB6_03\.jpg\?type=w320/); assert.ok(!/f300_300/.test(card));
   ok('사진 주소: 동영상 썸네일 w320·큰 사진 w640·일반 f300_300·홈페이지 사진 그대로, 카드에 글번호·답글 표시');
+
+  // 10) 엑셀 읽기: 공유 문자열(&#x..; · &amp; · 서식 나뉜 글 · 읽는 법 표시 rPh)·건너뛴 칸·빈 칸·건너뛴 행, 글자 칸(inlineStr)
+  {
+    const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    const sst = `<sst xmlns="${NS}"><si><t>&#xc0c1;&#xd488;</t></si><si><r><t>A</t></r><r><t xml:space="preserve"> &amp; B</t></r><rPh><t>x</t></rPh></si><si><t/></si></sst>`;
+    const sheet = `<worksheet xmlns="${NS}"><dimension ref="A1"/><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c><c r="C1" t="s"><v>1</v></c></row><row r="3"><c r="A3"><v>12</v></c><c r="B3" s="1"/><c r="C3" t="inlineStr"><is><t>&lt;x&gt;</t></is></c><c r="D3" t="s"><v>2</v></c></row></sheetData></worksheet>`;
+    const buf = zip([{ name: 'xl/workbook.xml', data: `<workbook xmlns="${NS}" xmlns:r="r"><sheets><sheet name="S" sheetId="1" r:id="rId7"/></sheets></workbook>` },
+      { name: 'xl/_rels/workbook.xml.rels', data: '<Relationships><Relationship Id="rId7" Type="ws" Target="worksheets/data.xml"/></Relationships>' },
+      { name: 'xl/sharedStrings.xml', data: sst }, { name: 'xl/worksheets/data.xml', data: sheet }]);
+    assert.deepEqual(readXlsx(buf), [['상품', '', 'A & B'], [], ['12', '', '<x>', '']]);
+    assert.throws(() => readXlsx(Buffer.from('이건 엑셀이 아님')), /엑셀 파일이 아닙니다/);
+  }
+  // 스마트스토어 '리뷰 관리' 엑셀 → 구매평(import-ss.py 와 같은 규칙): 가림·사진 주소·한 달 사용·BEST·도움·같은 번호는 마지막·블라인드·없는 상품·빈 글, 주문번호 저장 안 함
+  const HEAD = ['상품번호', '상품명', '리뷰구분', '구매자평점', '포토/영상', '리뷰상세내용', '리뷰도움수', '등록자', '리뷰등록일', '최종수정일', '리뷰글번호', '관련리뷰글번호', '관련리뷰상세내용', '전시상태', '답글여부', '답글등록일시', '베스트리뷰', '베스트리뷰선정일시', '이벤트번호', '혜택지급', '혜택지급일시', '유저정보 등록 항목', '상품주문번호', '풀필먼트사', '리뷰이동일'];
+  const ZW = String.fromCharCode(0x200b), ORDER_NO = '2026102416187801';
+  const R1 = { 상품번호: '7338124791', 상품명: '잠스쿨 3단', 리뷰구분: '한달사용', 구매자평점: '5', '포토/영상': 'https://phinf.pstatic.net/checkout.phinf/20261231_1/a.jpg', 리뷰상세내용: `단단해서 허리가${ZW} 편해요  010-1234-5678 로 연락 a@b.com https://x.y/z\r\n\r\n\r\n좋아요`,
+    리뷰도움수: '3', 등록자: 'ab****', 리뷰등록일: '2026.12.31. 10:00:00', 리뷰글번호: '9000000001', 관련리뷰상세내용: '처음 글이에요', 전시상태: '정상', 베스트리뷰: 'Y', 상품주문번호: ORDER_NO };
+  const R2 = { 상품번호: '4673873956', 상품명: '떡실신', 리뷰구분: '일반', 구매자평점: '4', '포토/영상': 'https://phinf.pstatic.net/image.nmv/shopnbuyer_2026/W9_03.jpg', 리뷰상세내용: '처음 내용', 등록자: 'cd****', 리뷰등록일: '2026.12.30. 09:00:00', 리뷰글번호: '9000000002', 전시상태: '정상', 베스트리뷰: 'N', 상품주문번호: ORDER_NO };
+  const sheetOf = rows => xlsx('리뷰', [HEAD, ...rows.map(o => HEAD.map(h => o[h] ?? ''))]);
+  const SSB = [R1, R2, { ...R2, 리뷰글번호: '9000000003', 전시상태: '블라인드' }, { ...R2, 상품번호: '9465234410', 상품명: '원통 경추 목베개커버', 리뷰글번호: '9000000004' }, { ...R2, 리뷰상세내용: ' ', 리뷰글번호: '9000000005' }, { ...R2, 리뷰상세내용: '나중 내용입니다' }];
+  {
+    const P = parseSs(sheetOf(SSB), topicsOf);
+    assert.equal(P.rows, 5); assert.deepEqual(P.blind, ['9000000003']);
+    assert.deepEqual(P.skipped, { '블라인드·숨김': 1, '홈페이지에 없는 상품 · 원통 경추 목베개커버': 1, '내용 없음': 1 });
+    const [a, b] = P.recs;
+    assert.equal(a.pid, 29); assert.deepEqual(a.rec, { n: 9000000001, i: 'ab****', d: '2026-12-31', s: 5, t: '단단해서 허리가 편해요 (전화번호 가림) 로 연락 (메일 가림)\n\n좋아요', p: '20261231_1/a.jpg', m: 1, b: 1, h: 3, r: '처음 글이에요', ...(topicsOf(29, a.rec.t).length ? { k: topicsOf(29, a.rec.t) } : {}) });
+    assert.equal(b.pid, 30); assert.equal(b.rec.t, '나중 내용입니다', '같은 리뷰글번호는 마지막 것'); assert.equal(b.rec.p, 'https://phinf.pstatic.net/image.nmv/shopnbuyer_2026/W9_03.jpg'); assert.equal(b.rec.s, 4); assert.ok(!b.rec.m && !b.rec.b && !b.rec.r);
+    assert.ok(!JSON.stringify(P).includes(ORDER_NO), '주문번호 저장 안 함');
+    assert.throws(() => parseSs(xlsx('x', [['상품번호', '상품명'], ['1', '2']])), e => e instanceof SsError && /리뷰 관리.*없는 열/.test(e.message));
+  }
+  ok('엑셀 읽기(공유 문자열·서식 글·빈 칸·건너뛴 행)·스마트스토어 엑셀 → 구매평(가림·사진·한 달 사용·BEST·같은 번호·블라인드·없는 상품·빈 글·주문번호 안 남김·다른 엑셀 거절)');
+
+  // 11) 어드민 '스마트스토어 구매평 올리기': 새 글 더함(목록·개수·추천순 자리·주제 숫자), 다시 올리면 그대로, 고친 글·블라인드·다시 보임·저장소 글 고침
+  {
+    const t29 = Q('pid=29').body.total, t30 = Q('pid=30').body.total, c29 = countsOf(29), u = { id: 'tester', name: '시험' };
+    const r1 = ssUpload(sheetOf(SSB), { file: 'review_1.xlsx', user: u });
+    assert.equal(r1.rows, 5); assert.equal(r1.added, 2); assert.equal(r1.same, 0); assert.equal(r1.blind, 0); assert.deepEqual(r1.products, { 29: 1, 30: 1 });
+    assert.equal(r1.skipped['블라인드·숨김'], 1, '모르는 글의 블라인드는 뺀 것으로'); assert.equal(r1.from, '2026-12-30'); assert.equal(r1.to, '2026-12-31');
+    assert.equal(Q('pid=29').body.total, t29 + 1); assert.equal(Q('pid=30').body.total, t30 + 1);
+    const a = one(29, 9000000001); assert.equal(a.p, '20261231_1/a.jpg'); assert.equal(Q('pid=29&sort=new&n=1').body.items[0].n, 9000000001, '최신순 맨 앞');
+    const ssPart = Q('pid=29&n=30&page=1').body.items.filter(x => typeof x.n === 'number');
+    assert.ok(ssPart.every((x, i) => !i || recCmp(ssPart[i - 1], x) <= 0), '스마트스토어 글은 추천순(같은 점수 규칙)');
+    const c29b = countsOf(29); assert.equal(c29b.photo, c29.photo + 1); assert.equal(c29b.month, c29.month + 1); assert.equal(c29b.best, c29.best + 1);
+    for (const k of a.k || []) assert.equal(c29b.topics[k], (c29.topics[k] || 0) + 1);
+    assert.deepEqual(Q('pid=29&c=1').body.counts, c29b); assert.equal(Q('pid=29').body.counts, undefined);
+    const r2 = ssUpload(sheetOf(SSB), { file: 'review_1.xlsx', user: u }); assert.equal(r2.added, 0); assert.equal(r2.same, 2); assert.equal(Q('pid=29').body.total, t29 + 1);
+    const r3 = ssUpload(sheetOf([{ ...R1, 리뷰상세내용: '손님이 고친 글입니다' }]), { file: 'review_2.xlsx', user: u }); assert.equal(r3.changed, 1); assert.equal(one(29, 9000000001).t, '손님이 고친 글입니다');
+    const r4 = ssUpload(sheetOf([{ ...R2, 전시상태: '블라인드' }]), { file: 'b.xlsx', user: u }); assert.equal(r4.blind, 1); assert.equal(Q('pid=30').body.total, t30, '블라인드된 글은 숨김');
+    assert.ok(!Q('pid=30&sort=new&n=5').body.items.some(x => x.n === 9000000002));
+    const r5 = ssUpload(sheetOf([{ ...R2, 리뷰상세내용: '나중 내용입니다' }]), { file: 'c.xlsx', user: u }); assert.equal(r5.changed, 1); assert.equal(Q('pid=30').body.total, t30 + 1, '블라인드가 풀리면 다시 보임');
+    // 저장소(빌드)에 있던 글이 스마트스토어에서 고쳐졌으면 새 내용으로 — 개수는 그대로
+    const old = ssOf(36)[0], t36 = Q('pid=36').body.total;
+    const r6 = ssUpload(sheetOf([{ ...R2, 상품번호: '5006392148', 리뷰글번호: String(old.n), 리뷰상세내용: '다리베개 고친 글', 리뷰등록일: old.d.replace(/-/g, '.') + '. 00:00:00' }]), { file: 'd.xlsx', user: u });
+    assert.equal(r6.changed, 1); assert.equal(r6.added, 0); assert.equal(one(36, old.n).t, '다리베개 고친 글'); assert.equal(Q('pid=36').body.total, t36);
+    const I = ssInfo(); assert.equal(I.uploads.length, 6); assert.equal(I.uploads[0].file, 'd.xlsx'); assert.equal(I.last, '2026-12-31'); assert.equal(I.names['29'], '3단 접이식 매트리스');
+    assert.ok(!fs.readFileSync(path.join(process.env.DATA_DIR, 'reviews', 'ss-added.json'), 'utf8').includes(ORDER_NO), '볼륨에도 주문번호 없음');
+    assert.throws(() => ssUpload(Buffer.from('PK'), { file: 'x.xlsx', user: u }), SsError);
+  }
+  ok('스마트스토어 구매평 올리기: 새 글 2건(목록·최신순·추천순·포토/한 달/BEST/주제 숫자), 다시 올리면 그대로, 고친 글, 블라인드 숨김·다시 보임, 저장소 글 고침, 올린 기록·마지막 날짜');
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 
 console.log(`\n구매평 시험 ${n}개 통과`);

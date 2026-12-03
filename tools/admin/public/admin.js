@@ -908,7 +908,7 @@
   // ── 구매평 관리
   //   홈페이지 손님 구매평: 이 홈페이지에서 산 손님(주문 확인) = 바로 게시, 다른 곳에서 샀다고 적은 손님 = 승인 대기. 게시·숨기기·답글은 바로 반영
   //   모든 구매평: 상품 페이지 '구매평 모아 보기'와 같은 목록(BEST → 홈페이지 → 스마트스토어). 스마트스토어 글 숨기기·BEST 로 올리기는 저장 → 약 2분 뒤 반영
-  const RVF = { tab: 'all', status: 'pending', pid: '', f: 'all', sort: 'rec', q: '', vis: 'all', page: 1 }, RVP = { pending: 0 };
+  const RVF = { tab: 'all', status: 'pending', pid: '', f: 'all', sort: 'rec', q: '', vis: 'all', page: 1 }, RVP = { pending: 0, up: null };
   const STARS = n => '★'.repeat(n) + '☆'.repeat(5 - n);
   const RV_ST = { shown: ['live', '게시'], pending: ['draft', '승인 대기'], hidden: ['bad', '숨김'] };
   async function reviewsMgr() {
@@ -950,7 +950,21 @@
       ${x.kind === 'ss' ? `<details class="rvm__rd"${x.rp ? ' open' : ''}><summary>잠스쿨 답글${x.rp ? ' — 달려 있음' : ' 달기'}</summary><label class="sr-only" for="rp-${h(x.n)}">잠스쿨 답글</label><textarea id="rp-${h(x.n)}" rows="2" maxlength="500" placeholder="상품 페이지 이 구매평 아래에 보입니다. 비우고 저장하면 지웁니다">${h(x.rp || '')}</textarea><div class="actions static"><button class="btn sm" data-reply>답글 저장</button></div></details>` : ''}
       <div class="actions static">${x.kind === 'ss' ? `<button class="btn sm" data-hide="${x.hid ? '' : '1'}">${x.hid ? '다시 보이기' : '숨기기'}</button>${x.hid ? '' : '<button class="btn sm ok" data-best>BEST로 올리기</button>'}` : x.kind === 'best' ? `<a class="btn sm" href="#/site/reviews/REVIEWS/${d.pid}">BEST 구매평에서 고치기·빼기</a>` : '<a class="btn sm" href="#" data-tab="site">홈페이지 손님 구매평에서 관리</a>'}</div></div>`;
     const P = d.products.find(p => p.id === d.pid) || {};
-    v.innerHTML = `<div class="card ofbar">${tabs}</div>
+    // 스마트스토어 구매평 엑셀 올리기(서버 볼륨에 바로 — 1분 안 반영). 다음에 받을 기간을 알 수 있게 들어 있는 마지막 날짜를 보인다
+    const S = d.ss || { uploads: [], last: '', names: {} };
+    const pn = id => (S.names || {})[id] || (d.products.find(p => p.id === +id) || {}).short || `상품 ${id}`;
+    const upSum = u => `엑셀 ${num(u.rows)}건 → 새 구매평 ${num(u.added)}건${u.changed ? ` · 바뀐 글 ${num(u.changed)}건` : ''}${u.same ? ` · 이미 있던 글 ${num(u.same)}건` : ''}${u.blind ? ` · 블라인드 숨김 ${num(u.blind)}건` : ''}`;
+    const upRes = u => { const prods = Object.entries(u.products || {}).map(([id, n]) => `${pn(id)} ${num(n)}`).join(' · '), sk = Object.entries(u.skipped || {}).map(([k, n]) => `${k} ${num(n)}건`).join(', ');
+      return `<div class="box ok" role="status"><b>${u.added ? `새 구매평 ${num(u.added)}건을 넣었습니다` : '새로 넣을 구매평이 없었습니다'}</b>${prods ? ` (${h(prods)})` : ''}${u.added || u.changed || u.blind ? '. 1분 안에 상품 페이지 「구매평 모아 보기」에 반영됩니다.' : '.'}<br><small>${h(u.file || '')} · ${upSum(u)}${u.from ? ` · 글 날짜 ${h(u.from)} ~ ${h(u.to)}` : ''}${sk ? ` · 뺀 것: ${h(sk)}` : ''}</small></div>`; };
+    const lastK = S.last ? `${S.last.slice(0, 4)}년 ${mdK(S.last)}` : '';
+    const ssBox = `<div class="card"><h2>스마트스토어 구매평 올리기</h2>
+        <p class="help">스마트스토어 판매자센터 › 리뷰 › <b>리뷰 관리</b>에서 기간을 정해 조회한 뒤 <b>엑셀 다운로드</b>한 파일을 그대로 올리면, 새 구매평이 1분 안에 상품 페이지에 들어갑니다(다시 배포하지 않음). 같은 글은 한 번만 들어가니 기간이 겹쳐도 괜찮고, 손님이 고친 글은 새 내용으로, 블라인드된 글은 숨깁니다. 커버 단품·위탁 상품처럼 홈페이지에 없는 상품의 구매평은 빠집니다.</p>
+        ${lastK ? `<p class="help">지금 들어 있는 스마트스토어 구매평은 <b>${h(lastK)}</b>까지입니다. 다음에는 이 날짜부터 내려받아 올리면 됩니다.</p>` : ''}
+        <div class="actions static"><input type="file" id="ss-file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" aria-label="스마트스토어 구매평 엑셀 파일"> <button class="btn sm pri" type="button" id="ss-up">올리기</button></div>
+        <div id="ss-out">${RVP.up ? upRes(RVP.up) : ''}</div>
+        ${S.uploads.length ? `<details class="rvm-up"><summary>올린 기록 (최근 ${S.uploads.length}번)</summary><ul>${S.uploads.map(u => `<li>${h(dt(u.at))} · ${h(u.by || '')} · ${h(u.file || '')} — ${upSum(u)}</li>`).join('')}</ul></details>` : ''}</div>`;
+    RVP.up = null;
+    v.innerHTML = `<div class="card ofbar">${tabs}</div>${ssBox}
       <div class="card"><div class="rvm-bar">
         <label>상품 <select id="rv-pid">${d.products.map(p => `<option value="${p.id}" ${p.id === d.pid ? 'selected' : ''}>${h(p.short)} (${num(p.total)})</option>`).join('')}</select></label>
         <label>보기 <select id="rv-f">${[['all', '전체'], ['photo', '포토'], ['best', 'BEST'], ['site', '홈페이지 손님'], ['month', '한 달 사용'], ['r4', '별점 4점'], ['hidden', `숨긴 글 (${num(d.hiddenCount)})`]].map(([k, t]) => `<option value="${k}" ${(k === 'hidden' ? RVF.vis === 'hidden' : RVF.vis !== 'hidden' && RVF.f === k) ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
@@ -967,6 +981,18 @@
     $('#rv-sort').onchange = e => { RVF.sort = e.target.value; again(); };
     $('#rv-qf').onsubmit = e => { e.preventDefault(); RVF.q = $('#rv-q').value.trim(); again(); };
     if ($('#rv-prev')) { $('#rv-prev').onclick = () => { RVF.page--; reviewsMgr(); }; $('#rv-next').onclick = () => { RVF.page++; reviewsMgr(); }; }
+    $('#ss-up').onclick = async () => {
+      const f = $('#ss-file').files[0], b = $('#ss-up');
+      if (!f) { toast('스마트스토어에서 받은 엑셀 파일을 골라 주세요'); return; }
+      if (!/\.xlsx$/i.test(f.name)) { toast('엑셀(.xlsx) 파일만 올릴 수 있습니다'); return; }
+      if (f.size > 30 * 1024 * 1024) { toast('엑셀 파일은 30MB 이하로 올려 주세요(기간을 나눠 내려받아 주세요)'); return; }
+      b.disabled = true; b.textContent = '올리는 중…';
+      try {
+        const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error('파일을 읽지 못했습니다')); r.readAsDataURL(f); });
+        const r = await api('POST', '/api/admin/reviews-ss-upload', { name: f.name, data });
+        RVP.up = r.result; toast(r.result.added ? `새 구매평 ${r.result.added}건을 넣었습니다` : '새로 넣을 구매평이 없었습니다'); reviewsMgr();
+      } catch (err) { fail(err); b.disabled = false; b.textContent = '올리기'; }
+    };
     v.querySelectorAll('.rvm').forEach(box => box.onclick = async e => {
       const b = e.target.closest('button'); if (!b) return;
       const no = box.dataset.no; b.disabled = true;

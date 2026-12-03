@@ -44,6 +44,13 @@
     const label = `홈페이지 구매 ${(+n).toLocaleString('ko-KR')}`, b = $('[data-f="site"]', tabsEl);
     if (b) b.textContent = label; else tabsEl.insertAdjacentHTML('beforeend', `<button type="button" data-f="site" aria-pressed="false">${label}</button>`);
   }
+  // 종류(포토·한 달 사용·BEST)·이야기 숫자: 빌드가 미리 쓴 숫자를 서버가 센 값으로 고친다(어드민에서 올린 스마트스토어 구매평·숨긴 글·홈페이지 손님 글까지)
+  function setCounts(c) {
+    if (!c) return;
+    const fmt = n => (+n).toLocaleString('ko-KR');
+    [['photo', '포토'], ['month', '한 달 사용'], ['best', 'BEST']].forEach(([f, t]) => { const b = $(`[data-f="${f}"]`, tabsEl); if (b && c[f] > 0) b.textContent = `${t} ${fmt(c[f])}`; });
+    $$('.rva__topics [data-k]', el).forEach(b => { const n = b.dataset.k && c.topics ? c.topics[b.dataset.k] : 0, x = $('b', b); if (x && n > 0) x.textContent = fmt(n); });
+  }
   tabsEl.addEventListener('click', e => {
     const b = e.target.closest('button[data-f]'); if (!b) return;
     st.f = b.dataset.f; $$('button', tabsEl).forEach(x => x.setAttribute('aria-pressed', String(x === b))); load(true);
@@ -68,7 +75,7 @@
   // 서버가 있는지 확인하면서 첫 쪽을 받는다(미리보기 사이트는 정적이라 /api 가 없다).
   //   미리 그린 6개와 다르면(어드민에서 숨김·답글, 홈페이지 손님 구매평) 첫 쪽으로 바꿔 그린다
   const sig = a => a.map(x => `${x.n}${x.rp ? '+' : ''}`).join(',');
-  fetch(`/api/reviews?pid=${encodeURIComponent(pid)}&n=10`, { headers: { Accept: 'application/json' } })
+  fetch(`/api/reviews?pid=${encodeURIComponent(pid)}&n=10&c=1`, { headers: { Accept: 'application/json' } })
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
     .then(j => {
       el.classList.add('is-live');
@@ -77,7 +84,7 @@
         list.innerHTML = j.items.map((x, i) => RENDER.rvCard(x, `rva-0-1-${i}`, null)).join('') || '<p class="rva__empty">아직 구매평이 없습니다.</p>';
         st.page = j.page; st.pages = j.pages; st.fresh = false; more.hidden = st.page >= st.pages; UI.fitReviews(list);
       } else more.hidden = j.total <= list.children.length;
-      siteTab(j.site);
+      siteTab(j.site); setCounts(j.counts);
       openFromLink();
     })
     .catch(() => el.classList.add('is-static'));

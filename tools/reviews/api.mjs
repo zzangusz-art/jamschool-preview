@@ -10,7 +10,9 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import * as SITE from './site.mjs';
+import { parseSs, recCmp, ssMap, SsError } from './ss-rows.mjs';
 import { clientIp } from '../client-ip.mjs';
+export { SsError };
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DIR = () => process.env.REVIEWS_DIR || path.join(ROOT, 'content', 'reviews');
@@ -27,7 +29,7 @@ export function repoHidden() {
 let HSET = { key: '', set: new Set() };
 export function hiddenSet() {
   const R = repoHidden(), S = SITE.ssState(), key = `${HID.m}|${SITE.version()}`;
-  if (HSET.key !== key) HSET = { key, set: new Set([...R, ...Object.keys(S.hidden)]) };
+  if (HSET.key !== key) HSET = { key, set: new Set([...R, ...Object.keys(S.hidden), ...Object.keys(SITE.ssAdded().blind)]) };   // + 올린 엑셀에서 블라인드된 글
   return HSET.set;
 }
 const summary = () => { if (!SUM) { try { SUM = JSON.parse(fs.readFileSync(path.join(DIR(), 'summary.json'), 'utf8')); } catch { SUM = { products: {} }; } } return SUM; };
@@ -52,6 +54,15 @@ function data(pid) {
   const v = `${SITE.version()}|${JAM.stamp}|${HID.m}`;
   const hit = DATA.get(pid); if (hit && hit.v === v) return hit;
   let ss = []; try { ss = JSON.parse(fs.readFileSync(path.join(DIR(), `${pid}.json`), 'utf8')); } catch { ss = []; }
+  // 어드민에서 올린 스마트스토어 엑셀(site.mjs ssAdded): 저장소에 있는 글은 새 내용으로 바꾸고(다른 상품으로 옮겨졌으면 뺌), 없는 글은 더한 뒤 추천순으로 다시 줄 세운다
+  const AI = SITE.ssAdded().items, mineA = Object.keys(AI).filter(no => AI[no].pid === +pid);
+  if (Object.keys(AI).length) {
+    const inRepo = new Set(); let touched = false;
+    const rec = o => { const { pid: _p, ...x } = o; return x; };
+    ss = ss.flatMap(x => { const o = AI[String(x.n)]; if (!o) return [x]; inRepo.add(String(x.n)); touched = true; return o.pid === +pid ? [rec(o)] : []; });
+    const extra = mineA.filter(no => !inRepo.has(no)).map(no => rec(AI[no]));
+    if (extra.length || touched) ss = [...ss, ...extra].sort(recCmp);
+  }
   const picks = (JAM.jam.REVIEWS || []).filter(r => String(r.pid) === String(pid) && r.text).map((r, i) => ({ n: `B${pid}-${i + 1}`, i: r.id || '', d: '', s: 5, t: r.text, b: 1, pk: 1, ...(r.opt ? { o: r.opt } : {}), k: topicsOf(pid, r.text) }));
   const mine = SITE.publicItems(pid).map(x => ({ ...x, k: topicsOf(pid, x.t) }));
   const seen = new Set(picks.map(x => norm(x.t)));
@@ -88,7 +99,58 @@ export function query(params, { admin = false } = {}) {
   let idx = order(pid, f, k, sort, admin ? (params.get('vis') === 'hidden' ? 'hidden' : 'all') : 'show');
   if (q) idx = idx.filter(i => list[i].t.toLowerCase().includes(q) || (admin && String(list[i].n) === q));
   const H = hiddenSet(), items = idx.slice((page - 1) * n, page * n).map(i => admin ? { ...list[i], hid: H.has(String(list[i].n)) || undefined } : list[i]);
-  return { status: 200, body: { total: idx.length, page, pages: Math.ceil(idx.length / n), n, site: SITE.publicItems(pid).length, items } };
+  return { status: 200, body: { total: idx.length, page, pages: Math.ceil(idx.length / n), n, site: SITE.publicItems(pid).length, items, ...(params.get('c') === '1' ? { counts: countsOf(pid) } : {}) } };
+}
+// 손님 화면 종류·이야기 숫자(c=1): 빌드가 미리 쓴 숫자를 서버 목록(올린 엑셀·숨긴 글·홈페이지 손님 글까지)으로 고친다
+const CNT = new Map();
+export function countsOf(pid) {
+  const D = data(String(pid)), hit = CNT.get(String(pid)); if (hit && hit.v === D.v) return hit.c;
+  const c = { photo: 0, month: 0, best: 0, topics: {} };
+  for (const i of order(String(pid), 'all', '', 'rec', 'show')) { const x = D.list[i]; if (x.p) c.photo++; if (x.m) c.month++; if (x.b) c.best++; for (const k of x.k || []) c.topics[k] = (c.topics[k] || 0) + 1; }
+  CNT.set(String(pid), { v: D.v, c }); return c;
+}
+
+// ── 어드민 '스마트스토어 구매평 올리기': 스마트스토어 '리뷰 관리' 엑셀을 그대로 받아 서버 볼륨(site.mjs ssAdded)에 더한다 — 1분 안 반영
+//   같은 리뷰글번호: 내용이 같으면 건너뜀, 바뀌었으면 새 내용으로. 블라인드된 글(전시상태 ≠ 정상)은 숨김. 홈페이지에 없는 상품·커버 단품 등은 뺀다(ss-map.json)
+//   엑셀 파일 자체는 저장하지 않는다(주문번호가 들어 있음)
+const SAME_KEYS = ['n', 'i', 'd', 's', 't', 'p', 'm', 'b', 'h', 'r'];
+const canon = x => JSON.stringify(SAME_KEYS.map(k => x[k] ?? null));
+function repoIndex() {
+  const out = new Map();
+  for (const f of (() => { try { return fs.readdirSync(DIR()); } catch { return []; } })()) {
+    if (!/^\d+\.json$/.test(f)) continue;
+    let a = []; try { a = JSON.parse(fs.readFileSync(path.join(DIR(), f), 'utf8')); } catch { a = []; }
+    for (const x of a) out.set(String(x.n), { pid: +f.slice(0, -5), ...x });
+  }
+  return out;
+}
+export function ssUpload(buf, { file = '', user = {} } = {}) {
+  const P = parseSs(buf, topicsOf);
+  if (!P.rows) throw new SsError('엑셀에 구매평이 없습니다');
+  const A = SITE.ssAdded(), items = { ...A.items }, blind = { ...A.blind }, repo = repoIndex(), at = new Date().toISOString();
+  const res = { at, by: String(user.name || user.id || '').slice(0, 30), file: String(file || '').replace(/[\\/]/g, '').slice(0, 80), rows: P.rows,
+    added: 0, changed: 0, same: 0, blind: 0, skipped: { ...P.skipped }, products: {}, from: '', to: '' };
+  for (const { pid, rec } of P.recs) {
+    const no = String(rec.n), cur = items[no] || repo.get(no), wasBlind = !!blind[no];
+    delete blind[no];   // 블라인드가 풀린 글은 다시 보인다
+    if (!res.from || rec.d < res.from) res.from = rec.d; if (!res.to || rec.d > res.to) res.to = rec.d;
+    if (cur && cur.pid === pid && canon(cur) === canon(rec)) { if (wasBlind) res.changed++; else res.same++; continue; }
+    items[no] = { pid, ...rec };
+    if (cur) res.changed++; else { res.added++; res.products[pid] = (res.products[pid] || 0) + 1; }
+  }
+  let known = 0;
+  for (const no of P.blind) if (items[no] || repo.has(no)) { known++; if (!blind[no]) { blind[no] = { at }; res.blind++; } }
+  if (known) { const k = '블라인드·숨김', left = (res.skipped[k] || 0) - known; if (left > 0) res.skipped[k] = left; else delete res.skipped[k]; }
+  SITE.ssAddedWrite({ items, blind, uploads: [res, ...A.uploads] });
+  DATA.clear(); IDX.clear(); CNT.clear();
+  return res;
+}
+// 어드민 표시: 올린 기록 · 가장 최근 스마트스토어 구매평 날짜(다음에 그 뒤부터 내려받으면 된다) · 상품 이름
+export function ssInfo() {
+  const A = SITE.ssAdded(), S = summary();
+  let last = ''; for (const p of Object.values(S.products || {})) if (p.to > last) last = p.to;
+  for (const x of Object.values(A.items)) if (x.d > last) last = x.d;
+  return { uploads: A.uploads.slice(0, 10), last, added: Object.keys(A.items).length, names: ssMap().names };
 }
 // 어드민: 리뷰글번호로 한 건(BEST 로 올리기)
 export function one(pid, no) { const { list } = data(String(pid)); return list.find(x => String(x.n) === String(no)) || null; }
@@ -154,4 +216,4 @@ export async function handleReviews(req, res) {
   } catch (e) { console.error('[reviews]', e); if (!res.headersSent) json(res, 500, { error: '구매평을 불러오지 못했습니다' }); }
   return true;
 }
-export const _test = { reset: () => { SUM = null; TOP = null; DATA.clear(); IDX.clear(); HID = { m: -1, set: new Set() }; HSET = { key: '', set: new Set() }; JAM = { stamp: '', jam: null }; } };
+export const _test = { reset: () => { SUM = null; TOP = null; DATA.clear(); IDX.clear(); CNT.clear(); HID = { m: -1, set: new Set() }; HSET = { key: '', set: new Set() }; JAM = { stamp: '', jam: null }; } };
