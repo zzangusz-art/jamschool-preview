@@ -1321,7 +1321,9 @@
     "angle": "10만 회 반복 압축 영구 줄음률 1%(KS M 6672:2016), 2년 폼 무상 교체, 짧은 구매평 '약 4년 정도 된거 같은데, 아직도 매트리스 쿠션감이 그대로' 인용. 반대 후기 '엉덩이 쪽이 꺼지지 않을까 우려' 함께. 「교체 시기」·「보증」 글과 겹치지 않게 수치 읽기 중심.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-sagging",
+    "date": "2026-12-05"
   },
   {
     "id": "triangle-cushion-leg",
@@ -1334,7 +1336,9 @@
     "angle": "상품 36 상세 문구: 탄탄함 대신 폭신한 쿠션감을 찾으면 삼각 등쿠션을 다리베개로 쓰는 것도 권한다. 다리베개 높이 20·26·33cm, 삼각 등받이쿠션 29,900원. 효능 표현 금지.",
     "category": "사용 팁",
     "product": 38,
-    "status": "todo"
+    "status": "done",
+    "slug": "triangle-cushion-leg",
+    "date": "2026-12-05"
   },
   {
     "id": "topper-storage",
@@ -1347,7 +1351,9 @@
     "angle": "엄마품 메모리폼 토퍼 보관용 고리, 떡실신 보관 스트랩, 3단 접은 크기 67cm. 「접는 매트리스 보관」 글과 겹치지 않게 토퍼·폭신한 매트리스 보관 중심. 토퍼 접은 크기 수치 만들지 않음.",
     "category": "사용 팁",
     "product": 40,
-    "status": "todo"
+    "status": "done",
+    "slug": "topper-storage",
+    "date": "2026-12-05"
   },
   {
     "id": "bed-type-mattress",
