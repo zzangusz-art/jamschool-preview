@@ -1366,7 +1366,9 @@
     "angle": "3단 침대형 7cm 옵션 세 가지(펼친·접은 크기, 무게, 할인가 2026년 10월 기준), 떡실신 침대용 8cm 비교. 「토퍼 매트리스 침대 위」 글과 겹치지 않게 프레임용 옵션 고르기 중심.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "bed-type-mattress",
+    "date": "2026-12-06"
   },
   {
     "id": "pillow-waterproof",
@@ -1379,7 +1381,9 @@
     "angle": "정착베개 제공고시: 속통+겉커버+방수 속커버(PU)+더스트백, 미지근한 물 중성세제 단독 세탁, 건조기 금지, 그늘 실내 건조. 「경추 베개 세탁」 글과 겹치지 않게 방수커버 역할 중심. 목디스크 등 효능 표현 금지(상품 정식명 그대로만).",
     "category": "사용 팁",
     "product": 43,
-    "status": "todo"
+    "status": "done",
+    "slug": "pillow-waterproof",
+    "date": "2026-12-06"
   },
   {
     "id": "two-person-folding",
@@ -1392,7 +1396,9 @@
     "angle": "퀸 150cm=2인, 7cm 6.5kg·12cm 11.5kg, 짧은 구매평 '충분히 단단해서 옆에서 누가 뒤척거려도 많이 흔들리지 않아서 좋아요' 인용. 「퀸 사이즈」·「두 개 붙이기」 글과 겹치지 않게 2인 사용 중심.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "two-person-folding",
+    "date": "2026-12-06"
   },
   {
     "id": "floor-topper",
