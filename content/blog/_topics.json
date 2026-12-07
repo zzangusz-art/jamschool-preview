@@ -1411,7 +1411,9 @@
     "angle": "토퍼를 바닥에 바로 깔려는 질문에 답. 공식 안내 바닥형 12cm=바닥에 바로, 떡실신 바닥용 12cm(제공고시), 바닥면 미끄럼 방지 코팅. 「탄탄한 토퍼」(12cm를 침대 위 토퍼로) 글과 반대 방향인 바닥 사용 중심. 엄마품 토퍼 바닥 사용 여부는 사실 목록에 없으므로 쓰지 않음.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "floor-topper",
+    "date": "2026-12-07"
   },
   {
     "id": "mattress-length",
@@ -1424,7 +1426,9 @@
     "angle": "3단 접이식 전 옵션 길이 200cm, 폭만 75·110·150cm. 떡실신 제공고시도 길이 200. 접으면 깊이 67cm로 줄어듦. 키 수치 권장은 사실 목록에 없으므로 쓰지 않음.",
     "category": "구매 가이드",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-length",
+    "date": "2026-12-07"
   },
   {
     "id": "ttok-thickness",
@@ -1437,7 +1441,9 @@
     "angle": "제공고시 치수: 침대용 8cm(멀티싱글·싱글·슈퍼싱글·퀸), 바닥용 12cm. 할인가 64,000원은 대표가로만 쓰고 옵션별 가격은 쓰지 않음. 「폭신한 바닥 매트리스」 글과 겹치지 않게 8cm/12cm 선택 기준 중심.",
     "category": "구매 가이드",
     "product": 30,
-    "status": "todo"
+    "status": "done",
+    "slug": "ttok-thickness",
+    "date": "2026-12-07"
   },
   {
     "id": "ttok-storage",
