@@ -1,26 +1,23 @@
-<!-- 예약 작업 jamschool-claude-weekly(매주 월 11:30 제안)의 지시문. Claude 데스크톱 예약 작업으로 등록해 쓴다. -->
-잠스쿨(jamschool.kr)의 Claude 답변 노출을 주 1회 직접 측정하고 한국어로 짧게 보고해 줘. 모든 답변·보고는 한국어로 쓴다.
+<!-- 예약 작업 jamschool-claude-weekly(매주 월 11:30)의 지시문. 2026-12-10 등록. 고치면 예약 작업 SKILL.md 도 같이 고친다. -->
+잠스쿨(jamschool.kr) Claude 답변 노출 주 1회 측정. 재현이 2026-12-10에 지시한 작업이다: 측정용 자동 브라우저의 claude.ai 캡처가 확인 화면에 막혀, Claude는 사용자 크롬의 claude.ai 에 주 1회 직접 묻는다(측정\.env 에 ANTHROPIC_API_KEY 가 없어 API 측정은 안 돎). 질문하지 말고 아래를 하고, 한국어 10줄 안팎으로 보고한다.
 
-작업 폴더: C:\Users\user\Desktop\AEO&GEO\1. 제작 진행건\3. 잠스쿨\jamschool-site
-오늘 날짜(KST)를 D 라고 한다. 저장 폴더: 상위 폴더의 측정\AI검색\D\ (없으면 만든다)
+작업 폴더(Bash): `cd "/c/Users/user/Desktop/AEO&GEO/1. 제작 진행건/3. 잠스쿨/jamschool-site"`
+저장 폴더: `C:/Users/user/Desktop/AEO&GEO/1. 제작 진행건/3. 잠스쿨/측정/AI검색/DATE/` (없으면 만든다)
 
-왜 직접 캡처인가: 측정용 자동 브라우저는 claude.ai 확인 화면에 막히고, Claude API 측정은 측정\.env 에 ANTHROPIC_API_KEY 가 있을 때만 매일 자동으로 돈다(지금은 키 없음). 그래서 주 1회 사람이 쓰는 브라우저의 claude.ai 에서 같은 질문을 직접 묻는다.
+하지 않는 것: 로그인·비밀번호 입력, API 키·토큰을 묻거나 파일에 적기, claude.ai 계정 설정 변경, 확인 화면(캡차·Cloudflare) 우회, 사이트 소스 수정·git 커밋·푸시, 지난 날짜 측정 파일 삭제·덮어쓰기. 사용자의 다른 탭은 건드리지 않고 내가 연 탭만 닫는다. 쿠키 배너는 필수 쿠키만 고른다.
 
-1) 질문 목록: tools\monitor\queries.json 의 queries 중 "chat": true 인 12개. 각 항목의 ask(묻는 말)를 그대로 묻고, 파일 이름은 q 로 만든다.
-   파일 이름 규칙(safe): q 에서 영문·숫자·밑줄·한글이 아닌 글자 덩어리를 '_' 하나로 바꾸고 앞뒤 '_' 를 뗀다. 예) "잠스쿨 3단 접이식 매트리스" → claude_잠스쿨_3단_접이식_매트리스.txt
-
-2) 브라우저: Claude in Chrome(사용자 크롬, claude.ai 로그인됨)이 연결돼 있으면 그것을 쓰고 새 탭에서 작업한 뒤 끝나면 내가 연 탭을 닫는다. 연결이 안 되면 앱 내장 브라우저에서 claude.ai 가 로그인돼 있는지 보고 그것을 쓴다. 둘 다 안 되면 측정하지 말고 '브라우저 미연결로 Claude 측정 못 함'이라고 보고하고 끝낸다. 로그인·비밀번호 입력·계정 설정 변경은 하지 않는다.
-
-3) 질문마다:
-   - https://claude.ai/new 를 새로 연다. 화면에 '임시 채팅'(유령 모양) 버튼이 있으면 켜서 기억·이전 대화 영향이 없게 한다. 입력창 옆 도구 메뉴에 웹 검색이 꺼져 있으면 그 대화에서 켠다(계정 설정 화면은 건드리지 않는다).
-   - ask 를 입력하고 보낸다. 답변이 끝날 때까지 기다린다(중지 버튼이 사라지고 답변 아래 복사 버튼이 나올 때, 최대 3분).
-   - 답변 영역의 본문 글과 답변 안 링크(출처 칩·각주 포함, claude.ai·anthropic.com 주소 제외)의 제목과 주소를 읽는다. 출처가 접혀 있으면 펼쳐서 읽는다.
-   - 저장: 측정\AI검색\D\claude_<safe>.txt — 첫 줄 `질문: <ask>`, 빈 줄, 답변 본문, 빈 줄, `[출처]` 한 줄, 그 아래 `1. 제목 주소` 형식으로 한 줄에 하나.
-   - 답변 첫 화면(잠스쿨이 나오면 그 부분이 보이게)을 캡처해 claude_<safe>.png 로 같은 폴더에 둔다(Claude in Chrome 이면 screenshot 의 save_to_disk 경로를 복사, 내장 브라우저면 스크린샷이 저장된 tool-results 파일을 복사).
-   - 질문 사이에 몇 초 쉬고, 한 질문이 실패하면 그 질문만 건너뛰고 이유를 적어 둔다.
-
-4) 기록: 작업 폴더에서 `node tools/monitor/claude-record.mjs --date D` 를 실행한다(답변을 판정해 측정\AI검색\추이.csv 의 그날 claude·capture 행을 바꿔 쓰고 claude-result.json 을 남김).
-
-5) 보고(10줄 안팎): 측정한 질문 수, 공식 홈(jamschool.kr)이 출처·링크로 나온 질문, 잠스쿨 이름만 나온 질문, 함께 자주 나온 경쟁 브랜드, 지난번 측정(추이.csv 의 이전 claude 날짜) 대비 달라진 점, 건너뛴 질문과 이유.
-
-지켜야 할 것: 사이트 소스를 고치지 않는다. git 커밋·푸시하지 않는다. 지난 날짜 측정 파일은 지우거나 덮어쓰지 않는다. API 키를 묻거나 출력하지 않는다. 쿠키 배너가 나오면 '모든 쿠키 거부'(필수 쿠키만)를 고른다.
+1. 한국 날짜: `node -e "console.log(new Date().toLocaleString('sv-SE',{timeZone:'Asia/Seoul'}).slice(0,10))"` → DATE. 저장 폴더에 claude_*.txt 가 12개 다 있으면 4단계로 건너뛴다.
+2. 질문 목록: `node -e "const q=require('./tools/monitor/queries.json').queries.filter(x=>x.chat);console.log(JSON.stringify(q.map(x=>({q:x.q,ask:x.ask}))))"` (12개). 파일 이름: q 에서 영문·숫자·밑줄·한글이 아닌 글자 덩어리를 '_' 하나로 바꾸고 앞뒤 '_' 를 뗀 것 → `claude_<이름>`. 예) "잠스쿨 3단 접이식 매트리스" → claude_잠스쿨_3단_접이식_매트리스
+3. 직접 질문(사용자 크롬, Claude in Chrome)
+   - ToolSearch 한 번: `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__tabs_close_mcp`
+   - 확장이 연결 안 돼 있으면(한 번 다시 시도 후에도) 측정하지 말고 "크롬 미연결로 Claude 측정 못 함"으로 보고하고 끝낸다.
+   - 처음 한 번 tabs_create_mcp 로 새 탭을 만들고 이후 같은 탭을 쓴다. 질문마다:
+     a. `https://claude.ai/new?incognito` 로 이동(임시 채팅 — 기록·메모리 안 남음). 이전 질문 대화가 그대로 보이면 오른쪽 위 X(임시 채팅 끝내기)를 누르고 `https://claude.ai/new` 로 이동한 뒤 오른쪽 위 유령 모양 버튼으로 임시 채팅을 켠다. 로그인 화면이면 멈추고 "claude.ai 로그인 필요"로 보고. 확인 화면이면 멈추고 남은 질문을 건너뛴다.
+     b. 입력창(`div[contenteditable="true"]`)을 눌러 ask 를 그대로 입력하고 Return 으로 보낸다. 다른 말은 덧붙이지 않는다. 웹 검색은 자동으로 켜진다(답변에 '웹 검색함'이 보임). 설정은 바꾸지 않는다.
+     c. 답변이 끝날 때까지 기다린다: 10초 간격으로 마지막 `[data-is-streaming]` 요소의 속성이 "false" 가 될 때까지(최대 3분).
+     d. javascript 로 마지막 `[data-is-streaming]` 요소의 링크(a[href], claude.ai·anthropic.com 제외, 주소 중복 제거)의 `텍스트 주소` 목록과 잠스쿨 언급 수를 읽고, 잠스쿨 문장이 있으면 scrollIntoView 한 다음 computer screenshot 을 찍는다. 본문 innerText 는 결과가 2,000자 안팎에서 잘리므로 `.slice(0,1100)`, `.slice(1100,2200)` … 처럼 나눠 읽는다.
+     e. 저장(Write): `claude_<이름>.txt` — 첫 줄 `질문: <ask>`, 빈 줄, 답변 본문, 빈 줄, `[출처]` 한 줄, 그 아래 `1. 제목 주소` 형식으로 한 줄에 하나(링크가 없으면 `(답변에 출처 링크 없음)`). 스크린샷은 결과에 나온 tool-results 의 `mcp-claude-in-chrome-blob-*.jpg` 파일을 `claude_<이름>.jpg` 로 복사한다.
+     f. 한 질문이 실패하면 그 질문만 건너뛰고 이유를 적어 둔다.
+   - 끝나면 만든 탭을 닫는다.
+4. 기록: `node tools/monitor/claude-record.mjs --date DATE` (답변을 판정해 측정\AI검색\추이.csv 의 그날 claude·capture 행을 바꿔 쓰고 claude-result.json 을 남김). 이어서 상위 폴더에서 `node "C:/Users/user/Desktop/세느루 DB/saenru-db/kit/saenru.mjs" csv "잠스쿨" "측정\\AI검색\\추이.csv"` 로 db 에 넣는다(토큰 오류가 나면 보고에만 적는다).
+5. 보고(10줄 안팎): 측정한 질문 수, 공식 홈(jamschool.kr)이 출처·링크로 나온 질문, 잠스쿨 이름만 나온 질문, 함께 자주 나온 경쟁 브랜드·출처, 지난번 측정(추이.csv 의 이전 claude 날짜) 대비 달라진 점, 건너뛴 질문과 이유. 같은 내용을 상위 폴더 `측정/AI검색/DATE/claude-보고.md` 에 남긴다.
