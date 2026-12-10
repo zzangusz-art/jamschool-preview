@@ -67,9 +67,10 @@ export function readCsv() {
   }
   return rows;
 }
-export function writeRows(date, engines, results) {
+// kinds 를 주면 그 측정 방식(api·serp·gsc·capture) 행만 바꾼다 — 같은 날 Claude API 행과 주 1회 직접 캡처 행이 함께 있을 수 있음
+export function writeRows(date, engines, results, kinds = null) {
   fs.mkdirSync(AI_DIR, { recursive: true });
-  const keep = readCsv().filter(r => !(r.date === date && engines.includes(r.engine)));
+  const keep = readCsv().filter(r => !(r.date === date && engines.includes(r.engine) && (!kinds || kinds.includes(r.kind))));
   const all = keep.concat(results).sort((a, b) => a.date.localeCompare(b.date));
   const line = r => [r.date, r.engine, r.kind, r.query, r.type, r.site ? 1 : 0, r.mall ? 1 : 0, r.brand ? 1 : 0, r.rank ?? '', (r.competitors || []).join('|'), r.blocked ? 1 : 0, r.error || ''].map(cell).join(',');
   fs.writeFileSync(CSV, '\ufeff' + CSV_HEAD.join(',') + '\n' + all.map(line).join('\n') + '\n', 'utf8');

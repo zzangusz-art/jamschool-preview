@@ -99,7 +99,7 @@ const SERP = {
 };
 const BLOCK_RE = /unusual traffic|비정상적인 트래픽|자동화된 요청|로봇이 아닙니다|not a robot|verify you are human|보안 문자|captcha|마지막 한 단계|아래 과제 해결|one last step|solve the challenge/i;   // Bing 확인 단계 화면 포함
 
-const engines = arg('engines', [...Object.keys(API).filter(e => env(API[e].key)), ...Object.keys(SERP)].join(',')).split(',').map(s => s.trim()).filter(e => API[e] || SERP[e]);
+const engines = arg('engines', [...Object.keys(API).filter(e => env(API[e].key)), ...Object.keys(SERP).filter(e => e !== 'google')].join(',')).split(',').map(s => s.trim()).filter(e => API[e] || SERP[e]);
 const want = arg('queries', '');
 const queries = want ? want.split(',').map(s => s.trim()).filter(Boolean).map(q => CFG.queries.find(x => x.q === q) || { q, type: '기타', ask: q }) : CFG.queries;
 const date = arg('date', kstDate());
@@ -167,7 +167,7 @@ if (serpEngines.length) {
 
 // 저장: result.json · 요약 md · 추이.csv
 fs.writeFileSync(path.join(outDir, 'result.json'), JSON.stringify(results, null, 1), 'utf8');
-writeRows(date, [...new Set(results.map(r => r.engine))], results);
+writeRows(date, [...new Set(results.map(r => r.engine))], results, ['api', 'serp']);   // 서치콘솔(gsc)·Claude 직접 캡처(capture) 행은 건드리지 않음
 const ok = results.filter(r => !r.error && !r.blocked);
 const md = [`# 잠스쿨 AI 검색·검색 노출 측정 — ${date}`, '',
   '| 질의 | 유형 | 엔진 | 공식 홈 | 공식몰·스마트스토어 | 상호 언급 | 순위 | 경쟁사 | 비고 |', '|---|---|---|---|---|---|---|---|---|',

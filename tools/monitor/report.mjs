@@ -146,7 +146,7 @@ const visitHtml = !vCur.length ? '<p class="note">이 기간의 방문자 기록
 const todo = [];
 const vLastDay = visits.map(v => v.date).sort().pop();
 if (!vLastDay || vLastDay < to) todo.push(`방문자 수치가 ${vLastDay || '없음'}까지만 있음 — GA4에서 받아 측정/방문자.csv 갱신`);
-const missing = [['ANTHROPIC_API_KEY', 'Claude'], ['OPENAI_API_KEY', 'ChatGPT'], ['GEMINI_API_KEY', 'Gemini'], ['PERPLEXITY_API_KEY', 'Perplexity'], ['NAVER_CLIENT_ID', '네이버 검색 API']].filter(([k]) => !process.env[k]).map(([, n]) => n);
+const missing = [['ANTHROPIC_API_KEY', 'Claude(주 1회 직접 캡처로 대신 잼)'], ['OPENAI_API_KEY', 'ChatGPT'], ['GEMINI_API_KEY', 'Gemini'], ['PERPLEXITY_API_KEY', 'Perplexity'], ['NAVER_CLIENT_ID', '네이버 검색 API']].filter(([k]) => !process.env[k]).map(([, n]) => n);
 if (missing.length) todo.push(`AI 답변 측정 키 없음: ${missing.join(', ')} — 측정/.env 에 넣으면 다음 측정부터 포함`);
 const blk = engines.filter(e => cur.some(r => r.engine === e && r.blocked));
 if (blk.length) todo.push(`검색 결과 화면이 차단된 엔진: ${blk.map(e => ENG[e] || e).join(', ')} — 차단을 피하는 설정은 쓰지 않으므로, 서치콘솔·웹마스터도구의 노출 수치로 보완`);
@@ -189,7 +189,7 @@ td.s{color:#2E7FD9}td.m{color:#5A6FD6}td.b{color:#14A38B}td.n,td.na{color:#C3CCD
 <h2>함께 보인 경쟁 브랜드</h2>${compHtml}
 <h2>블로그(수면 가이드)</h2>${blogHtml}
 <h2>다음 할 일</h2><ul>${todo.map(t => `<li>${esc(t)}</li>`).join('') || '<li>없음</li>'}</ul>
-<p class="foot">측정 방법: 검색 결과 화면(네이버·Bing·구글)은 실제 크롬으로 열어 캡처 후 본문·링크에서 jamschool.kr·jamschool.co.kr·스마트스토어(healingq)·상호를 찾음. 차단 화면이 나오면 그날은 건너뜀. AI 답변(Claude·ChatGPT·Gemini·Perplexity)은 공식 API 에 웹 검색을 켜고 같은 질문을 해 답변·인용 링크로 판정. 원본: 측정/AI검색/&lt;날짜&gt;/, 추이.csv. 생성 ${kstDate()}.</p>
+<p class="foot">측정 방법: 검색 결과 화면(네이버·Bing)은 실제 크롬으로 열어 캡처 후 본문·링크에서 jamschool.kr·jamschool.co.kr·스마트스토어(healingq)·상호를 찾음. 차단 화면이 나오면 그날은 건너뜀. 구글은 2026-12-10부터 검색 화면 대신 서치콘솔 실측 — 그날 같은 검색어(띄어쓰기 무시)로 공식 홈이 1회 이상 노출되면 노출, 순위는 평균 게재순위. Claude 는 주 1회 claude.ai 직접 캡처(질문 12개), ChatGPT·Gemini·Perplexity 와 키가 있을 때의 Claude 는 공식 API 에 웹 검색을 켜고 같은 질문을 해 답변·인용 링크로 판정. 원본: 측정/AI검색/&lt;날짜&gt;/, 추이.csv. 생성 ${kstDate()}.</p>
 </div></body></html>`;
 
 fs.mkdirSync(REPORT_DIR, { recursive: true });

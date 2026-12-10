@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { MEASURE, REPORT_DIR, SITE_ROOT, addDays, kstDate, readCsv } from './lib.mjs';
+import { MEASURE, REPORT_DIR, SITE_ROOT, PROJECT, CFG, addDays, kstDate, readCsv } from './lib.mjs';
 
 const mode = process.argv[2] || 'auto';
 fs.mkdirSync(MEASURE, { recursive: true });
@@ -33,6 +33,10 @@ const has = f => fs.existsSync(path.join(REPORT_DIR, f));
 
 if (mode === 'auto' || mode === 'daily') {
   step('AI 검색·검색엔진 노출 측정', ['tools/monitor/ai-check.mjs']);
+  // 구글 서치콘솔(2026-12-10~: 구글 검색 화면 측정 대신) — 결과 블록을 그날 요약 md 에 붙인다
+  step('구글 서치콘솔', [path.resolve(PROJECT, '..', '_공용', 'gsc-pull.mjs'), '--site', 'jamschool.kr', '--out', path.join(PROJECT, '측정', '서치콘솔'), '--date', today, '--name', '잠스쿨', '--queries', CFG.queries.map(x => x.q).join('|'), '--append', path.join(PROJECT, '측정', 'AI검색', today, `요약_${today}.md`)]);
+  // 하루 단위 검색어 실측(최근 7일 다시 읽음) → 측정/서치콘솔/일별.csv·검색어.csv, 추이.csv 구글 행(kind gsc). Claude 는 주 1회 직접 캡처(claude-record.mjs, 예약 작업 jamschool-claude-weekly)
+  step('구글 서치콘솔 하루 단위', ['tools/monitor/gsc-day.mjs']);
   step('블로그 대표 키워드 점검', ['tools/monitor/keyword-check.mjs']);
   step('전후 비교 화면 캡처', ['tools/monitor/capture-pages.mjs']);
   step('IndexNow 바뀐 주소 알림', ['tools/seo/indexnow.mjs']);
