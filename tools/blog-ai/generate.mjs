@@ -12,7 +12,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, loadPosts } from '../blog/lib.mjs';
-import { BANNED, CATEGORIES, COMPETITORS, OWN_LINK, checkKeyword, checkPost, norm, similar } from './rules.mjs';
+import { BANNED, CATEGORIES, COMPETITORS, OWN_LINK, checkKeyword, checkPost, checkV2, isV2, norm, similar } from './rules.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BLOG = path.join(ROOT, 'content/blog');
@@ -70,7 +70,7 @@ function allowedNumbers(sheet) {
 }
 
 
-function validate(md, { allowed, slugs, keyword, posts = [] }) {
+function validate(md, { allowed, slugs, keyword, posts = [], date }) {
   const errs = [];
   let meta, body;
   try { ({ meta, body } = parseFrontmatter(md)); } catch (e) { return { ok: false, errs: ['머리말 형식 오류: ' + e.message] }; }
@@ -81,7 +81,8 @@ function validate(md, { allowed, slugs, keyword, posts = [] }) {
   if (meta.title && (meta.title.length < 12 || meta.title.length > 60)) errs.push('제목은 12~60자');
   if (meta.description && (meta.description.length < 40 || meta.description.length > 140)) errs.push('설명은 40~140자');
   const len = (body || '').replace(/\s+/g, '').length;
-  if (len < 800 || len > 4500) errs.push(`본문 길이 ${len}자(공백 제외) — 800~4,500자`);
+  const v2 = isV2(meta.date || date); // 2026-12-11 발행분부터 작성 기준 v2(분량·구조·반복 검사)
+  if (!v2 && (len < 800 || len > 4500)) errs.push(`본문 길이 ${len}자(공백 제외) — 800~4,500자`);
   if (!/\n##\s+자주 묻는 질문/.test('\n' + body)) errs.push('"## 자주 묻는 질문" 섹션 없음');
   if ((body.match(/\n###\s+Q\./g) || []).length < 2) errs.push('FAQ 질문(### Q.) 2개 이상 필요');
   if ((body.match(/^##\s/mg) || []).length < 3) errs.push('## 소제목 3개 이상 필요');
@@ -96,6 +97,7 @@ function validate(md, { allowed, slugs, keyword, posts = [] }) {
   }
   if (unknown.size) errs.push(`사실 목록에 없는 수치: ${[...unknown].join(', ')}`);
   errs.push(...checkKeyword(meta, body, keyword || meta.keyword, posts));
+  if (v2) errs.push(...checkV2(body, keyword || meta.keyword));
   return { ok: errs.length === 0, errs, meta, len };
 }
 
@@ -126,20 +128,31 @@ slug: (영문 소문자-하이픈, 주제 뜻이 드러나게)
 category: (구매 가이드 | 사용 팁 | 제품 이야기 | 생활 공간 중 하나)
 tags: (쉼표로 구분 3~5개)
 ---
-(첫 문단: 질문에 대한 답)
+(첫 문단: 질문에 대한 답 2~3문장, 대표 키워드 포함)
 
-## (소제목 3~6개)
+## 한눈에 보기
+
+- (숫자나 조건이 들어간 한 문장, 3~5줄)
+
+## (본문 소제목 4~7개. 절반 이상은 사람이 AI에 묻는 문장 그대로: …인가요? …얼마인가요? …어떻게 하나요? …차이는?)
 ...
 
 ## 자주 묻는 질문
 
 ### Q. (질문)
-(답 1~3문장)
+(답 2~3문장, 앞 본문을 그대로 베끼지 않음)
 
 ### Q. (질문)
-(답 1~3문장)
+(답 2~3문장)
 
-본문은 공백 제외 1,000~2,500자로 씁니다.
+### Q. (질문)
+(답 2~3문장)
+
+본문은 공백 제외 2,500~4,000자로 씁니다(검사 범위 2,000~5,500자). 사실 목록만으로 2,000자를 채우기 어려우면 같은 말을 되풀이하지 말고 그 주제는 쓰지 않습니다.
+- "## 한눈에 보기"는 첫 문단 바로 다음에 둡니다. "요약하자면" 같은 말은 쓰지 않습니다.
+- "##" 소제목은 한눈에 보기·자주 묻는 질문을 포함해 6~9개. 소제목 사이 본문은 250~600자, 900자를 넘으면 소제목을 하나 더 나눕니다.
+- 마크다운 표를 1개 이상 넣습니다(가격·규격·비교·체크리스트). 내부 링크는 2개 이상.
+- 같은 문장(공백 제외 15자 이상)을 두 번 쓰지 않고, 같은 6어절 묶음을 세 번 이상 쓰지 않습니다. 가격 기준 문구처럼 자주 붙는 말도 표 위에 한 번 적거나 표현을 바꿉니다.
 
 [사실 목록]
 ${sheet}`;
@@ -230,7 +243,7 @@ async function writeOne({ client, system, topic, posts, allowed, today }) {
     if (out.refused) { console.log(`거절됨(${out.res.stop_details?.category ?? '분류 없음'}) — ${topic.id} 는 이번 회차에 발행하지 않습니다.`); return; }
     const u = out.res.usage;
     console.log(`[${topic.id}] 응답 ${attempt}차: 입력 ${u.input_tokens} / 캐시 읽기 ${u.cache_read_input_tokens ?? 0} / 출력 ${u.output_tokens} 토큰, 모델 ${out.res.model}`);
-    v = validate(out.text, { allowed, slugs, keyword, posts });
+    v = validate(out.text, { allowed, slugs, keyword, posts, date: today });
     if (v.ok) break;
     console.log('검증 실패:\n  - ' + v.errs.join('\n  - '));
     if (attempt === 1) {

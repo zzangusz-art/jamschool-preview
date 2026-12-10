@@ -34,6 +34,56 @@ export function checkKeyword(meta, body, keyword, posts) {
   return errs;
 }
 
+// 작성 기준 v2(AEO&GEO/블로그_작성기준_v2.md): date 가 V2_FROM 이상인 글에만 적용한다(그 전 글은 v1 기준 그대로)
+export const V2_FROM = '2026-12-11';
+export const isV2 = date => String(date || '') >= V2_FROM;
+const QUESTION = /\?|？|나요|까|무엇|어떻게|왜|얼마|차이/;
+const plainLine = l => l.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/^\s*(?:>|[-*]|\d+[.)])\s*/, '').trim();
+export function checkV2(body, keyword) {
+  const errs = [];
+  const b = String(body || '').replace(/\r/g, '').trim();
+  const len = b.replace(/\s+/g, '').length;
+  if (len < 2000 || len > 5500) errs.push(`[v2] 본문 길이 ${len}자(공백 제외), 2,000~5,500자(목표 2,500~4,000자)`);
+  const lines = b.split('\n');
+  const heads = lines.filter(l => /^##\s/.test(l)).map(l => l.replace(/^##\s+/, '').trim());
+  // 첫 문단(직답) 바로 다음이 "## 한눈에 보기", 그 아래 목록 3~5줄
+  const blocks = b.split(/\n\s*\n/);
+  if (/^#/.test(blocks[0] || '')) errs.push('[v2] 첫 문단(질문에 대한 직답)이 소제목보다 먼저 와야 함');
+  if (!/^##\s+한눈에 보기\s*$/.test((blocks[1] || '').split('\n')[0])) errs.push('[v2] 첫 문단 바로 다음에 "## 한눈에 보기" 필요');
+  else {
+    const sec = b.split(/^##\s+한눈에 보기\s*$/m)[1].split(/^##\s/m)[0];
+    const items = sec.split('\n').filter(l => /^\s*(?:[-*]|\d+[.)])\s+/.test(l)).length;
+    if (items < 3 || items > 5) errs.push(`[v2] 한눈에 보기 목록 ${items}줄, 3~5줄`);
+  }
+  if (heads.length < 6 || heads.length > 9) errs.push(`[v2] ## 소제목 ${heads.length}개, 6~9개(한눈에 보기·자주 묻는 질문 포함)`);
+  const main = heads.filter(h => !/^한눈에 보기$|^자주 묻는 질문/.test(h));
+  const q = main.filter(h => QUESTION.test(h)).length;
+  if (!main.length || q * 2 < main.length) errs.push(`[v2] 질문형 소제목 ${q}/${main.length}개, 본문 소제목의 절반 이상을 질문형으로`);
+  // 소제목 사이 구간 900자(공백 제외) 이하
+  let sec = [], n = 0;
+  const flush = () => { const c = sec.join('').replace(/\s+/g, '').length; if (c > 900) errs.push(`[v2] ${n ? `${n}번째 소제목 아래` : '첫 소제목 앞'} 구간 ${c}자, 900자 이하로 나누기`); sec = []; };
+  for (const l of lines) { if (/^#{2,6}\s/.test(l)) { flush(); n++; } else sec.push(l); }
+  flush();
+  if (!/^\|.*\|\s*\n\|\s*:?-{2,}/m.test(b)) errs.push('[v2] 마크다운 표 1개 이상 필요');
+  if (!/^##\s+자주 묻는 질문/m.test(b) || (b.split(/^##\s+자주 묻는 질문.*$/m)[1].match(/^###\s+Q\./mg) || []).length < 3) errs.push('[v2] "## 자주 묻는 질문"에 ### Q. 3개 이상 필요');
+  const links = new Set([...b.matchAll(/\]\(([^)\s]+)\)/g)].map(m => m[1]).filter(h => !/^https?:/.test(h) || OWN_LINK.test(h)));
+  if (links.size < 2) errs.push(`[v2] 내부 링크 ${links.size}개, 2개 이상`);
+  // 반복: 같은 문장(공백 제외 15자 이상) 2번, 같은 6어절 묶음 3번 이상이면 실패(소제목·표 줄 제외, 대표 키워드가 든 묶음 제외)
+  const text = lines.filter(l => l.trim() && !/^#/.test(l) && !/^\|/.test(l)).map(plainLine);
+  const seen = new Map();
+  for (const s of text.flatMap(l => l.split(/(?<=[.!?。])\s+/))) { const k = norm(s); if (k.length >= 15) seen.set(k, (seen.get(k) || 0) + 1); }
+  const dup = [...seen].filter(([, c]) => c >= 2).map(([k]) => k);
+  if (dup.length) errs.push(`[v2] 같은 문장 반복: "${dup[0].slice(0, 30)}"${dup.length > 1 ? ` 외 ${dup.length - 1}개` : ''}`);
+  const sh = new Map(), kw = norm(keyword);
+  for (const l of text) {
+    const w = l.split(/\s+/).map(x => x.replace(/^[("'“‘]+|[)"'”’.,!?·:;]+$/g, '')).filter(Boolean);
+    for (let i = 0; i + 6 <= w.length; i++) { const k = w.slice(i, i + 6).join(' '); if (kw && norm(k).includes(kw)) continue; sh.set(k, (sh.get(k) || 0) + 1); }
+  }
+  const rep = [...sh].filter(([, c]) => c >= 3);
+  if (rep.length) errs.push(`[v2] 같은 6어절 묶음 ${rep[0][1]}회: "${rep[0][0]}"${rep.length > 1 ? ` 외 ${rep.length - 1}개` : ''}`);
+  return errs;
+}
+
 // 사람이 쓴 글(어드민) 검사: 발행을 막는 것(block)과 고치면 좋은 것(warn)으로 나눈다
 export function checkPost(md, meta, body, posts = []) {
   const block = [], warn = [];
