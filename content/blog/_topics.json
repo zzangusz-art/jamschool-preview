@@ -1694,7 +1694,9 @@
     "angle": "상품 30 제공고시 치수 8가지(멀티싱글·싱글 100cm·슈퍼싱글·퀸 × 침대용 8cm·바닥용 12cm), 겉커버 차콜·네이비·아이보리, 폼 블랙. 가격은 대표 할인가 64,000원만. 「떡실신 두께」 글과 겹치지 않게 폭 중심.",
     "category": "구매 가이드",
     "product": 30,
-    "status": "todo"
+    "status": "done",
+    "slug": "ttok-size",
+    "date": "2026-12-13"
   },
   {
     "id": "mattress-durability",
@@ -1746,7 +1748,9 @@
     "angle": "상품 30 제공고시(소재 폴리에스터·폴리우레탄, 치수, 구성, 제조자, 제조국 대한민국, 세탁 주의)를 예시로 항목 읽는 법. 다른 회사 이름 쓰지 않음.",
     "category": "구매 가이드",
     "product": 30,
-    "status": "todo"
+    "status": "done",
+    "slug": "mattress-label",
+    "date": "2026-12-13"
   },
   {
     "id": "mattress-sway",
@@ -1772,7 +1776,9 @@
     "angle": "압축 복원 약 2일, 서걱 소리 적응(hsk2*** 구매평 인용), 14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담), 수령 후 7일 교환·반품 접수. 몸의 적응 기간 수치는 사실 목록에 없으므로 쓰지 않음.",
     "category": "사용 팁",
     "product": 29,
-    "status": "todo"
+    "status": "done",
+    "slug": "new-mattress-adjust",
+    "date": "2026-12-13"
   },
   {
     "id": "measure-room",
