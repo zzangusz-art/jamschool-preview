@@ -69,6 +69,20 @@ if (rh.status !== 301 || rh.headers.get('location') !== T + '/product-40.html') 
 console.log(`Worker 시험 ${wbad ? wbad + '개 실패' : '통과'}`);
 bad += wbad;
 
+// 배포된 Worker·실제 co.kr 확인: --remote https://jamschool-co-kr-redirect.jamsale33.workers.dev 또는 --remote https://jamschool.co.kr
+const ri = process.argv.indexOf('--remote');
+if (ri > 0) {
+  const base = (process.argv[ri + 1] || 'https://jamschool.co.kr').replace(/\/$/, '');
+  let rbad = 0;
+  for (const [h, u, want] of cases) {
+    if (u.startsWith('//')) continue;
+    const r = await fetch(base + u, { redirect: 'manual' });
+    if (r.status !== 301 || r.headers.get('location') !== T + want) { rbad++; console.log(`✗ 원격 ${u} → ${r.status} ${r.headers.get('location')}`); }
+  }
+  console.log(`원격 시험(${base}) ${rbad ? rbad + '개 실패' : '통과'}`);
+  bad += rbad;
+}
+
 const i = process.argv.indexOf('--live');
 if (i > 0) {
   const base = process.argv[i + 1] || 'http://localhost:8099';
