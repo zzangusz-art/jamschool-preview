@@ -1,0 +1,87 @@
+// 이전 공식몰 301 대응표 시험: node tools/test-legacy-redirect.mjs
+// 서버까지 보려면: node tools/test-legacy-redirect.mjs --live http://localhost:8099 (serve.mjs 를 그 포트로 띄운 뒤)
+import { legacyRedirect } from './legacy-redirect.mjs';
+
+const T = 'https://jamschool.kr';
+const cases = [
+  ['jamschool.co.kr', '/', '/'],
+  ['www.jamschool.co.kr', '/', '/'],
+  ['JAMSCHOOL.CO.KR', '/17', '/product-29.html'],
+  ['jamschool.co.kr', '/15', '/product-30.html'],
+  ['jamschool.co.kr', '/15/', '/product-30.html'],
+  ['jamschool.co.kr', '/18', '/product-40.html'],
+  ['jamschool.co.kr', '/19', '/product-39.html'],
+  ['jamschool.co.kr', '/20', '/shop.html?cat=bedding'],
+  ['jamschool.co.kr', '/25', '/shop.html?cat=mattress'],
+  ['jamschool.co.kr', '/21', '/blog/'],
+  ['jamschool.co.kr', '/22', '/#story'],
+  ['jamschool.co.kr', '/23', '/#review'],
+  ['jamschool.co.kr', '/23/?idx=30', '/#review'],            // 게시글 번호는 상품으로 보지 않음
+  ['jamschool.co.kr', '/24', '/#review'],
+  ['jamschool.co.kr', '/26', '/'],
+  ['jamschool.co.kr', '/27', '/#faq'],
+  ['jamschool.co.kr', '/99', '/'],
+  ['jamschool.co.kr', '/shop_view/?idx=44', '/product-44.html'],
+  ['jamschool.co.kr', '/shop_view/30', '/product-30.html'],
+  ['jamschool.co.kr', '/shop_view/?idx=999', '/shop.html'],
+  ['jamschool.co.kr', '/shop_view', '/shop.html'],
+  ['jamschool.co.kr', '/17/?idx=29', '/product-29.html'],
+  ['jamschool.co.kr', '/20/?idx=36', '/product-36.html'],
+  ['jamschool.co.kr', '/19/?idx=39&bmode=view', '/product-39.html'],
+  ['jamschool.co.kr', '/?idx=41', '/product-41.html'],
+  ['jamschool.co.kr', '/?mode=policy', '/terms.html'],
+  ['jamschool.co.kr', '/?mode=privacy', '/privacy.html'],
+  ['jamschool.co.kr', '/shop_cart', '/cart.html'],
+  ['jamschool.co.kr', '/shop_mypage/?m2=coupon_list', '/mypage.html'],
+  ['jamschool.co.kr', '/shop_payment/?order_code=1', '/mypage.html'],
+  ['jamschool.co.kr', '/login?back_url=Lw%3D%3D', '/login.html'],
+  ['jamschool.co.kr', '/site_join_agree', '/join.html'],
+  ['jamschool.co.kr', '/robots.txt', '/robots.txt'],
+  ['jamschool.co.kr', '/sitemap.xml', '/sitemap.xml'],
+  ['jamschool.co.kr', '/admin', '/'],
+  ['jamschool.co.kr', '/logout.cm?back_url=Lw%3D%3D', '/'],
+  ['jamschool.co.kr', '/17?utm_source=naver&utm_medium=cpc&n_q=x', '/product-29.html?utm_source=naver&utm_medium=cpc'],
+  ['jamschool.co.kr', '/20?utm_source=insta', '/shop.html?cat=bedding&utm_source=insta'],
+  ['jamschool.co.kr', '/27?utm_campaign=a', '/?utm_campaign=a#faq'],
+  ['jamschool.co.kr', '//%zz', '/'],
+];
+
+let bad = 0;
+for (const [h, u, want] of cases) {
+  const got = legacyRedirect(h, u);
+  if (got !== T + want) { bad++; console.log(`✗ ${h}${u} → ${got} (기대 ${T + want})`); }
+}
+for (const h of ['jamschool.kr', 'www.jamschool.kr', 'localhost', '', 'evil.co.kr']) {
+  if (legacyRedirect(h, '/17') !== null) { bad++; console.log(`✗ ${h} 는 그대로 둬야 함`); }
+}
+console.log(`대응표 ${cases.length + 5}개 중 ${cases.length + 5 - bad}개 통과`);
+
+// Cloudflare Worker(같은 파일의 export default) — 요청 주소 그대로 넣어 Location·상태 확인
+const worker = (await import('./legacy-redirect.mjs')).default;
+let wbad = 0;
+for (const [h, u, want] of cases) {
+  if (u.startsWith('//')) continue;   // 브라우저가 보내지 않는 모양
+  const r = await worker.fetch(new Request(`https://${h.toLowerCase()}${u}`, { method: 'GET' }));
+  if (r.status !== 301 || r.headers.get('location') !== T + want) { wbad++; console.log(`✗ Worker ${h}${u} → ${r.status} ${r.headers.get('location')}`); }
+}
+const rh = await worker.fetch(new Request('https://www.jamschool.co.kr/shop_view/?idx=40', { method: 'HEAD' }));
+if (rh.status !== 301 || rh.headers.get('location') !== T + '/product-40.html') { wbad++; console.log('✗ Worker HEAD'); }
+console.log(`Worker 시험 ${wbad ? wbad + '개 실패' : '통과'}`);
+bad += wbad;
+
+const i = process.argv.indexOf('--live');
+if (i > 0) {
+  const base = process.argv[i + 1] || 'http://localhost:8099';
+  const http = await import('node:http');
+  const get = (host, p) => new Promise((ok, no) => http.get(base + p, { headers: { Host: host } }, r => { r.resume(); ok([r.statusCode, r.headers.location]); }).on('error', no));
+  for (const [h, u, want] of cases.slice(0, 8)) {
+    const [s, loc] = await get(h, u);
+    if (s !== 301 || loc !== T + want) { bad++; console.log(`✗ 서버 ${h}${u} → ${s} ${loc}`); }
+  }
+  const [s1] = await get('localhost', '/product-29.html');
+  if (s1 !== 200) { bad++; console.log(`✗ 서버 localhost 상품 페이지 ${s1}`); }
+  const [s2, l2] = await get('jamschool.co.kr', '/admin');
+  if (s2 !== 301 || l2 !== T + '/') { bad++; console.log(`✗ 서버 co.kr /admin → ${s2} ${l2}`); }
+  console.log(`서버 시험 끝(${base})`);
+}
+process.exit(bad ? 1 : 0);

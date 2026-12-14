@@ -16,6 +16,7 @@ import { handleMember } from './member/api.mjs';
 import { earnSweep, trackSweep } from './pay/seedpay.mjs';
 import { reviewOrder } from './pay/seedpay.mjs';
 import { notifyReview } from './pay/notify.mjs';
+import { legacyRedirect } from './legacy-redirect.mjs';
 connectReviews({ reviewOrder, notifyReview });   // 구매평 쓰기: 홈페이지 주문 구매 확인 · 새 구매평 텔레그램 알림
 
 const ROOT = path.resolve(process.argv[2] || '_site');
@@ -64,6 +65,9 @@ const track = () => trackSweep().catch(x => console.error('[pay] 배송 조회',
 setTimeout(track, 120e3).unref(); setInterval(track, 3600e3).unref();
 
 http.createServer(async (req, res) => {
+  // 이전 공식몰 주소(jamschool.co.kr·www)로 온 요청은 무엇보다 먼저 새 홈의 같은 내용 주소로 301 — tools/legacy-redirect.mjs
+  const legacy = legacyRedirect(String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0], req.url);
+  if (legacy) { res.writeHead(301, { Location: legacy, 'Cache-Control': 'public, max-age=86400' }); res.end(); return; }
   // 관리자 어드민(/admin, /api/admin/*) — 정식 주소 이동·정적 파일보다 먼저
   if (await handleAdmin(req, res)) return;
   // 홈페이지 결제(/api/pay/*) — 씨드페이먼츠 결제창·결제통보, tools/pay/seedpay.mjs
