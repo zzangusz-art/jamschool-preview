@@ -96,10 +96,13 @@ strong, b { font-weight: 700; color: var(--ink); }
 .btn--line { border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
 .btn--line:hover { border-color: var(--ink); }
 .btn--ghost { background: rgba(255, 255, 255, .16); color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); backdrop-filter: blur(8px); }
-.btn--npay { background: #03C75A; color: #fff; }
-.btn--npay:hover { background: #02B351; }
-.btn--kpay { background: #FEE500; color: #191919; }
+.btn--npay { background: #00DE5A; color: #000; }
+.btn--npay:hover { background: #00CC53; }
+.btn--kpay { background: #FEE500; color: #000; }
 .btn--kpay:hover { background: #F2D900; }
+/* 간편결제 공식 로고(sprite i-npay-logo 204×70 · i-kpay-logo 57.2×22) — .btn svg 의 20×20 을 덮어씀 */
+.btn .pay-logo--n { width: 61px; height: 21px; }
+.btn .pay-logo--k { width: 57px; height: 22px; }
 .btn--sm { min-height: 40px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
 .btn--block { width: 100%; }
 .btn svg { width: 20px; height: 20px; flex: none; }

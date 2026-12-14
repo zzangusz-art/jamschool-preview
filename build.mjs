@@ -332,8 +332,8 @@ function infoHTML(p) {
     </div>
     <div class="pd-btns2">
       <div class="pd-easy">
-        <button class="btn btn--npay" type="button" id="pd-npay" aria-label="네이버페이로 구매"><b class="pd-easy__n" aria-hidden="true">N</b>Pay 구매</button>
-        <button class="btn btn--kpay" type="button" id="pd-kpay" aria-label="카카오페이로 구매"><b class="pd-easy__k" aria-hidden="true">pay</b>카카오페이 구매</button>
+        <button class="btn btn--npay" type="button" id="pd-npay" aria-label="네이버페이로 구매"><svg class="pay-logo pay-logo--n" aria-hidden="true" focusable="false"><use href="#i-npay-logo"/></svg>구매</button>
+        <button class="btn btn--kpay" type="button" id="pd-kpay" aria-label="카카오페이로 구매"><svg class="pay-logo pay-logo--k" aria-hidden="true" focusable="false"><use href="#i-kpay-logo"/></svg>구매</button>
       </div>
       <button class="btn btn--line btn--sm" type="button" id="pd-share">${svg('i-share')}공유하기</button>
     </div>
@@ -598,7 +598,7 @@ page('shop.html', {
   page('cart.html', { title: '장바구니 | 잠스쿨', desc: '잠스쿨 장바구니', noindex: true, bodyclass: 'page-cart', main, js: ['cart.js'] });
 }
 {
-  const MARK = { npay: '<b class="npay-mark" aria-hidden="true">N</b>', kakaopay: '<b class="kpay-mark" aria-hidden="true">pay</b>' };
+  const MARK = { npay: '<svg class="pay-sym pay-sym--n" aria-hidden="true" focusable="false"><use href="#i-npay-sym"/></svg>', kakaopay: '<svg class="pay-sym pay-sym--k" aria-hidden="true" focusable="false"><use href="#i-kpay-sym"/></svg>' };
   const PAY = CHECKOUT.pay.map((m, i) => `<button class="paym__opt${m.id === 'npay' ? ' paym__opt--npay' : m.id === 'kakaopay' ? ' paym__opt--kakao' : ''}" type="button" role="radio" aria-checked="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-v="${m.id}">${MARK[m.id] || ''}${esc(m.label)}</button>`).join('');
   const dl = rows => `<dl class="agree__dl">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const AGREE = [

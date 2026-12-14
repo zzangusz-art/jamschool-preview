@@ -71,11 +71,7 @@
 .pd-btns2 { margin-top: 8px; display: grid; gap: 8px; }
 /* 간편결제 두 개를 한 줄로(네이버페이 · 카카오페이) */
 .pd-easy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.pd-easy .btn { padding: 0 10px; gap: 6px; }
-.pd-easy__n { font-weight: 900; }
-.pd-easy__k { display: inline-grid; place-items: center; height: 20px; padding: 0 6px; border-radius: 10px; background: #191919; color: #FEE500; font-size: 12px; font-weight: 900; letter-spacing: -.02em; }
-@media (max-width: 420px) { .pd-easy__k { display: none; } }
-@media (max-width: 359px) { .pd-easy .btn { font-size: 15px; padding: 0 6px; } }
+.pd-easy .btn { padding: 0 10px; gap: 7px; }
 .pd-btns2 .btn--sm { justify-self: start; }
 
 /* 탭 */

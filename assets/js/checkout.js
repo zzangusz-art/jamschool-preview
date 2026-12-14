@@ -116,7 +116,7 @@
   }
   function setupPay(list) {
     payList = list;
-    const MARK = { npay: '<b class="npay-mark" aria-hidden="true">N</b>', kakaopay: '<b class="kpay-mark" aria-hidden="true">pay</b>' };
+    const MARK = { npay: '<svg class="pay-sym pay-sym--n" aria-hidden="true" focusable="false"><use href="#i-npay-sym"/></svg>', kakaopay: '<svg class="pay-sym pay-sym--k" aria-hidden="true" focusable="false"><use href="#i-kpay-sym"/></svg>' };
     if (list !== CHECKOUT.pay) $('#paym').innerHTML = list.map((m, i) => `<button class="paym__opt${m.id === 'npay' ? ' paym__opt--npay' : m.id === 'kakaopay' ? ' paym__opt--kakao' : ''}" type="button" role="radio" aria-checked="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-v="${esc(m.id)}">${MARK[m.id] || ''}${esc(m.label)}</button>`).join('');
     payBtns = $$('#paym [role="radio"]');
     payBtns.forEach((b, i) => {
