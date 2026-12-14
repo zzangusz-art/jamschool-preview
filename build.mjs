@@ -40,7 +40,7 @@ function send(n,p){w.dataLayer.push(Object.assign({event:'jam_'+n},p));if(typeof
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',id=a.id||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,40);
 if(/smartstore\\.naver\\.com/.test(h))send('store_click',{link_url:h,label:t});else if(/^tel:/.test(h))send('call_click',{link_url:h});
 else if(/kakao/.test(h))send('kakao_click',{link_url:h});else if(/jamschool\\.co\\.kr/.test(h))send('mall_click',{link_url:h,label:t});
-else if(/^(pd-buy|pd-npay|bb-buy|sh-buy)$/.test(id))send('buy_click',{label:t});else if(id==='sh-cart')send('cart_click',{label:t});},true);
+else if(/^(pd-buy|pd-npay|pd-kpay|bb-buy|sh-buy)$/.test(id))send('buy_click',{label:t});else if(id==='sh-cart')send('cart_click',{label:t});},true);
 ${SRC_JS}})();</script>`;
 // 광고 픽셀(메타·카카오·구글 광고 전환·네이버 전환): 운영 주소(jamschool.kr)에서만 켠다. 페이지 보기는 자동, 상품 보기·장바구니·주문서·구매는 window.jamAd(종류, 값)로
 //   종류: view(상품 상세) · cart(장바구니 담기, ui.js) · checkout(주문서 제출, checkout.js) · purchase(결제 완료, complete.js — 주문번호당 한 번)
@@ -331,7 +331,10 @@ function infoHTML(p) {
       <button class="btn btn--primary" type="button" id="pd-buy">구매하기</button>
     </div>
     <div class="pd-btns2">
-      <button class="btn btn--npay btn--block" type="button" id="pd-npay">N Pay 네이버페이로 구매</button>
+      <div class="pd-easy">
+        <button class="btn btn--npay" type="button" id="pd-npay" aria-label="네이버페이로 구매"><b class="pd-easy__n" aria-hidden="true">N</b>Pay 구매</button>
+        <button class="btn btn--kpay" type="button" id="pd-kpay" aria-label="카카오페이로 구매"><b class="pd-easy__k" aria-hidden="true">pay</b>카카오페이 구매</button>
+      </div>
       <button class="btn btn--line btn--sm" type="button" id="pd-share">${svg('i-share')}공유하기</button>
     </div>
   </div>`;

@@ -135,7 +135,7 @@
     toast('장바구니에 담았습니다.', { action: '보기', onAction: () => openLayer('cart') });
   }
   // 구매하기: 고른 옵션만 주문서로(장바구니는 그대로). 결제 방식은 data.js CHECKOUT.mode 를 따른다
-  // pay: 주문서에서 미리 고를 결제 수단(N Pay 버튼 → 'npay')
+  // pay: 주문서에서 미리 고를 결제 수단(N Pay 버튼 → 'npay', 카카오페이 버튼 → 'kakaopay')
   function doBuy(e, pay) {
     if (needOptions()) return;
     const opener = e && e.currentTarget;
@@ -145,6 +145,7 @@
   $('#pd-cart').addEventListener('click', doCart);
   $('#pd-buy').addEventListener('click', e => doBuy(e));
   if ($('#pd-npay')) $('#pd-npay').addEventListener('click', e => doBuy(e, 'npay'));
+  if ($('#pd-kpay')) $('#pd-kpay').addEventListener('click', e => doBuy(e, 'kakaopay'));
   $('#sh-cart').addEventListener('click', doCart);
   $('#sh-buy').addEventListener('click', e => doBuy(e));
   $('#pd-share').addEventListener('click', async () => {

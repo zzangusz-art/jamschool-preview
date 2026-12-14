@@ -98,6 +98,8 @@ strong, b { font-weight: 700; color: var(--ink); }
 .btn--ghost { background: rgba(255, 255, 255, .16); color: #fff; border: 1.5px solid rgba(255, 255, 255, .5); backdrop-filter: blur(8px); }
 .btn--npay { background: #03C75A; color: #fff; }
 .btn--npay:hover { background: #02B351; }
+.btn--kpay { background: #FEE500; color: #191919; }
+.btn--kpay:hover { background: #F2D900; }
 .btn--sm { min-height: 40px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
 .btn--block { width: 100%; }
 .btn svg { width: 20px; height: 20px; flex: none; }
