@@ -171,7 +171,6 @@
 .rva.is-static .rva__topics, .rva.is-static .rva__bar { display: none; }
 .rva__more { margin: 14px auto 0; display: flex; }
 .rva__empty { padding: 26px 0; text-align: center; color: var(--sub); }
-.rva__src { margin-top: 12px; }
 .rva-c { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
 .rva-c__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px; }
 .rva-c__top .stars { font-size: 14px; }

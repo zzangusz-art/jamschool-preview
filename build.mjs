@@ -415,7 +415,6 @@ function rvAllHTML(p, photoStrip) {
     <p class="rva__info" aria-live="polite"></p>
     <div class="rva__list">${(() => { const seen = new Set(picks.map(x => rvNorm(x.t))); return [...picks, ...RV.top(p.id).filter(x => !seen.has(rvNorm(x.t)))].slice(0, 6); })().map((x, i) => R.rvCard(x, `rva-s${i}`)).join('')}</div>
     <button class="btn btn--line rva__more" type="button" hidden>구매평 더 보기</button>
-    <p class="note rva__src">스마트스토어 구매평은 손님이 남긴 원문 그대로이고 아이디는 스마트스토어에서 가린 그대로입니다. 「홈페이지 구매」는 이 홈페이지에서 산 손님이 주문 확인 뒤 쓴 글이고, 다른 곳에서 산 손님의 글은 잠스쿨이 확인한 뒤 올립니다.</p>
   </section>`;
 }
 function reviewsHTMLp(p) {
