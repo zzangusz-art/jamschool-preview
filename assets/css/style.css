@@ -243,8 +243,8 @@ strong, b { font-weight: 700; color: var(--ink); }
 .hs__replay { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 700; color: var(--ink); box-shadow: var(--sh-1); }
 .hs__replay svg { width: 14px; height: 14px; }
 @media (max-width: 420px) { .hs__replay span { display: none; } .hs__replay { width: 36px; padding: 0; justify-content: center; } }
-/* 양옆 넘김 화살표(2026-12-15): 휴대폰은 사진 칸(폭의 2/3 높이) 세로 가운데 양끝, PC 는 아래 가로 화면 규칙 */
-.hs__arrow { position: absolute; z-index: 3; top: calc(100vw / 3); width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .82); color: var(--ink); box-shadow: 0 6px 18px -6px rgba(16, 40, 72, .4); backdrop-filter: blur(6px); transition: background .2s var(--ease), transform .2s var(--ease); }
+/* 양옆 넘김 화살표(2026-12-15): 휴대폰은 사진 칸(--hs-img-h) 세로 가운데 양끝, PC 는 아래 가로 화면 규칙 */
+.hs__arrow { position: absolute; z-index: 3; top: calc(var(--hs-img-h, 66.67vw) / 2); width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .82); color: var(--ink); box-shadow: 0 6px 18px -6px rgba(16, 40, 72, .4); backdrop-filter: blur(6px); transition: background .2s var(--ease), transform .2s var(--ease); }
 .hs__arrow svg { width: 20px; height: 20px; }
 .hs__prev { left: 10px; }
 .hs__next { right: 10px; }
@@ -254,9 +254,11 @@ strong, b { font-weight: 700; color: var(--ink); }
 @media (max-aspect-ratio: 1/1) {
   .hs--render .hs__img { background: var(--hs-img-bg); }
   .hs--render .hs__img img { object-fit: contain; }   /* 3D 컷은 잘리지 않게 전체를 보여 준다 */
-  /* 사진 칸은 화면 폭 기준(3:2) — 브라우저 위아래 막대 높이와 상관없이 같은 폭이면 같은 모양 */
+  /* 사진 칸 높이(--hs-img-h): 첫 화면 높이(--hero-h, svh 기준이라 브라우저 막대가 오르내려도 그대로)에서 문구 몫(약 310px)을 뺀 만큼.
+     최소 폭의 2/3(3:2, 예전 크기) · 최대 정사각(사진 전체) — 화면이 넉넉한 휴대폰일수록 사진이 더 보이고, 문구는 첫 화면 안에 남는다(2026-12-15) */
+  .hero__slides { --hs-img-h: clamp(66.67vw, calc(var(--hero-h) - 310px), 100vw); }
   .hs { grid-template-rows: auto 1fr; }
-  .hs__img { align-self: start; aspect-ratio: 3 / 2; }
+  .hs__img { align-self: start; height: var(--hs-img-h); }
   .hs__copy { padding: 16px var(--gutter) 24px; }
   .hs__title { font-size: clamp(26px, 7vw, 40px); }
   .hs__sub { font-size: clamp(15px, 4vw, 19px); }
@@ -276,14 +278,20 @@ strong, b { font-weight: 700; color: var(--ink); }
   .hs__prev { left: max(10px, calc(var(--hs-side) / 2 - 26px)); }
   .hs__next { right: max(10px, calc(var(--hs-side) / 2 - 26px)); }
   .hs { grid-template-rows: none; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
-  /* 사진은 원본(1000~1600px)보다 크게 늘어나지 않도록 최대 720px 정사각 카드로 */
-  .hs__img { order: 2; display: grid; place-items: center; padding: clamp(24px, 4vh, 48px) var(--hs-side) clamp(24px, 4vh, 48px) 0; }
-  .hs__img img { position: relative; inset: auto; width: min(100%, calc(var(--hero-h) - clamp(48px, 8vh, 96px)), 720px); height: auto; aspect-ratio: 1; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(16, 40, 72, .35); }
+  /* 사진은 원본(1000~1080px)보다 크게 늘어나지 않도록 최대 820px 정사각 카드로.
+     2026-12-15 사진을 더 크게: 최대 720→820px, 위아래 여백을 줄여 첫 화면 높이를 더 쓰고, 넓은 화면(1280px~)은 문구 칸을 줄여 사진 칸을 넓힌다(아래 규칙) */
+  /* picture 가 display:contents 라 빈 <source> 가 격자 한 칸을 차지해 사진이 아래로 밀렸다(1920 폭에서 약 50px) — source 는 칸에서 빼고 사진은 한 칸에 위아래 가운데 */
+  .hs__img source { display: none; }
+  .hs__img { order: 2; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: clamp(16px, 3vh, 32px) var(--hs-side) clamp(16px, 3vh, 32px) 0; }
+  .hs__img img { position: relative; inset: auto; width: min(100%, calc(var(--hero-h) - clamp(32px, 6vh, 64px)), 820px); height: auto; aspect-ratio: 1; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(16, 40, 72, .35); }
   .hs--dark .hs__img img { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
   .hs__copy { justify-content: center; padding: 40px clamp(24px, 5vw, 80px) 40px var(--hs-side); }
+  .hs__title { font-size: clamp(32px, 4.4vw, 56px); }   /* 1280px~ 은 56px 그대로, 1024 폭은 45px — 좁은 가로 화면에서 제목 앞줄이 꺾이지 않게 */
   .hs__chips li { font-size: 14px; padding: 6px 13px; }
   .hs__ui { left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); right: auto; width: min(440px, 40vw); bottom: clamp(18px, 4vh, 40px); }
 }
+/* 넓은 PC(1280px~): 문구 칸은 글 폭 400px(가장 긴 제목 줄 약 385px·칩 한 줄 370px)만 두고 나머지를 사진 칸으로 */
+@media (min-aspect-ratio: 1/1) and (min-width: 1280px) { .hs { grid-template-columns: calc(var(--hs-side) + 440px) minmax(0, 1fr); } .hs__copy { padding-right: 40px; } }
 @media (min-aspect-ratio: 1/1) and (max-height: 620px) { .hs__chips { display: none; } .hs__copy { padding-top: 20px; } }
 @media (prefers-reduced-motion: reduce) { .hs, .hero__reel, .hero__slides { transition: none; } }
 
