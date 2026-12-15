@@ -32,7 +32,7 @@ python -m http.server 5517 --directory jamschool-site
 | `assets/js/render.js` | 브라우저/빌드 공용 마크업 함수 |
 | `assets/js/ui.js` | 모달·드로어·바텀시트·토스트·아코디언·탭·장바구니·라이트박스 |
 | `assets/js/home.js` | 히어로 스크롤 연출, 접기 시퀀스, 상품 필터·빠른보기, 사이즈 추천 |
-| `assets/js/product.js` | 갤러리, 옵션 선택, 구매바, 탭 스크롤스파이, 상세 접기, 상세 유튜브 |
+| `assets/js/product.js` | 갤러리, 옵션 선택, 구매바, 탭 스크롤스파이, 상세 유튜브 |
 | `assets/js/detail-<id>.js` | 상품별 상세 이미지 목록(순서·크기·대체텍스트, 제외·부분 삭제 사유는 파일 머리 주석). 빌드 전용 |
 | `assets/img/**/*.webp` | jpg/png 마다 같은 이름의 WebP. 페이지는 `<picture>`로 WebP를 쓰고 원본은 폴백 |
 | `assets/img/detail/<id>/` | 상세 이미지 (NN = 공식몰 상세의 N번째) |

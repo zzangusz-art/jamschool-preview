@@ -226,7 +226,7 @@ idx = fill(idx, 'products', PRODUCTS.filter(p => !p.brand).slice(0, 9).map(p => 
       ? `<a class="btn btn--primary" href="${R.href(p)}">제품 보기</a>${d.cta2 ? `<a class="btn btn--line" href="${esc(d.cta2[1])}">${esc(d.cta2[0])}</a>` : `<button class="btn btn--line" type="button" data-quick="${p.id}">빠른 보기</button>`}`
       : d.cta2 ? `<a class="btn btn--primary" href="${esc(d.cta2[1])}">${esc(d.cta2[0])}</a><a class="btn btn--line" href="shop.html">전체 상품 보기</a>`   // 상품 없는 이벤트 배너
         : `<a class="btn btn--primary" href="shop.html">전체 상품 보기</a>`;
-    return `<article class="hs${d.dark ? ' hs--dark' : ''}${d.render ? ' hs--render' : ''}${i === 0 ? ' is-on' : ''}" id="hs-${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SL.length}: ${esc(label)}" style="--hs-bg:${d.bg}${d.render ? `;--hs-img-bg:${d.render}` : ''}"${i ? ' aria-hidden="true" inert' : ''}>
+    return `<article class="hs${d.dark ? ' hs--dark' : ''}${d.render ? ' hs--render' : ''}${i === 0 ? ' is-on' : ''}" id="hs-${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SL.length}: ${esc(label)}" style="--hs-bg:${d.bg}${d.render ? `;--hs-img-bg:${d.render}` : ''}${/^\d{1,3}$/.test(d.pos ?? '') && d.pos !== '50' ? `;--hs-pos:${d.pos}%` : ''}"${i ? ' aria-hidden="true" inert' : ''}>
       <div class="hs__img">${R.pic(d.img, `alt="" width="${d.size || 1000}" height="${d.size || 1000}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"`)}</div>
       <div class="hs__copy"><p class="hs__eyebrow">${esc(d.eyebrow.replace('{rv}', p ? p.reviews.toLocaleString('ko-KR') : ''))}</p><${T} class="hs__title"${i === 0 ? ' id="hero-t"' : ''}>${esc(d.title[0])}<em>${esc(d.title[1])}</em></${T}><p class="hs__sub">${esc(d.sub)}</p><ul class="hs__chips">${d.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>${price}<div class="hs__cta">${cta}</div></div>
     </article>`;
@@ -437,7 +437,7 @@ function mainHTML(p) {
     <div class="pd__top">${galleryHTML(p)}${infoHTML(p)}</div>
   </div>
   <nav class="pd-tabs" aria-label="상품 정보 메뉴"><div class="wrap"><a href="#detail" aria-current="true">상세정보</a><a href="#spec">제품 정보</a><a href="#reviews">구매평 <small>${p.reviews.toLocaleString('ko-KR')}</small></a><a href="#qna">Q&amp;A</a><a href="#ship">배송·교환</a></div></nav>
-  <section class="pd-sec" id="detail" aria-labelledby="detail-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="detail-t">상세정보</h2>${keysHTML(p)}<div class="dt-wrap is-folded" id="dt-wrap">${detailHTML(p)}<div class="dt-more"><button class="btn btn--line" type="button" id="dt-more" aria-expanded="false" aria-controls="dt-wrap">상세정보 펼쳐보기${svg('i-down')}</button></div></div></div></section>
+  <section class="pd-sec" id="detail" aria-labelledby="detail-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="detail-t">상세정보</h2>${keysHTML(p)}<div class="dt-wrap" id="dt-wrap">${detailHTML(p)}</div></div></section>
   <section class="pd-sec" id="spec" aria-labelledby="spec-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="spec-t">제품 정보</h2>${specHTML(p)}</div></section>
   <section class="pd-sec" id="reviews" aria-labelledby="reviews-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="reviews-t">구매평</h2>${reviewsHTMLp(p)}</div></section>
   <section class="pd-sec" id="qna" aria-labelledby="qna-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="qna-t">자주 묻는 질문</h2>${qnaHTML(p)}</div></section>

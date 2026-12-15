@@ -205,7 +205,7 @@ strong, b { font-weight: 700; color: var(--ink); }
 .hs { position: relative; grid-area: 1 / 1; min-height: var(--hero-h); display: grid; grid-template-rows: calc(var(--hero-h) * .5) 1fr; background: var(--hs-bg, #EEF5F9); opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), visibility .6s; }
 .hs.is-on { opacity: 1; visibility: visible; }
 .hs__img { position: relative; overflow: hidden; }
-.hs__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hs__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--hs-pos, 50%); }   /* --hs-pos: 휴대폰에서 잘릴 때 보일 세로 위치(data.js pos) */
 .hs__copy { display: flex; flex-direction: column; justify-content: flex-start; padding: 20px var(--gutter) 28px; }
 .hs__eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .04em; color: var(--sky-ink); }
 .hs__title { margin-top: 6px; font-size: clamp(28px, 7.6vw, 56px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.16; color: var(--ink); }
@@ -242,7 +242,14 @@ strong, b { font-weight: 700; color: var(--ink); }
 .hs__btn svg { width: 18px; height: 18px; }
 .hs__replay { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 700; color: var(--ink); box-shadow: var(--sh-1); }
 .hs__replay svg { width: 14px; height: 14px; }
-@media (max-width: 420px) { .hs__prev, .hs__next { display: none; } .hs__replay span { display: none; } .hs__replay { width: 36px; padding: 0; justify-content: center; } }
+@media (max-width: 420px) { .hs__replay span { display: none; } .hs__replay { width: 36px; padding: 0; justify-content: center; } }
+/* 양옆 넘김 화살표(2026-12-15): 휴대폰은 사진 칸(폭의 2/3 높이) 세로 가운데 양끝, PC 는 아래 가로 화면 규칙 */
+.hs__arrow { position: absolute; z-index: 3; top: calc(100vw / 3); width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .82); color: var(--ink); box-shadow: 0 6px 18px -6px rgba(16, 40, 72, .4); backdrop-filter: blur(6px); transition: background .2s var(--ease), transform .2s var(--ease); }
+.hs__arrow svg { width: 20px; height: 20px; }
+.hs__prev { left: 10px; }
+.hs__next { right: 10px; }
+.hs__arrow:hover { background: #fff; }
+.hs__arrow:active { transform: scale(.94); }
 /* 세로 화면(휴대폰): 사진 42% · 문구 아래, 칩은 한 줄(두 개까지) */
 @media (max-aspect-ratio: 1/1) {
   .hs--render .hs__img { background: var(--hs-img-bg); }
@@ -262,12 +269,18 @@ strong, b { font-weight: 700; color: var(--ink); }
 }
 /* 가로 화면: 왼쪽 문구 · 오른쪽 사진 */
 @media (min-aspect-ratio: 1/1) {
+  /* --hs-side: 문구·사진 바깥 여백. 화살표가 문구·사진에 겹치지 않게 최소 72px, 화살표는 그 여백 가운데 */
+  .hero__slides { --hs-side: max(72px, calc((100vw - var(--wrap)) / 2)); }
+  .hs__arrow { top: 50%; width: 52px; height: 52px; margin-top: -26px; }
+  .hs__arrow svg { width: 24px; height: 24px; }
+  .hs__prev { left: max(10px, calc(var(--hs-side) / 2 - 26px)); }
+  .hs__next { right: max(10px, calc(var(--hs-side) / 2 - 26px)); }
   .hs { grid-template-rows: none; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); }
   /* 사진은 원본(1000~1600px)보다 크게 늘어나지 않도록 최대 720px 정사각 카드로 */
-  .hs__img { order: 2; display: grid; place-items: center; padding: clamp(24px, 4vh, 48px) max(var(--gutter), calc((100vw - var(--wrap)) / 2)) clamp(24px, 4vh, 48px) 0; }
+  .hs__img { order: 2; display: grid; place-items: center; padding: clamp(24px, 4vh, 48px) var(--hs-side) clamp(24px, 4vh, 48px) 0; }
   .hs__img img { position: relative; inset: auto; width: min(100%, calc(var(--hero-h) - clamp(48px, 8vh, 96px)), 720px); height: auto; aspect-ratio: 1; border-radius: 24px; box-shadow: 0 30px 60px -30px rgba(16, 40, 72, .35); }
   .hs--dark .hs__img img { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
-  .hs__copy { justify-content: center; padding: 40px clamp(24px, 5vw, 80px) 40px max(var(--gutter), calc((100vw - var(--wrap)) / 2)); }
+  .hs__copy { justify-content: center; padding: 40px clamp(24px, 5vw, 80px) 40px var(--hs-side); }
   .hs__chips li { font-size: 14px; padding: 6px 13px; }
   .hs__ui { left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); right: auto; width: min(440px, 40vw); bottom: clamp(18px, 4vh, 40px); }
 }

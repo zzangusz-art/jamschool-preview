@@ -42,11 +42,12 @@
     </div>
     <div class="hero__slides" id="hero-slides" role="region" aria-roledescription="carousel" aria-label="추천 상품" tabindex="-1">
       <div class="hs__track" id="hs-track"><!--@slides--><!--/@slides--></div>
+      <!-- 양옆 넘김 화살표(2026-12-15 요청): PC 는 화면 양끝 가운데, 휴대폰은 사진 칸 양끝 가운데 -->
+      <button class="hs__arrow hs__prev" type="button" aria-label="이전 슬라이드"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-right"/></svg></button>
+      <button class="hs__arrow hs__next" type="button" aria-label="다음 슬라이드"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
       <div class="hs__ui">
         <div class="hs__dots" role="group" aria-label="슬라이드 고르기"><!--@slide-dots--><!--/@slide-dots--></div>
         <span class="hs__num" aria-hidden="true"><b id="hs-cur">1</b> / <!--@slide-n--><!--/@slide-n--></span>
-        <button class="hs__btn hs__prev" type="button" aria-label="이전 슬라이드"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="#i-right"/></svg></button>
-        <button class="hs__btn hs__next" type="button" aria-label="다음 슬라이드"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
         <button class="hs__btn hs__pause" type="button" aria-label="자동 넘김 멈춤" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
         <button class="hs__replay" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-edit="home-002">15초 영상</span></button>
       </div>

@@ -94,16 +94,10 @@
 .dt img, .dt video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dt .sk { position: absolute; inset: 0; border-radius: 0; transition: opacity .4s; }
 .dt.is-ready .sk { opacity: 0; }
-.dt-wrap.is-folded { max-height: 1800px; overflow: hidden; }
 .dt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .dt-yt { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .18); color: #fff; cursor: pointer; }
 .dt-yt svg { width: 68px; height: 68px; padding: 20px 18px 20px 22px; border-radius: 50%; background: rgba(0, 0, 0, .62); transition: transform .2s, background .2s; }
 .dt-yt:hover svg, .dt-yt:focus-visible svg { transform: scale(1.06); background: #FF0033; }
-.dt-more { display: flex; justify-content: center; padding: 18px var(--gutter) 0; }
-.dt-wrap.is-folded .dt-more { position: absolute; left: 0; right: 0; bottom: 0; padding: 140px var(--gutter) 22px; background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 62%); }
-.dt-more .btn { min-width: 240px; }
-.dt-more svg { transition: transform .3s; }
-.dt-more [aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* 정보 표 */
 .info-tbl { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); font-size: 15px; }

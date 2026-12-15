@@ -283,17 +283,18 @@
 
   // 홈 히어로: 15초 쇼릴이 끝나면 이 순서로 제품 슬라이드 배너. 가격·할인율은 PRODUCTS 에서 가져온다.
   // 사진: assets/img/hero/ — 모두 실사. 상품 원본(1000~1080px) 그대로 + 고화질 WebP. 3단은 선명도(라플라시안) 측정으로 가장 선명한 원본(29/01 접는 장면, 29/02 기지개)을 골랐다.
+  // pos: 휴대폰(3:2 칸)에서 보일 세로 위치 %(0 = 맨 위) — 얼굴이 잘리지 않게 사진마다 맞춤(2026-12-15). 어드민 '휴대폰에서 보일 부분'
   // 문구는 3단 상세(대표 메시지: 허리가 편한 탄탄함·잠스쿨 연구소 4세대·31kg 고밀도·국내 생산·14일 체험·2년 교체)와 각 상품 points 에서만 뽑았다.
   const HERO_SLIDES = [
-    { id: 29, img: 'assets/img/hero/slide-29.jpg', size: 1000, bg: '#E9F4FA', eyebrow: '잠스쿨 연구소 4세대', title: ['허리가 편한 ', '탄탄함'], sub: '31kg 고밀도 3단 접이식 매트리스',
+    { id: 29, img: 'assets/img/hero/slide-29.jpg', pos: '0', size: 1000, bg: '#E9F4FA', eyebrow: '잠스쿨 연구소 4세대', title: ['허리가 편한 ', '탄탄함'], sub: '31kg 고밀도 3단 접이식 매트리스',
       chips: ['100% 국내 생산', '14일 무료체험', '2년 폼 무상 교체'], cta2: ['두께·사이즈 고르기', '#guide'] },
-    { id: 30, img: 'assets/img/hero/slide-30.jpg', size: 1024, bg: '#EFEEF5', eyebrow: '구매평 {rv}건', title: ['몸을 감싸는 ', '폭신함'], sub: '잠스쿨 떡실신 매트리스',
+    { id: 30, img: 'assets/img/hero/slide-30.jpg', pos: '50', size: 1024, bg: '#EFEEF5', eyebrow: '구매평 {rv}건', title: ['몸을 감싸는 ', '폭신함'], sub: '잠스쿨 떡실신 매트리스',
       chips: ['폭신한 쿠션감', '미끌림 방지', '보관 스트랩'] },
-    { id: 39, img: 'assets/img/hero/slide-39.jpg', size: 1000, bg: '#F3EFE8', eyebrow: '한 장에 두 가지 쿠션감', title: ['폭신하게, 또는 ', '탄탄하게'], sub: '잠스쿨 폭신탄탄 양면 매트리스',
+    { id: 39, img: 'assets/img/hero/slide-39.jpg', pos: '20', size: 1000, bg: '#F3EFE8', eyebrow: '한 장에 두 가지 쿠션감', title: ['폭신하게, 또는 ', '탄탄하게'], sub: '잠스쿨 폭신탄탄 양면 매트리스',
       chips: ['양면 사용', '미끌림 방지', '고정 벨트 증정'] },
-    { id: 40, img: 'assets/img/hero/slide-40.jpg', size: 1080, bg: '#EDF2EE', eyebrow: '거실에 까는 토퍼', title: ['체압을 받쳐 주는 ', '메모리폼'], sub: '잠스쿨 엄마품 메모리폼 토퍼 매트리스',
+    { id: 40, img: 'assets/img/hero/slide-40.jpg', pos: '20', size: 1080, bg: '#EDF2EE', eyebrow: '거실에 까는 토퍼', title: ['체압을 받쳐 주는 ', '메모리폼'], sub: '잠스쿨 엄마품 메모리폼 토퍼 매트리스',
       chips: ['60kg 고밀도 메모리폼', '천연 텐셀 겉커버'] },
-    { id: 36, img: 'assets/img/hero/slide-36.jpg', size: 1000, bg: '#F5F0EA', eyebrow: '구매평 {rv}건', title: ['다리를 올리고 ', '쉬는 시간'], sub: '잠스쿨 다리베개',
+    { id: 36, img: 'assets/img/hero/slide-36.jpg', pos: '50', size: 1000, bg: '#F5F0EA', eyebrow: '구매평 {rv}건', title: ['다리를 올리고 ', '쉬는 시간'], sub: '잠스쿨 다리베개',
       chips: ['20 · 26 · 33cm 높이', '폭신한 쿠션감'] },
   ];
 

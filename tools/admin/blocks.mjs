@@ -21,6 +21,8 @@ export const BLOCKS = {
     fields: [
       { k: 'id', t: 'product', label: '연결 상품', help: '“상품 없음”이면 이벤트 배너로 보입니다(버튼은 「두 번째 버튼」 칸, 비우면 전체 상품 보기)' },
       { k: 'img', t: 'image', label: '사진', ratio: 1, maxW: 1000, sizeKey: 'size', help: '정사각형(1000×1000)으로 맞춰 올립니다' },
+      { k: 'pos', t: 'select', label: '휴대폰에서 보일 부분', def: '50', opts: [['50', '가운데'], ['0', '맨 위'], ['20', '위쪽'], ['80', '아래쪽'], ['100', '맨 아래']],
+        help: '휴대폰에서는 사진 위아래가 조금 잘립니다. 얼굴이 위쪽에 있으면 「맨 위」나 「위쪽」을 고르세요' },
       { k: 'bg', t: 'color', label: '배경색' },
       { k: 'dark', t: 'check', label: '어두운 배경(글자를 흰색으로)' },
       { k: 'eyebrow', t: 'text', label: '윗줄 작은 글', max: 30, help: '{rv} 라고 쓰면 그 상품의 구매평 수가 들어갑니다' },
@@ -141,7 +143,7 @@ async function field(f, v, ctx, where) {
     case 'pair': { const a = (Array.isArray(v) ? v : []).slice(0, 2).map(line); while (a.length < 2) a.push(''); a.forEach(x => cut(x, f.max, label)); if (f.optional && !a[0] && !a[1]) return undefined; if (!a[0] && !a[1]) bad(`${label}: 비어 있습니다`); if (f.optional && (!a[0] || !a[1])) bad(`${label}: 두 칸을 모두 채우거나 모두 비워 주세요`); if (f.link && a[1] && !SAFE_LINK.test(a[1])) bad(`${label}: 이동 주소는 #구역, 페이지 이름(shop.html), /로 시작하는 주소, https:// 주소만`); if (f.space && a[0]) a[0] += ' '; return a; }   // space: 앞부분 뒤 띄어쓰기(제목 앞·강조 사이)
     case 'color': { const s = line(v); if (!/^#[0-9a-f]{6}$/i.test(s)) bad(`${label}: 색은 #RRGGBB 형식`); return s; }
     case 'check': return !!v;
-    case 'select': { const s = line(v); if (!f.opts.some(([k]) => k === s)) bad(`${label}: 고를 수 없는 값`); return s; }
+    case 'select': { const s = line(v) || (f.def ?? ''); if (!f.opts.some(([k]) => k === s)) bad(`${label}: 고를 수 없는 값`); return s; }
     case 'icon': { const s = line(v); if (!ICONS.some(([k]) => k === s)) bad(`${label}: 고를 수 없는 아이콘`); return s; }
     case 'product': { if (v === '' || v == null) { if (f.need) bad(`${label}: 상품을 골라 주세요`); return undefined; } const id = +v; if (!ctx.products.includes(id)) bad(`${label}: 없는 상품`); return id; }
     case 'num': { const n = Math.round(+v); if (!Number.isFinite(n) || (f.min != null && n < f.min) || (f.max != null && n > f.max)) bad(`${label}: 숫자 범위를 확인해 주세요`); return n; }

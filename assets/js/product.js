@@ -1,4 +1,4 @@
-/* 상품 상세: 갤러리, 옵션 선택(선택 목록·수량), 장바구니·구매·찜·공유, 탭 스크롤스파이, 상세 접기, 모바일 구매바·시트 */
+/* 상품 상세: 갤러리, 옵션 선택(선택 목록·수량), 장바구니·구매·찜·공유, 탭 스크롤스파이, 상세(접지 않고 모두 보임), 모바일 구매바·시트 */
 (function () {
   const { $, $$, won, esc, toast, openLayer, closeLayer, accordion, cart, wish, lightbox, readyThumbs, photoStrip, reduce } = UI;
   const { PRODUCTS, OPT } = JAM;
@@ -177,7 +177,7 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => s && spy.observe(s));
 
-  // ───────── 상세 이미지: 스켈레톤 → 로드, 동영상은 보일 때만 재생, 접기/펼치기
+  // ───────── 상세 이미지: 스켈레톤 → 로드, 동영상은 보일 때만 재생
   $$('.dt img').forEach(img => {
     const done = () => img.closest('.dt').classList.add('is-ready');
     if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
@@ -195,13 +195,7 @@
     b.closest('.dt').insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
     b.remove();
   }));
-  const wrap = $('#dt-wrap'), more = $('#dt-more');
-  more.addEventListener('click', () => {
-    const open = wrap.classList.toggle('is-folded') === false;
-    more.setAttribute('aria-expanded', open);
-    more.firstChild.textContent = open ? '상세정보 접기' : '상세정보 펼쳐보기';
-    if (!open) $('#detail').scrollIntoView({ behavior: 'auto' });
-  });
+  // 상세정보는 접지 않고 처음부터 모두 보여 준다(2026-12-15 요청 — 「상세정보 펼쳐보기」 버튼 없앰)
 
   // ───────── 리뷰·Q&A
   photoStrip($('#photo-strip'));
