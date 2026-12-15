@@ -252,7 +252,7 @@ idx = fill(idx, 'price-panels', price.panels);
 idx = fill(idx, 'market', R.marketHTML(MARKET));
 idx = fill(idx, 'perday', R.perDay(MARKET.ours.v).toLocaleString('ko-KR'));
 idx = fill(idx, 'ourswon', won(MARKET.ours.v));
-idx = fill(idx, 'rv-n', P29H.reviews.toLocaleString('ko-KR')); idx = fill(idx, 'rv-basis', esc(JAM.REVIEW_BASIS));
+idx = fill(idx, 'rv-n', P29H.reviews.toLocaleString('ko-KR'));   // 기준 날짜·스마트스토어 안내(REVIEW_BASIS)는 화면에 싣지 않는다(2026-12-15 요청)
 idx = fill(idx, 'checks', R.checksHTML(CHECKS));
 // 왜 잠스쿨 벤토(src/partials/bento.html — 문구·사진은 어드민 '페이지 문구·사진'): {{…}} 자리는 시험·가격 데이터에서 채운다
 {
@@ -418,7 +418,8 @@ function rvAllHTML(p, photoStrip) {
   </section>`;
 }
 function reviewsHTMLp(p) {
-  const sum = `<div class="rv-sum"><p class="rv-sum__score">${p.rating.toFixed(2)}</p><div class="rv-sum__meta"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><p>구매평 <b>${p.reviews.toLocaleString('ko-KR')}</b>건</p><p class="note">${esc(JAM.REVIEW_BASIS)}</p></div><a class="btn btn--line btn--sm" href="${esc(p.mall)}#prod_detail_review">공식몰 구매평 보기</a></div>`;
+  // 평점·별·구매평 수만(2026-12-15 요청: 「공식몰 구매평 보기」 버튼은 눌러도 오류라 없애고, 기준 날짜·스마트스토어 안내 줄도 뺌)
+  const sum = `<div class="rv-sum"><p class="rv-sum__score">${p.rating.toFixed(2)}</p><div class="rv-sum__meta"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><p>구매평 <b>${p.reviews.toLocaleString('ko-KR')}</b>건</p></div></div>`;
   // 그 상품 구매평·포토 구매평만(어드민 '구매평'에서 상품별로 고침)
   const mine = REVIEWS.filter(r => +r.pid === p.id), photos = JAM.PHOTOS.filter(x => +x.pid === p.id);
   // 순서: 요약 → 구매평 모아 보기(스마트스토어 전체) → 잠스쿨이 고른 구매평(어드민 BEST·포토). 예전에는 BEST 7개가 위에 있어 모아 보기가 화면 두 장 아래에 묻혔다
@@ -573,7 +574,7 @@ function shopMain() {
     <section class="shop-cmp" aria-labelledby="cmp-t">
       <div class="sec-head" style="margin-bottom:18px"><p class="eyebrow">COMPARE</p><h2 class="shop-cmp__t" id="cmp-t">매트리스 ${mat.length}종 한눈에 보기</h2><p class="shop-cmp__d">쿠션감과 두께를 먼저 보고 고르세요. 3단 접이식은 두께와 사이즈에 따라 가격이 달라집니다.</p></div>
       <div class="cmp-wrap"><table class="cmp-tbl"><thead><tr><th scope="col">상품</th><th scope="col">특징</th><th scope="col">판매가</th><th scope="col">구매평</th></tr></thead><tbody>${cmp}</tbody></table></div>
-      <p class="note" style="margin-top:10px">판매가는 할인가 기준, 구매평 수는 ${esc(JAM.REVIEW_BASIS)}입니다.</p>
+      <p class="note" style="margin-top:10px">판매가는 할인가 기준입니다.</p>
     </section>
     <section class="cp-more" id="shop-recent" aria-labelledby="recent-t" hidden><h2 class="cp-more__t" id="recent-t">최근 본 상품</h2><div class="mini-row" id="recent-row"></div></section>
   </div>

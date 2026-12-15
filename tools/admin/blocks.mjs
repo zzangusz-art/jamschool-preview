@@ -88,7 +88,7 @@ export const BLOCKS = {
     fields: [{ k: 'pid', t: 'product', label: '상품', need: true }, { k: 'text', t: 'area', label: '구매평', max: 200 }] },
   PHOTOS: { menu: 'reviews', label: '포토 구매평 사진', desc: '홈 리뷰 아래 사진 줄(전체 상품)과 그 상품 페이지에 보입니다. 누르면 크게 보입니다.', list: true, min: 1, max: 80, anchor: '/#review', byProduct: true, grid: true,
     fields: [{ k: 'pid', t: 'product', label: '상품', need: true }, { k: 'src', t: 'image', label: '사진', ratio: 1, maxW: 1000 }] },
-  REVIEW_BASIS: { menu: 'reviews', label: '구매평 수 기준', desc: '홈 리뷰 제목 옆 「3단 접이식 매트리스, …」 뒤에 붙는 기준 문구입니다. 구매평 수·평점은 상품 정보에서 고칩니다.', scalar: { t: 'text', max: 60 }, anchor: '/#review' },
+  REVIEW_BASIS: { menu: 'reviews', label: '구매평 수 기준', desc: '구매평 수를 언제 어디서 센 것인지 적어 두는 칸입니다. 사이트 화면에는 보이지 않고(2026-12-15부터 평점·구매평 수만 표시), 블로그 글을 만들 때 기준으로 씁니다. 구매평 수·평점은 상품 정보에서 고칩니다.', scalar: { t: 'text', max: 60 }, anchor: '/#review' },
   FAQ: { menu: 'faq', label: '자주 묻는 질문', desc: '홈 FAQ, 3단 상품 페이지 Q&A(배송·반품 질문은 모든 상품 페이지)에 보이고, 검색엔진에도 질문·답으로 알려집니다.', list: true, min: 1, max: 40, title: 'q', anchor: '/#faq',
     fields: [
       { k: 'c', t: 'select', label: '분류', opts: FAQ_CATS },
