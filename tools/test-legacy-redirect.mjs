@@ -1,6 +1,6 @@
 // 이전 공식몰 301 대응표 시험: node tools/test-legacy-redirect.mjs
 // 서버까지 보려면: node tools/test-legacy-redirect.mjs --live http://localhost:8099 (serve.mjs 를 그 포트로 띄운 뒤)
-import { legacyRedirect } from './legacy-redirect.mjs';
+import { legacyRedirect, legacyAdmin } from './legacy-redirect.mjs';
 
 const T = 'https://jamschool.kr';
 const cases = [
@@ -38,7 +38,6 @@ const cases = [
   ['jamschool.co.kr', '/site_join_agree', '/join.html'],
   ['jamschool.co.kr', '/robots.txt', '/robots.txt'],
   ['jamschool.co.kr', '/sitemap.xml', '/sitemap.xml'],
-  ['jamschool.co.kr', '/admin', '/'],
   ['jamschool.co.kr', '/logout.cm?back_url=Lw%3D%3D', '/'],
   ['jamschool.co.kr', '/17?utm_source=naver&utm_medium=cpc&n_q=x', '/product-29.html?utm_source=naver&utm_medium=cpc'],
   ['jamschool.co.kr', '/20?utm_source=insta', '/shop.html?cat=bedding&utm_source=insta'],
@@ -56,6 +55,28 @@ for (const h of ['jamschool.kr', 'www.jamschool.kr', 'localhost', '', 'evil.co.k
 }
 console.log(`대응표 ${cases.length + 5}개 중 ${cases.length + 5 - bad}개 통과`);
 
+// 옛 아임웹 관리자 → 아임웹 기본 주소 302
+const A = 'https://jamschool.imweb.me';
+const admins = [
+  ['jamschool.co.kr', '/admin', A + '/admin'],
+  ['www.jamschool.co.kr', '/admin/', A + '/admin/'],
+  ['jamschool.co.kr', '/ADMIN', A + '/admin'],
+  ['jamschool.co.kr', '/admin/shopping/order?type=all&page=2', A + '/admin/shopping/order?type=all&page=2'],
+  ['jamschool.co.kr', '/admin?back_url=Lw%3D%3D', A + '/admin?back_url=Lw%3D%3D'],
+  ['jamschool.co.kr', '/administrator', null],
+  ['jamschool.co.kr', '/adminx/1', null],
+  ['jamschool.co.kr', '/17', null],
+  ['jamschool.kr', '/admin', null],
+  ['localhost', '/admin', null],
+];
+let abad = 0;
+for (const [h, u, want] of admins) {
+  const got = legacyAdmin(h, u);
+  if (got !== want) { abad++; console.log(`✗ 관리자 ${h}${u} → ${got} (기대 ${want})`); }
+}
+console.log(`관리자 이동 ${admins.length}개 중 ${admins.length - abad}개 통과`);
+bad += abad;
+
 // Cloudflare Worker(같은 파일의 export default) — 요청 주소 그대로 넣어 Location·상태 확인
 const worker = (await import('./legacy-redirect.mjs')).default;
 let wbad = 0;
@@ -63,6 +84,11 @@ for (const [h, u, want] of cases) {
   if (u.startsWith('//')) continue;   // 브라우저가 보내지 않는 모양
   const r = await worker.fetch(new Request(`https://${h.toLowerCase()}${u}`, { method: 'GET' }));
   if (r.status !== 301 || r.headers.get('location') !== T + want) { wbad++; console.log(`✗ Worker ${h}${u} → ${r.status} ${r.headers.get('location')}`); }
+}
+for (const [h, u, want] of admins) {
+  if (!want) continue;
+  const r = await worker.fetch(new Request(`https://${h}${u}`, { method: 'GET' }));
+  if (r.status !== 302 || r.headers.get('location') !== want) { wbad++; console.log(`✗ Worker 관리자 ${h}${u} → ${r.status} ${r.headers.get('location')}`); }
 }
 const rh = await worker.fetch(new Request('https://www.jamschool.co.kr/shop_view/?idx=40', { method: 'HEAD' }));
 if (rh.status !== 301 || rh.headers.get('location') !== T + '/product-40.html') { wbad++; console.log('✗ Worker HEAD'); }
@@ -78,6 +104,10 @@ if (ri > 0) {
     if (u.startsWith('//')) continue;
     const r = await fetch(base + u, { redirect: 'manual' });
     if (r.status !== 301 || r.headers.get('location') !== T + want) { rbad++; console.log(`✗ 원격 ${u} → ${r.status} ${r.headers.get('location')}`); }
+  }
+  for (const [, u, want] of admins.filter(a => a[1] !== '/ADMIN' && a[2])) {
+    const r = await fetch(base + u, { redirect: 'manual' });
+    if (r.status !== 302 || r.headers.get('location') !== want) { rbad++; console.log(`✗ 원격 관리자 ${u} → ${r.status} ${r.headers.get('location')}`); }
   }
   console.log(`원격 시험(${base}) ${rbad ? rbad + '개 실패' : '통과'}`);
   bad += rbad;
@@ -95,7 +125,9 @@ if (i > 0) {
   const [s1] = await get('localhost', '/product-29.html');
   if (s1 !== 200) { bad++; console.log(`✗ 서버 localhost 상품 페이지 ${s1}`); }
   const [s2, l2] = await get('jamschool.co.kr', '/admin');
-  if (s2 !== 301 || l2 !== T + '/') { bad++; console.log(`✗ 서버 co.kr /admin → ${s2} ${l2}`); }
+  if (s2 !== 302 || l2 !== A + '/admin') { bad++; console.log(`✗ 서버 co.kr /admin → ${s2} ${l2}`); }
+  const [s3] = await get('localhost', '/admin');
+  if (s3 === 302) { bad++; console.log('✗ 서버 새 홈 /admin 이 아임웹으로 가면 안 됨'); }
   console.log(`서버 시험 끝(${base})`);
 }
 process.exit(bad ? 1 : 0);

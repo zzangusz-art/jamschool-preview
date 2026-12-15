@@ -6,6 +6,7 @@
 //   상품: /shop_view/?idx=N, /shop_view/N, 메뉴 안 상품 /15/?idx=30 처럼 — N 은 새 홈 product-N.html 과 같은 번호
 //   /shop_cart · /shop_mypage · /login · /site_join · /?mode=policy(이용약관)·privacy(개인정보처리방침)
 // 모르는 주소는 홈으로 보낸다. utm_* 광고 추적 값은 그대로 넘긴다.
+// 단, 옛 아임웹 관리자(/admin, /admin/…)는 아임웹 기본 주소의 같은 화면으로 302(2026-12-15 사용자 요청 — adminTarget).
 export const LEGACY_HOSTS = new Set(['jamschool.co.kr', 'www.jamschool.co.kr']);
 export const TARGET = 'https://jamschool.kr';
 export const PRODUCTS = new Set([29, 30, 36, 37, 38, 39, 40, 41, 43, 44]);
@@ -61,6 +62,20 @@ function withUtm(target, url) {
   return base + (base.includes('?') ? '&' : '?') + extra + (hash !== undefined ? '#' + hash : '');
 }
 
+// 옛 아임웹 관리자 → 아임웹 기본 주소(jamschool.imweb.me)의 같은 경로·쿼리. 관리자가 아니면 null.
+// 302 인 까닭: 관리자 화면은 검색 대상이 아니고, 아임웹을 해지하면 이 줄을 지워 홈으로 돌려야 해서 영구 이동으로 굳히지 않는다.
+export const IMWEB_ADMIN = 'https://jamschool.imweb.me';
+export function adminTarget(url) {
+  let u;
+  try { u = new URL(url || '/', 'https://jamschool.co.kr'); } catch { return null; }
+  if (!/^\/admin(\/|$)/i.test(u.pathname)) return null;
+  return IMWEB_ADMIN + '/admin' + u.pathname.slice(6) + u.search;
+}
+export function legacyAdmin(host, url) {
+  if (!LEGACY_HOSTS.has(String(host || '').toLowerCase())) return null;
+  return adminTarget(url);
+}
+
 export function legacyRedirect(host, url) {
   if (!LEGACY_HOSTS.has(String(host || '').toLowerCase())) return null;
   return TARGET + withUtm(legacyPath(url), url);
@@ -71,6 +86,8 @@ export function legacyRedirect(host, url) {
 export default {
   async fetch(request) {
     const u = new URL(request.url);
+    const admin = adminTarget(u.pathname + u.search);
+    if (admin) return new Response(null, { status: 302, headers: { Location: admin, 'Cache-Control': 'no-store' } });
     const location = TARGET + withUtm(legacyPath(u.pathname + u.search), u.pathname + u.search);
     return new Response(null, { status: 301, headers: { Location: location, 'Cache-Control': 'public, max-age=86400' } });
   },
