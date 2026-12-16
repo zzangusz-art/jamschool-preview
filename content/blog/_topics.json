@@ -1829,7 +1829,9 @@
         "angle": "반려동물 전용 기능 주장 금지. 겉커버 분리 세탁, 방수 속커버 권장, 누빔 커버 실밥 걸림 단점(짧은 구매평 인용), 접어서 바닥 청소. 생활 공간 각도.",
         "category": "생활 공간",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "pet-mattress",
+        "date": "2026-12-16"
     },
     {
         "id": "urethane-mattress",
@@ -1842,7 +1844,9 @@
         "angle": "상품 30 제공고시 소재 폴리우레탄 100%를 예로 폼 매트리스 소재 표기 읽기, 밀도(31.30kg/m³)·경도로 구분하는 법. 3단 접이식 소재를 폴리우레탄이라고 단정하지 않음. HR폼·고탄성 단어 쓰지 않음.",
         "category": "구매 가이드",
         "product": 30,
-        "status": "todo"
+        "status": "done",
+        "slug": "urethane-mattress",
+        "date": "2026-12-16"
     },
     {
         "id": "ss-price",
@@ -1855,7 +1859,9 @@
         "angle": "3단 슈퍼싱글 7cm 209,000원·12cm 239,000원(2026년 10월 상세페이지 할인가 기준)과 다나와 슈퍼싱글 시세(2026-10-19 조회) 표. 「3단 접이식 매트리스 가격」 글과 겹치지 않게 슈퍼싱글 한 사이즈만.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "ss-price",
+        "date": "2026-12-16"
     },
     {
         "id": "queen-floor",
