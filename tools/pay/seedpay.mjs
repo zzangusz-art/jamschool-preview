@@ -475,6 +475,15 @@ function lookLimited(ip) { const now = Date.now(), a = (LOOK.get(ip) || []).filt
 
 // ───────── 4) 주문 완료 화면용(가린 요약)
 const mask = s => { s = String(s || ''); return s.length <= 1 ? s : s.length === 2 ? s[0] + '*' : s[0] + '*'.repeat(s.length - 2) + s[s.length - 1]; };
+// 구글 애즈 향상된 전환(2026-12-17): 주문자 이메일·휴대폰을 구글 규칙대로 다듬어(공백 제거·소문자, gmail 은 @ 앞 점 제거, 휴대폰은 +82…) SHA-256 값으로만 준다.
+//   원래 값은 화면으로 보내지 않고, 결제 뒤 30분 안(주문 완료 화면이 전환을 보낼 때)만 넣는다 — 나중 주문 조회에는 없음. 쓰는 곳: build.mjs AD_JS jamAd('purchase')
+const ecEmail = e => { const m = String(e || '').trim().toLowerCase().match(/^([^@\s]+)@([^@\s]+\.[^@\s]+)$/); if (!m) return ''; return sha256(`${/^(gmail|googlemail)\.com$/.test(m[2]) ? m[1].replace(/\./g, '') : m[1]}@${m[2]}`); };
+const ecPhone = t => { t = String(t || '').replace(/\D/g, ''); return /^01\d{8,9}$/.test(t) ? sha256('+82' + t.slice(1)) : ''; };
+function adMatch(o) {
+  if (o.status !== 'paid' || !o.paidAt || !(Date.now() - Date.parse(o.paidAt) < 30 * 60e3)) return undefined;
+  const em = ecEmail(o.buyer && o.buyer.email), ph = ecPhone(o.buyer && o.buyer.tel);
+  return em || ph ? { ...(em ? { em } : {}), ...(ph ? { ph } : {}) } : undefined;
+}
 function publicView(o) {
   const QUOTA = q => !q || +q === 0 ? '일시불' : `${+q}개월`;
   return {
@@ -483,7 +492,7 @@ function publicView(o) {
     payLabel: o.status === 'paid' && o.pg && o.pg.cardName ? `${o.payLabel} (${o.pg.cardName} · ${QUOTA(o.pg.cardQuota)})` : o.payLabel,
     total: o.amount, orderTotal: o.total || o.amount, points: o.pointsUsed || 0, member: !!o.member, sub: o.sub, ship: o.ship, items: o.items.map(({ id, name, opt, qty, price, img, cat }) => ({ id, name, opt, qty, price, img, cat })),
     name: mask(o.receiver.name), tel: `${o.receiver.tel.slice(0, 3)}-****-${o.receiver.tel.slice(-4)}`, addr: `(${o.receiver.zip}) ${o.receiver.addr1} · 상세 주소 생략`,
-    memo: o.receiver.memo, jeju: o.receiver.jeju, buyNow: o.buyNow, ship: ['paid', 'cancelled'].includes(o.status) ? customerView(o, { ...shipSettings(DIR()), holidays: holidays() }) : null, fail: o.status === 'paid' ? '' : (o.fail && o.fail.msg) || '',
+    memo: o.receiver.memo, jeju: o.receiver.jeju, buyNow: o.buyNow, ec: adMatch(o), ship: ['paid', 'cancelled'].includes(o.status) ? customerView(o, { ...shipSettings(DIR()), holidays: holidays() }) : null, fail: o.status === 'paid' ? '' : (o.fail && o.fail.msg) || '',
   };
 }
 

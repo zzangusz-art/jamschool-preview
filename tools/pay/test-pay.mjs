@@ -138,6 +138,10 @@ ok('준비 거절: 없는 옵션·수량 0·없는 상품·3단 옵션 누락·�
   ok('중복 전송: 승인 요청·알림을 다시 보내지 않음');
   // 주문 완료 화면 조회
   const v = await call('GET', `/api/pay/order?o=${o.moid}&t=${o.token}`); assert.equal(v.json.status, 'paid'); assert.equal(v.json.name, '김*험'); assert.ok(!JSON.stringify(v.json).includes('101호'));
+  // 구글 애즈 향상된 전환: 결제 직후엔 주문자 이메일·휴대폰의 SHA-256 만(원래 값은 없음)
+  const H = x => crypto.createHash('sha256').update(x).digest('hex');
+  assert.deepEqual(v.json.ec, { em: H('test@example.com'), ph: H('+821012345678') });
+  assert.ok(!JSON.stringify(v.json).includes('test@example.com') && !JSON.stringify(v.json).includes('12345678'));
   assert.match(v.json.payLabel, /신한 · 일시불/);
   const bad = await call('GET', `/api/pay/order?o=${o.moid}&t=wrong`); assert.equal(bad.code, 404);
   ok('완료 화면: 조회키로만 열림 · 이름 가림 · 상세 주소 없음');

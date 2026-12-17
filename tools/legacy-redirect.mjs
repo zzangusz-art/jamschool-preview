@@ -5,7 +5,7 @@
 //   /23·/24 사용후기 · /25 매트리스 · /26 이벤트 · /27 자주 묻는 질문 · /28 빈 페이지
 //   상품: /shop_view/?idx=N, /shop_view/N, 메뉴 안 상품 /15/?idx=30 처럼 — N 은 새 홈 product-N.html 과 같은 번호
 //   /shop_cart · /shop_mypage · /login · /site_join · /?mode=policy(이용약관)·privacy(개인정보처리방침)
-// 모르는 주소는 홈으로 보낸다. utm_* 광고 추적 값은 그대로 넘긴다.
+// 모르는 주소는 홈으로 보낸다. utm_* 와 광고 클릭 값(gclid 등 — 아래 AD_KEEP)은 그대로 넘긴다.
 // 단, 옛 아임웹 관리자(/admin, /admin/…)는 아임웹 기본 주소의 같은 화면으로 302(2026-12-15 사용자 요청 — adminTarget).
 export const LEGACY_HOSTS = new Set(['jamschool.co.kr', 'www.jamschool.co.kr']);
 export const TARGET = 'https://jamschool.kr';
@@ -51,11 +51,14 @@ export function legacyPath(url) {
   return '/';
 }
 
-// utm_* 만 붙여 넘긴다(옛 쿼리 idx·mode·back_url 등은 버림). 대상에 이미 ?가 있으면 & 로 잇고, # 앞에 넣는다
+// utm_* 와 광고 클릭 값만 붙여 넘긴다(옛 쿼리 idx·mode·back_url 등은 버림). 대상에 이미 ?가 있으면 & 로 잇고, # 앞에 넣는다
+//   광고 클릭 값(2026-12-17 구글 애즈 전환 추적 요청 — 지우면 그 광고의 구매 전환이 잡히지 않는다):
+//   구글 gclid·gclsrc·gbraid·wbraid·gad_*·dclid, 메타 fbclid, 마이크로소프트 msclkid, 틱톡 ttclid, 네이버 검색광고 NaPm·n_media 등
+const AD_KEEP = /^(utm_[a-z]+|gclid|gclsrc|gbraid|wbraid|gad_[a-z]+|dclid|fbclid|msclkid|ttclid|NaPm|n_(media|query|rank|ad_group|ad|keyword_id|keyword|campaign_type|contract|ad_group_type))$/i;
 function withUtm(target, url) {
   let q;
   try { q = new URL(url || '/', 'https://jamschool.co.kr').searchParams; } catch { return target; }
-  const keep = [...q].filter(([k]) => /^utm_[a-z]+$/i.test(k));
+  const keep = [...q].filter(([k]) => AD_KEEP.test(k));
   if (!keep.length) return target;
   const extra = new URLSearchParams(keep).toString();
   const [base, hash] = target.split('#');

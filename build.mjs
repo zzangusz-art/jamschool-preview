@@ -18,12 +18,16 @@ const rd = p => { const s = fs.readFileSync(path.join(ROOT, p), 'utf8'); return 
 // 소유확인·추적 코드(src/site-tags.json, 비어 있는 항목은 넣지 않음): 모든 .html 의 <head> 첫머리, <body> 바로 뒤(GTM noscript), </body> 앞
 const TAGS = JSON.parse(rd('src/site-tags.json'));
 const tag = k => (typeof TAGS[k] === 'string' && /^[\w-]+$/.test(TAGS[k].trim()) ? TAGS[k].trim() : '');
+// Google 태그(gtag.js)는 페이지마다 한 번만 부르고 GA4·구글 애즈 계정을 config 로 붙인다(2026-12-17 구글 애즈 전환 추적 요청: <head> 위쪽, 중복 없이).
+//   불러오는 주소는 첫 구글 애즈 계정(요청 코드와 같게), 구글 애즈 config 는 운영 주소(jamschool.kr)에서만 — 구매 전환은 아래 AD_JS 의 jamAd('purchase')
+const ADS = [[tag('googleAds'), tag('googleAdsPurchaseLabel')], [tag('googleAdsOld'), tag('googleAdsOldPurchaseLabel')]].filter(a => /^AW-\d+$/.test(a[0]));
+const GTAG_SRC = (ADS[0] || [])[0] || tag('ga4');
 const HEAD_TAGS = [
   tag('naverSiteVerification') && `<meta name="naver-site-verification" content="${tag('naverSiteVerification')}">`,
   tag('googleSiteVerification') && `<meta name="google-site-verification" content="${tag('googleSiteVerification')}">`,
   tag('bingSiteVerification') && `<meta name="msvalidate.01" content="${tag('bingSiteVerification')}">`,
+  GTAG_SRC && `<script async src="https://www.googletagmanager.com/gtag/js?id=${GTAG_SRC}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${tag('ga4') ? `gtag('config','${tag('ga4')}');` : ''}${ADS.length ? `if(/(^|\\.)jamschool\\.kr$/.test(location.hostname)){${ADS.map(a => `gtag('config','${a[0]}');`).join('')}}` : ''}</script>`,
   tag('gtm') && `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${tag('gtm')}');</script>`,
-  tag('ga4') && `<script async src="https://www.googletagmanager.com/gtag/js?id=${tag('ga4')}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tag('ga4')}');</script>`,
 ].filter(Boolean).join('\n');
 const BODY_OPEN = tag('gtm') ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${tag('gtm')}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : '';
 // 주요 클릭(스마트스토어·N Pay, 구매하기, 장바구니, 전화, 카카오, 공식몰 이동): 항상 사이트 자체 집계(/api/t → 어드민 유입·주문),
@@ -44,16 +48,17 @@ else if(/^(pd-buy|pd-npay|pd-kpay|bb-buy|sh-buy)$/.test(id))send('buy_click',{la
 ${SRC_JS}})();</script>`;
 // 광고 픽셀(메타·카카오·구글 광고 전환·네이버 전환): 운영 주소(jamschool.kr)에서만 켠다. 페이지 보기는 자동, 상품 보기·장바구니·주문서·구매는 window.jamAd(종류, 값)로
 //   종류: view(상품 상세) · cart(장바구니 담기, ui.js) · checkout(주문서 제출, checkout.js) · purchase(결제 완료, complete.js — 주문번호당 한 번)
-const AD = { meta: tag('metaPixel'), kakao: tag('kakaoPixel'), ads: tag('googleAds'), label: tag('googleAdsPurchaseLabel') };
-const AD_JS = (AD.meta || AD.kakao || AD.ads || tag('naverAnalytics')) ? `<script>(function(){var w=window,d=document;if(!/(^|\\.)jamschool\\.kr$/.test(location.hostname))return;
-var M='${AD.meta}',K='${AD.kakao}',A='${AD.ads}',AL='${AD.label}',kq=[];
+//   구글 애즈 구매 전환: 라벨이 있는 계정마다 conversion(값 = 실제 결제 금액, transaction_id = 주문번호). 향상된 전환용 주문자 이메일·휴대폰은
+//   서버가 결제 직후 잠깐만 SHA-256 으로 바꿔 준 값(o.ec, tools/pay/seedpay.mjs publicView)을 user_data 로 먼저 넣는다 — 원래 값은 브라우저로 오지 않는다
+const AD = { meta: tag('metaPixel'), kakao: tag('kakaoPixel'), ads: ADS.filter(a => a[1]) };
+const AD_JS = (AD.meta || AD.kakao || AD.ads.length || tag('naverAnalytics')) ? `<script>(function(){var w=window,d=document;if(!/(^|\\.)jamschool\\.kr$/.test(location.hostname))return;
+var M='${AD.meta}',K='${AD.kakao}',GA=${JSON.stringify(AD.ads)},kq=[];
 if(M){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');w.fbq('init',M);w.fbq('track','PageView');}
 if(K){var ks=d.createElement('script');ks.async=true;ks.src='https://t1.daumcdn.net/kas/static/kp.js';ks.onload=function(){try{w.kakaoPixel(K).pageView();kq.splice(0).forEach(function(f){f()})}catch(e){}};d.head.appendChild(ks);}
-if(A&&typeof w.gtag==='function')w.gtag('config',A);
 w.jamAd=function(ev,o){o=o||{};var v=Math.round(Number(o.value)||0),id=o.id!=null?String(o.id):'';
 try{if(w.fbq){if(ev==='view')w.fbq('track','ViewContent',{content_ids:[id],content_type:'product'});else if(ev==='cart')w.fbq('track','AddToCart',{content_ids:[id],content_type:'product',value:v,currency:'KRW'});else if(ev==='checkout')w.fbq('track','InitiateCheckout',{value:v,currency:'KRW'});else if(ev==='purchase')w.fbq('track','Purchase',{value:v,currency:'KRW'},{eventID:String(o.order||'')});}}catch(e){}
 if(K){var kf=function(){var p=w.kakaoPixel(K);if(ev==='view')p.viewContent({id:id});else if(ev==='cart')p.addToCart({id:id});else if(ev==='checkout')p.viewCart();else if(ev==='purchase')p.purchase({total_price:String(v),currency:'KRW'});};try{w.kakaoPixel?kf():kq.push(kf)}catch(e){}}
-if(ev==='purchase'){try{if(typeof w.gtag==='function'){if(A&&AL)w.gtag('event','conversion',{send_to:A+'/'+AL,value:v,currency:'KRW',transaction_id:String(o.order||'')});w.gtag('event','purchase',{transaction_id:String(o.order||''),value:v,currency:'KRW'});}}catch(e){}
+if(ev==='purchase'){try{if(typeof w.gtag==='function'){var ec=o.ec||{},ud={};if(/^[0-9a-f]{64}$/.test(ec.em||''))ud.sha256_email_address=ec.em;if(/^[0-9a-f]{64}$/.test(ec.ph||''))ud.sha256_phone_number=ec.ph;if(GA.length&&(ud.sha256_email_address||ud.sha256_phone_number))w.gtag('set','user_data',ud);GA.forEach(function(a){w.gtag('event','conversion',{send_to:a[0]+'/'+a[1],value:v,currency:'KRW',transaction_id:String(o.order||'')})});w.gtag('event','purchase',{transaction_id:String(o.order||''),value:v,currency:'KRW'});}}catch(e){}
 try{if(w.wcs&&w.wcs_do){var _nasa={};_nasa['cnv']=w.wcs.cnv('1',String(v));w.wcs_do(_nasa);}}catch(e){}}};
 var pid=(location.pathname.match(/product-(\\d+)/)||[])[1];if(pid)w.jamAd('view',{id:pid});})();</script>` : '';
 const BODY_END = [

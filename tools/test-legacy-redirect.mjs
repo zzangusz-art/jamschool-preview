@@ -42,6 +42,10 @@ const cases = [
   ['jamschool.co.kr', '/17?utm_source=naver&utm_medium=cpc&n_q=x', '/product-29.html?utm_source=naver&utm_medium=cpc'],
   ['jamschool.co.kr', '/20?utm_source=insta', '/shop.html?cat=bedding&utm_source=insta'],
   ['jamschool.co.kr', '/27?utm_campaign=a', '/?utm_campaign=a#faq'],
+  // 광고 클릭 값(구글 gclid·gbraid·gad_source, 네이버 NaPm·n_media)은 넘기고 옛 쿼리는 버린다(2026-12-17)
+  ['jamschool.co.kr', '/shop_view/?idx=29&gclid=Cj0KCQ_test-1&gad_source=1', '/product-29.html?gclid=Cj0KCQ_test-1&gad_source=1'],
+  ['www.jamschool.co.kr', '/?gbraid=0AAA_x&wbraid=Cl_y&mode=privacy', '/privacy.html?gbraid=0AAA_x&wbraid=Cl_y'],
+  ['jamschool.co.kr', '/17?NaPm=ct%3Dabc&n_media=27758&n_q=x', '/product-29.html?NaPm=ct%3Dabc&n_media=27758'],
   ['jamschool.co.kr', '//%zz', '/'],
 ];
 

@@ -127,8 +127,8 @@
           try { sessionStorage.removeItem('jam_pg_pending'); } catch (e) { /* 무시 */ }
         }
         render(o); track(o);
-        // 광고 매체 구매 전환(주문번호당 한 번, 주문 조회로 다시 열면 보내지 않음)
-        if (!q.get('v') && window.jamAd && !store.get('jam_ad_' + o.no, null)) { store.set('jam_ad_' + o.no, 1); try { window.jamAd('purchase', { value: o.total, order: o.no }); } catch (e) { /* 무시 */ } }
+        // 광고 매체 구매 전환(주문번호당 한 번, 주문 조회로 다시 열면 보내지 않음). 값 = 실제 결제 금액(배송비 포함, 적립금 뺀 뒤), ec = 구글 애즈 향상된 전환용 SHA-256(서버가 결제 직후에만 줌)
+        if (!q.get('v') && window.jamAd && !store.get('jam_ad_' + o.no, null)) { store.set('jam_ad_' + o.no, 1); try { window.jamAd('purchase', { value: o.total, order: o.no, ec: o.ec }); } catch (e) { /* 무시 */ } }
         return;
       }
       if (o.status === 'cancelled') { failView(`${o.ship && o.ship.stage ? o.ship.stage : '취소된 주문입니다'}(주문번호 ${o.no})${o.ship && o.ship.refunded ? ` · 환불 ${won(o.ship.refunded)}` : ''}. 카드 취소는 카드사에 따라 3~7영업일 걸릴 수 있습니다.`, 'shop.html'); return; }

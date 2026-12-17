@@ -1,5 +1,5 @@
 {
-  "_설명": "모든 페이지 <head>·<body>에 넣는 소유확인·추적 코드 ID. 비어 있으면 넣지 않는다(build.mjs headTags·AD_JS). 값만 채우고 빌드·배포하면 된다. 광고 픽셀(metaPixel·kakaoPixel·googleAds)은 jamschool.kr 에서만 켜진다(미리보기 제외). indexNowKey 는 IndexNow(Bing·네이버 등 바뀐 주소 알림) 공개 키 — 사이트 루트에 <키>.txt 로 나간다.",
+  "_설명": "모든 페이지 <head>·<body>에 넣는 소유확인·추적 코드 ID. 비어 있으면 넣지 않는다(build.mjs headTags·AD_JS). 값만 채우고 빌드·배포하면 된다. 광고 픽셀(metaPixel·kakaoPixel·googleAds)은 jamschool.kr 에서만 켜진다(미리보기 제외). googleAds(+PurchaseLabel)는 2026-12-17 광고 대행 요청으로 넣은 구글 애즈 계정, googleAdsOld 는 구 공식몰(GTM-54F2HQW)에서 옮긴 이전 계정 — 둘 다 같은 구매 전환을 받는다(쓰지 않게 되면 값을 비운다). indexNowKey 는 IndexNow(Bing·네이버 등 바뀐 주소 알림) 공개 키 — 사이트 루트에 <키>.txt 로 나간다.",
   "naverSiteVerification": "2aff281b62cb8529a114cf0b432445df496a8d70",
   "googleSiteVerification": "31-PxGV7JV5wz10de3Z0IzB1-z1O7TY6Nx7CirRG4rw",
   "bingSiteVerification": "",
@@ -8,7 +8,9 @@
   "naverAnalytics": "s_37a1a19afe91",
   "metaPixel": "599145588702977",
   "kakaoPixel": "1688371855375380998",
-  "googleAds": "AW-10927115677",
-  "googleAdsPurchaseLabel": "ldVOCI2RhbgYEJ2butoo",
+  "googleAds": "AW-11049525023",
+  "googleAdsPurchaseLabel": "1TMnCNz9r84dEJ--6ZQp",
+  "googleAdsOld": "AW-10927115677",
+  "googleAdsOldPurchaseLabel": "ldVOCI2RhbgYEJ2butoo",
   "indexNowKey": "ab3599beff5b0371c898d20bf8fffd64"
 }
