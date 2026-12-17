@@ -1874,7 +1874,9 @@
         "angle": "바닥형 12cm 퀸 150×200×12cm, 접은 150×67×36cm, 11.5kg, 269,000원. 2인 또는 성인 1인이 넓게. 「슈퍼싱글 바닥 매트리스」와 같은 구조로 퀸만.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "queen-floor-mattress",
+        "date": "2026-12-17"
     },
     {
         "id": "queen-bed-7cm",
@@ -1887,7 +1889,9 @@
         "angle": "침대형 7cm 퀸 150×200×7cm, 6.5kg, 239,000원. 프레임 내부 폭 재기. 「슈퍼싱글 침대 매트리스」와 겹치지 않게 퀸만.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "queen-bed-mattress",
+        "date": "2026-12-17"
     },
     {
         "id": "ss-thickness",
@@ -1900,7 +1904,9 @@
         "angle": "슈퍼싱글 두 옵션의 두께·무게(5kg/8kg)·접은 높이(21/36cm)·가격 차이. 성인 1인 바닥형 슈퍼싱글 권장 문구. 일반 두께 글과 겹치지 않게 슈퍼싱글 사용자 질문 중심.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "ss-thickness",
+        "date": "2026-12-17"
     },
     {
         "id": "ms-vs-ss",
