@@ -63,10 +63,18 @@
     const srcs = (b.dataset.phs || b.dataset.ph).split(' ').filter(Boolean);
     UI.lightbox(srcs.map((src, i) => ({ src, alt: `구매평 사진 ${i + 1}`, cap: '구매평 사진' })), +b.dataset.k || 0);
   });
-  // 사진이 안 열리면(네이버에서 지운 사진 등): 큰 사진 주소로 한 번 더, 그래도 안 되면 그 사진 칸을 숨긴다(깨진 그림 표시 없이)
+  // 사진이 안 열리면(네이버에서 지운 사진 등): 큰 사진 주소로 한 번 더, 그래도 안 되면 그 사진은 목록에서 빼고 다음 사진을 보여 준다.
+  //   (카드에는 첫 사진 한 장 + 「+나머지」만 보인다 — render.js rvCard) 남은 사진이 없으면 사진 칸을 숨긴다(깨진 그림 표시 없이)
   const photoFail = img => {
     const b = img.closest('.rva-c__ph'); if (!b) return;
     if (!img.dataset.retry && b.dataset.ph && img.src !== new URL(b.dataset.ph, location.href).href) { img.dataset.retry = '1'; img.src = b.dataset.ph; return; }
+    const rest = (b.dataset.phs || '').split(' ').filter(s => s && s !== b.dataset.ph);
+    if (rest.length) {
+      b.dataset.phs = rest.join(' '); b.dataset.ph = rest[0]; b.dataset.k = '0'; img.src = rest[0];
+      const m = b.querySelector('.rva-c__more'); if (m) { if (rest.length > 1) m.textContent = `+${rest.length - 1}`; else m.remove(); }
+      b.setAttribute('aria-label', `구매평 사진${rest.length > 1 ? ` ${rest.length}장` : ''} 크게 보기`);
+      return;
+    }
     b.hidden = true;
     const box = b.parentElement; if (box && ![...box.children].some(x => !x.hidden)) box.hidden = true;
   };

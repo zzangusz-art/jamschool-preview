@@ -172,7 +172,9 @@
 .rva-c__tag--best { background: var(--sky-50); color: var(--sky-ink); }
 .rva-c__meta { margin-left: auto; color: var(--faint); }
 .rva-c__body { margin-top: 10px; display: flex; gap: 12px; align-items: flex-start; }
-.rva-c__ph { flex: none; width: 88px; height: 88px; border-radius: 10px; overflow: hidden; background: var(--soft); }
+.rva-c__ph { position: relative; flex: none; width: 88px; height: 88px; border-radius: 10px; overflow: hidden; background: var(--soft); }
+/* 사진 2장 이상: 첫 사진 위 「+나머지 장수」(누르면 크게 보기에서 넘겨 봄) */
+.rva-c__more { position: absolute; right: 5px; bottom: 5px; min-width: 28px; padding: 2px 7px; border-radius: 999px; background: rgba(21, 24, 28, .68); color: #fff; font-size: 12px; font-weight: 800; line-height: 1.5; text-align: center; letter-spacing: -0.01em; pointer-events: none; }
 .rva-c__ph img { width: 100%; height: 100%; object-fit: cover; }
 .rva-c__txt { min-width: 0; flex: 1; }
 .rva-c .rv__text { margin-top: 0; -webkit-line-clamp: 4; font-size: 15px; }

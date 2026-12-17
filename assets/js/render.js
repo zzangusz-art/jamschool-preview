@@ -136,8 +136,12 @@
     const photos = x.ps && x.ps.length ? x.ps : x.p ? [x.p] : [];
     const tags = `${x.b ? '<span class="rva-c__tag rva-c__tag--best">BEST</span>' : ''}${x.v ? '<span class="rva-c__tag rva-c__tag--buy">홈페이지 구매</span>' : ''}${x.src ? `<span class="rva-c__tag">${esc(x.src)} 구매</span>` : ''}${x.m ? '<span class="rva-c__tag">한 달 사용</span>' : ''}`;
     const meta = [x.i, x.d ? String(x.d).replace(/-/g, '.') : ''].filter(Boolean).map(esc).join(' · ');
+    // 사진은 몇 장이든 첫 장 하나만 같은 크기로(2026-12-17 요청: 여러 장이면 글이 밀려 카드 모양이 달라졌다).
+    //   2장 이상이면 그 위에 「+나머지 장수」, 누르면 크게 보기(ui.js lightbox)에서 모든 사진을 넘겨 본다
+    const big = photos.map(q => rvPhoto(q, 'w640'));
+    const phHTML = photos.length ? `<div class="rva-c__phs"><button class="rva-c__ph" type="button" data-ph="${esc(big[0])}" data-phs="${esc(big.join(' '))}" data-k="0" aria-label="구매평 사진${photos.length > 1 ? ` ${photos.length}장` : ''} 크게 보기"><img src="${esc(rvPhoto(photos[0], 'f300_300'))}" alt="" width="88" height="88" loading="lazy" decoding="async" referrerpolicy="no-referrer">${photos.length > 1 ? `<span class="rva-c__more" aria-hidden="true">+${photos.length - 1}</span>` : ''}</button></div>` : '';
     return `<article class="rva-c" data-n="${esc(x.n == null ? '' : x.n)}"${x.rp ? ' data-rp="1"' : ''}><div class="rva-c__top"><span class="stars" style="--v:${+x.s || 5}" aria-label="별점 ${+x.s || 5}점"></span>${tags}<span class="rva-c__meta">${meta}</span></div>`
-      + `${x.o ? `<p class="rva-c__opt">${esc(x.o)}</p>` : ''}<div class="rva-c__body">${photos.length ? `<div class="rva-c__phs">${photos.slice(0, 3).map((ph, k) => `<button class="rva-c__ph" type="button" data-ph="${esc(rvPhoto(ph, 'w640'))}" data-phs="${esc(photos.map(q => rvPhoto(q, 'w640')).join(' '))}" data-k="${k}" aria-label="구매평 사진 ${k + 1} 크게 보기"><img src="${esc(rvPhoto(ph, 'f300_300'))}" alt="" width="88" height="88" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`).join('')}</div>` : ''}`
+      + `${x.o ? `<p class="rva-c__opt">${esc(x.o)}</p>` : ''}<div class="rva-c__body">${phHTML}`
       + `<div class="rva-c__txt"><p class="rv__text" id="${esc(id)}">${body.split(NL).join('<br>')}</p><button class="rv__more" type="button" aria-expanded="false" aria-controls="${esc(id)}">더보기</button>`
       + `${x.r ? `<p class="rva-c__prev"><b>처음 쓴 구매평</b> ${esc(x.r)}</p>` : ''}${x.rp ? `<p class="rva-c__reply"><b>잠스쿨 답글</b> ${esc(x.rp)}</p>` : ''}</div></div></article>`;
   }
