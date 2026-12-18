@@ -547,8 +547,11 @@ route('POST', '/api/admin/notice/:id', 'client', async ({ params, data, user }) 
 route('GET', '/api/admin/settings', 'owner', async () => ({ tags: await readJson('src/site-tags.json', {}) }));
 route('POST', '/api/admin/settings', 'owner', async ({ data, user }) => {
   const cur = await readJson('src/site-tags.json', {}, true), next = { ...cur };
-  for (const k of ['naverSiteVerification', 'googleSiteVerification', 'bingSiteVerification', 'gtm', 'ga4', 'naverAnalytics']) {
-    const v = oneLine((data.tags || {})[k]); need(!v || /^[\w-]+$/.test(v), 400, `${k}: 영문·숫자·-·_ 만`); next[k] = v;
+  // 2026-12-18: 구글 머천트센터 소유확인·광고 추적(구글 애즈·메타·카카오)도 어드민에서 보고 고친다. 보내지 않은 항목은 지금 값 그대로
+  const FORM = { googleAds: /^AW-\d+$/, googleAdsOld: /^AW-\d+$/, metaPixel: /^\d+$/, kakaoPixel: /^\d+$/ };
+  for (const k of ['naverSiteVerification', 'googleSiteVerification', 'googleMerchantVerification', 'bingSiteVerification', 'gtm', 'ga4', 'naverAnalytics', 'googleAds', 'googleAdsPurchaseLabel', 'googleAdsOld', 'googleAdsOldPurchaseLabel', 'metaPixel', 'kakaoPixel']) {
+    if (!data.tags || !(k in data.tags)) continue;
+    const v = oneLine(data.tags[k]); need(!v || /^[\w-]+$/.test(v), 400, `${k}: 영문·숫자·-·_ 만`); need(!v || !FORM[k] || FORM[k].test(v), 400, `${k}: 형식이 맞지 않습니다`); next[k] = v;
   }
   const c = await store.commit([{ path: 'src/site-tags.json', text: JSON.stringify(next, null, 2) + '\n' }], msg(user, '소유확인·추적 코드 설정 변경'), user.name);
   return { ok: true, commit: c.sha };

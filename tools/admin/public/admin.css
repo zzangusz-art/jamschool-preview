@@ -329,3 +329,5 @@ tr.sub>td{background:var(--soft);padding:6px 10px 12px}
 #dr-how td.bar-td,#dr-land td.bar-td{width:24%}
 #dr-how td:first-child,#dr-land td:first-child{word-break:keep-all}
 .prd{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.prd .ofpick{justify-content:flex-end}
+/* 소유확인·추적 코드: 운영 홈 화면에 들어가 있는지 */
+small.st{display:block;margin-top:5px;font-size:12.5px;color:var(--sub)}small.st.ok{color:#0B5A41}small.st.warn{color:#8A5A00}

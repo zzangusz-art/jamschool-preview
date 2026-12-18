@@ -1676,12 +1676,26 @@
 
   // ── 관리자 전용
   async function settings() {
-    const v = shell('소유확인·추적 코드', { desc: '검색엔진 소유확인 값과 방문 분석 도구 ID. 저장하면 모든 페이지에 들어갑니다.' });
-    const { tags } = await api('GET', '/api/admin/settings');
-    const F = [['naverSiteVerification', '네이버 서치어드바이저 소유확인', 'meta 태그의 content 값'], ['googleSiteVerification', '구글 서치콘솔 소유확인', 'google-site-verification 의 content 값'], ['bingSiteVerification', 'Bing 웹마스터 소유확인', 'msvalidate.01 의 content 값'],
-      ['gtm', 'Google 태그 관리자(GTM)', 'GTM-XXXXXXX'], ['ga4', 'GA4 측정 ID', 'G-XXXXXXXXXX (GTM 안에서 GA4 를 켰다면 비워 두기 — 이중 집계)'], ['naverAnalytics', '네이버 애널리틱스', '사이트 ID(wcs_add["wa"] 값)']];
-    v.innerHTML = `<div class="card">${F.map(([k, t, ph]) => `<label for="s-${k}">${t} <small>${ph}</small></label><input type="text" id="s-${k}" value="${h(tags[k])}">`).join('')}
-      <p class="help">저장하면 모든 페이지 &lt;head&gt;·&lt;body&gt; 에 들어갑니다. 비운 항목은 넣지 않습니다.</p></div><div class="actions"><button class="btn ok" id="s-save">저장하기</button></div>`;
+    const v = shell('소유확인·추적 코드', { desc: '검색엔진 소유확인 값, 방문 분석 도구 ID, 광고 추적 코드. 저장하면 모든 페이지에 들어갑니다.' });
+    const [{ tags }, home] = await Promise.all([api('GET', '/api/admin/settings'), fetch('/', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').catch(() => '')]);
+    // 묶음: [제목, 설명, [[키, 이름, 입력 안내]]]
+    const G = [
+      ['검색엔진 소유확인', '', [['naverSiteVerification', '네이버 서치어드바이저', 'meta 태그의 content 값'], ['googleSiteVerification', '구글 서치콘솔', 'google-site-verification 의 content 값'],
+        ['googleMerchantVerification', '구글 머천트센터', 'google-site-verification 의 content 값(서치콘솔과 다른 값일 때)'], ['bingSiteVerification', 'Bing 웹마스터', 'msvalidate.01 의 content 값']]],
+      ['방문 분석', '', [['gtm', 'Google 태그 관리자(GTM)', 'GTM-XXXXXXX'], ['ga4', 'GA4 측정 ID', 'G-XXXXXXXXXX (GTM 안에서 GA4 를 켰다면 비워 두기 — 이중 집계)'], ['naverAnalytics', '네이버 애널리틱스', '사이트 ID(wcs_add["wa"] 값)']]],
+      ['광고 추적', `<p class="help">jamschool.kr 에서만 켜집니다(미리보기 주소에서는 꺼짐). 보내는 것 —
+        <b>메타·카카오 픽셀</b>: 페이지 보기 · 상품 보기 · 장바구니 · 결제 시작 · 구매(결제 금액).
+        <b>구글 애즈</b>: 모든 페이지 Google 태그 + 주문 완료 화면에서 구매 전환(결제 금액·주문번호, 향상된 전환은 이메일·휴대폰을 암호화한 값만).
+        구매는 주문 완료 화면에서 주문마다 한 번만 보냅니다. 광고에서 실제로 잡혔는지는 각 광고 관리자(구글 애즈 전환·메타 이벤트 관리자·카카오 모먼트)에서 확인합니다.</p>`,
+        [['googleAds', '구글 애즈 계정', 'AW-숫자'], ['googleAdsPurchaseLabel', '구글 애즈 구매 전환 라벨', '전환 send_to 의 / 뒤 값'],
+         ['googleAdsOld', '구글 애즈 이전 계정', 'AW-숫자 — 구 공식몰에서 쓰던 계정, 안 쓰면 비우기'], ['googleAdsOldPurchaseLabel', '이전 계정 구매 전환 라벨', '전환 send_to 의 / 뒤 값'],
+         ['metaPixel', '메타(페이스북·인스타그램) 픽셀', '픽셀 ID(숫자)'], ['kakaoPixel', '카카오 픽셀', '픽셀 ID(숫자)']]],
+    ];
+    const F = G.flatMap(g => g[2]);
+    // 운영 홈 화면에 지금 들어가 있는지(저장하면 배포까지 몇 분 걸림)
+    const live = k => { const x = String(tags[k] || '').trim(); if (!x) return '<small class="st">비어 있음 — 넣지 않음</small>'; if (!home) return ''; return home.includes(x) ? '<small class="st ok">✓ 운영 홈 화면에 들어가 있음</small>' : '<small class="st warn">운영 홈 화면에서 아직 안 보임(저장 뒤 배포까지 몇 분)</small>'; };
+    v.innerHTML = G.map(([title, help, fs]) => `<div class="card"><h2>${title}</h2>${help}${fs.map(([k, t, ph]) => `<label for="s-${k}">${t} <small>${ph}</small></label><input type="text" id="s-${k}" value="${h(tags[k])}">${live(k)}`).join('')}</div>`).join('')
+      + `<p class="help">저장하면 모든 페이지 &lt;head&gt;·&lt;body&gt; 에 들어갑니다. 비운 항목은 넣지 않습니다.</p><div class="actions"><button class="btn ok" id="s-save">저장하기</button></div>`;
     $('#s-save').onclick = async () => { try { const r = await api('POST', '/api/admin/settings', { tags: Object.fromEntries(F.map(([k]) => [k, $('#s-' + k).value])) }); saved(r, '설정을'); } catch (e) { fail(e); } };
   }
   async function topics() {

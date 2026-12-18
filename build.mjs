@@ -25,6 +25,7 @@ const GTAG_SRC = (ADS[0] || [])[0] || tag('ga4');
 const HEAD_TAGS = [
   tag('naverSiteVerification') && `<meta name="naver-site-verification" content="${tag('naverSiteVerification')}">`,
   tag('googleSiteVerification') && `<meta name="google-site-verification" content="${tag('googleSiteVerification')}">`,
+  tag('googleMerchantVerification') && tag('googleMerchantVerification') !== tag('googleSiteVerification') && `<meta name="google-site-verification" content="${tag('googleMerchantVerification')}">`, // 구글 머천트센터 사이트 인증
   tag('bingSiteVerification') && `<meta name="msvalidate.01" content="${tag('bingSiteVerification')}">`,
   GTAG_SRC && `<script async src="https://www.googletagmanager.com/gtag/js?id=${GTAG_SRC}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());${tag('ga4') ? `gtag('config','${tag('ga4')}');` : ''}${ADS.length ? `if(/(^|\\.)jamschool\\.kr$/.test(location.hostname)){${ADS.map(a => `gtag('config','${a[0]}');`).join('')}}` : ''}</script>`,
   tag('gtm') && `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${tag('gtm')}');</script>`,

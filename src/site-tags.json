@@ -1,7 +1,8 @@
 {
-  "_설명": "모든 페이지 <head>·<body>에 넣는 소유확인·추적 코드 ID. 비어 있으면 넣지 않는다(build.mjs headTags·AD_JS). 값만 채우고 빌드·배포하면 된다. 광고 픽셀(metaPixel·kakaoPixel·googleAds)은 jamschool.kr 에서만 켜진다(미리보기 제외). googleAds(+PurchaseLabel)는 2026-12-17 광고 대행 요청으로 넣은 구글 애즈 계정, googleAdsOld 는 구 공식몰(GTM-54F2HQW)에서 옮긴 이전 계정 — 둘 다 같은 구매 전환을 받는다(쓰지 않게 되면 값을 비운다). indexNowKey 는 IndexNow(Bing·네이버 등 바뀐 주소 알림) 공개 키 — 사이트 루트에 <키>.txt 로 나간다.",
+  "_설명": "모든 페이지 <head>·<body>에 넣는 소유확인·추적 코드 ID. 비어 있으면 넣지 않는다(build.mjs headTags·AD_JS). 값만 채우고 빌드·배포하면 된다. 광고 픽셀(metaPixel·kakaoPixel·googleAds)은 jamschool.kr 에서만 켜진다(미리보기 제외). googleAds(+PurchaseLabel)는 2026-12-17 광고 대행 요청으로 넣은 구글 애즈 계정, googleAdsOld 는 구 공식몰(GTM-54F2HQW)에서 옮긴 이전 계정 — 둘 다 같은 구매 전환을 받는다(쓰지 않게 되면 값을 비운다). googleMerchantVerification 은 구글 머천트센터 사이트 인증(2026-12-18 요청) — 서치콘솔 값(googleSiteVerification)과 따로 google-site-verification meta 한 줄을 더 넣는다. indexNowKey 는 IndexNow(Bing·네이버 등 바뀐 주소 알림) 공개 키 — 사이트 루트에 <키>.txt 로 나간다.",
   "naverSiteVerification": "2aff281b62cb8529a114cf0b432445df496a8d70",
   "googleSiteVerification": "31-PxGV7JV5wz10de3Z0IzB1-z1O7TY6Nx7CirRG4rw",
+  "googleMerchantVerification": "sJv3bDFSB33GWqgAQyS7mlTw_U1Nt_II4q4ccuvet6E",
   "bingSiteVerification": "",
   "gtm": "GTM-MXWD3WX5",
   "ga4": "G-K336Y525PL",
