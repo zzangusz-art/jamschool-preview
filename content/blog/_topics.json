@@ -1919,7 +1919,9 @@
         "angle": "폭 75 vs 110cm, 용도(체구 작은 분·아이·차박 vs 성인 1인), 무게·가격 표. 「슈퍼싱글 퀸 차이」와 같은 형식.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "ms-vs-ss",
+        "date": "2026-12-18"
     },
     {
         "id": "multi-single-floor",
@@ -1932,7 +1934,9 @@
         "angle": "바닥형 12cm 멀티싱글 75×200×12cm, 5.5kg, 179,000원. 아이·차박·간이침대 용도. 「멀티싱글 매트리스」와 겹치지 않게 바닥형 12cm만.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "multi-single-floor",
+        "date": "2026-12-18"
     },
     {
         "id": "floor-bed-price-gap",
@@ -1945,7 +1949,9 @@
         "angle": "사이즈별 7cm·12cm 할인가 차액(멀티싱글 40,000원, 슈퍼싱글·퀸 30,000원)과 무게 차이 표. 수치 계산만 사실 목록에서.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "floor-bed-price-gap",
+        "date": "2026-12-18"
     },
     {
         "id": "topper-thickness",
