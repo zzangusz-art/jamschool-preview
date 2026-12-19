@@ -1964,7 +1964,9 @@
         "angle": "3단 7/12cm, 떡실신 8/12cm, 양면 8cm를 표로. 메모리폼 토퍼 두께는 사실 목록에 없으므로 수치 쓰지 않음.",
         "category": "구매 가이드",
         "product": 30,
-        "status": "todo"
+        "status": "done",
+        "slug": "topper-thickness",
+        "date": "2026-12-19"
     },
     {
         "id": "topper-size",
@@ -1977,7 +1979,9 @@
         "angle": "떡실신 제공고시 치수(75/100/110/150cm), 3단 75/110/150cm 비교. 싱글 100cm는 떡실신에만 있음. 메모리폼 토퍼 치수는 쓰지 않음.",
         "category": "구매 가이드",
         "product": 30,
-        "status": "todo"
+        "status": "done",
+        "slug": "topper-size",
+        "date": "2026-12-19"
     },
     {
         "id": "buying-checklist",
@@ -1990,7 +1994,9 @@
         "angle": "사이즈·두께·밀도 표기·커버 세탁·반품 조건(7일, 왕복 36,000원)·무료체험 조건·배송(오후 1시)을 체크리스트 표로. 추천 글과 겹치지 않게 확인 순서 중심.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "buying-checklist",
+        "date": "2026-12-19"
     },
     {
         "id": "studio-budget",
