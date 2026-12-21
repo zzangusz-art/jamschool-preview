@@ -326,7 +326,7 @@ function infoHTML(p) {
     ${trustHTML29(p)}
     ${eventsHTML(p)}
     <dl class="pd-meta">
-      ${p.added ? (p.origin ? `<div><dt>원산지</dt><dd>${esc(p.origin)}</dd></div>` : '') : '<div><dt>원산지</dt><dd>대한민국</dd></div>'}
+      ${(o => o ? `<div><dt>원산지</dt><dd>${esc(o)}</dd></div>` : '')(p.added ? p.origin : MADE_KR.has(p.id) ? '대한민국' : '상품 상세·제공고시 참조')}
       <div><dt>배송</dt><dd>택배 · 기본 무료<br><span class="note">오후 1시 이전 결제 확인 시 당일 출고 (주말·공휴일 제외)</span></dd></div>
       ${p.full ? '<div><dt>반품 배송비</dt><dd>편도 18,000원 (최초 배송비 무료인 경우 36,000원) · 교환 36,000원</dd></div>' : ''}
       <div><dt>적립</dt><dd>결제 금액의 1% 포인트</dd></div>
