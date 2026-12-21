@@ -332,6 +332,145 @@
         }
       }
     },
+    "38": {
+      "groups": [
+        {
+          "id": "gwlft4",
+          "name": "색상",
+          "note": "",
+          "price": true,
+          "values": [
+            {
+              "id": "vs0mnf",
+              "label": "머스터드"
+            },
+            {
+              "id": "vzjxlg",
+              "label": "브라운"
+            },
+            {
+              "id": "vpbyp9",
+              "label": "핫핑크"
+            },
+            {
+              "id": "vgn5un",
+              "label": "코랄핑크"
+            },
+            {
+              "id": "vnmb1e",
+              "label": "퍼플"
+            },
+            {
+              "id": "vaphtu",
+              "label": "스카이블루"
+            }
+          ]
+        },
+        {
+          "id": "g4vgjy",
+          "name": "사이즈",
+          "note": "",
+          "price": true,
+          "values": [
+            {
+              "id": "vrrem3",
+              "label": "잠스쿨 삼각등쿠션(소형)"
+            },
+            {
+              "id": "v2oxq8",
+              "label": "잠스쿨 삼각등쿠션(중형)"
+            },
+            {
+              "id": "vf90lf",
+              "label": "잠스쿨 삼각등쿠션(대형)"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "vs0mnf-vrrem3": {
+          "price": 29900,
+          "list": 59900,
+          "off": true
+        },
+        "vs0mnf-v2oxq8": {
+          "price": 39900,
+          "list": 69900,
+          "off": true
+        },
+        "vs0mnf-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        },
+        "vzjxlg-vrrem3": {
+          "price": 29900,
+          "list": 59900,
+          "off": true
+        },
+        "vzjxlg-v2oxq8": {
+          "price": 39900,
+          "list": 69900,
+          "off": true
+        },
+        "vzjxlg-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        },
+        "vpbyp9-vrrem3": {
+          "price": 29900,
+          "list": 59900
+        },
+        "vpbyp9-v2oxq8": {
+          "price": 39900,
+          "list": 69900,
+          "off": true
+        },
+        "vpbyp9-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        },
+        "vgn5un-vrrem3": {
+          "price": 29900,
+          "list": 59900,
+          "off": true
+        },
+        "vgn5un-v2oxq8": {
+          "price": 39900,
+          "list": 69900
+        },
+        "vgn5un-vf90lf": {
+          "price": 49900,
+          "list": 79900,
+          "off": true
+        },
+        "vnmb1e-vrrem3": {
+          "price": 29900,
+          "list": 59900,
+          "off": true
+        },
+        "vnmb1e-v2oxq8": {
+          "price": 39900,
+          "list": 69900
+        },
+        "vnmb1e-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        },
+        "vaphtu-vrrem3": {
+          "price": 29900,
+          "list": 59900
+        },
+        "vaphtu-v2oxq8": {
+          "price": 39900,
+          "list": 69900,
+          "off": true
+        },
+        "vaphtu-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        }
+      }
+    },
     "39": {
       "groups": [
         {
