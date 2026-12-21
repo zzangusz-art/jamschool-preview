@@ -363,6 +363,10 @@
             {
               "id": "vaphtu",
               "label": "스카이블루"
+            },
+            {
+              "id": "v0nym0",
+              "label": "오렌지"
             }
           ]
         },
@@ -466,6 +470,19 @@
           "off": true
         },
         "vaphtu-vf90lf": {
+          "price": 49900,
+          "list": 79900
+        },
+        "v0nym0-vrrem3": {
+          "price": 29900,
+          "list": 59900
+        },
+        "v0nym0-v2oxq8": {
+          "price": 39900,
+          "list": 69900,
+          "off": true
+        },
+        "v0nym0-vf90lf": {
           "price": 49900,
           "list": 79900
         }
