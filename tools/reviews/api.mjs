@@ -96,7 +96,8 @@ function order(pid, f, k, sort, vis = 'show') {
 }
 export function query(params, { admin = false } = {}) {
   const S = summary(), pid = String(params.get('pid') || '');
-  if (!S.products[pid] && !data(pid).list.length) return { status: 404, body: { error: '구매평이 없는 상품입니다' } };
+  // 구매평이 아직 없는 새 상품(어드민 '새 상품 등록')도 빈 목록으로 답한다 — 404 면 상품 페이지가 '구매평 쓰기' 버튼까지 숨긴다
+  if (!S.products[pid] && !data(pid).list.length && !(jam().PRODUCTS || []).some(p => String(p.id) === pid)) return { status: 404, body: { error: '구매평이 없는 상품입니다' } };
   const f = F[params.get('f')] ? params.get('f') : 'all', sort = ['new', 'star', 'photo'].includes(params.get('sort')) ? params.get('sort') : 'rec';
   const k = String(params.get('k') || ''), q = String(params.get('q') || '').trim().slice(0, 20).toLowerCase();
   const T = topics(), set = T.sets[T.products[pid]] || [];

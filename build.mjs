@@ -72,7 +72,8 @@ const BODY_END = [
 const CLIENT_BLOCKS = ['TESTS', 'USES', 'REVIEWS', 'PHOTOS', 'CS', 'POPUPS', 'EVENTS'];
 const clientOv = () => {
   const b = Object.fromEntries(CLIENT_BLOCKS.filter(k => (OVERRIDES.blocks || {})[k] != null).map(k => [k, OVERRIDES.blocks[k]]));
-  return { products: OVERRIDES.products || {}, options29: OVERRIDES.options29 || {}, ...(OVERRIDES.opts ? { opts: OVERRIDES.opts } : {}), ...(Object.keys(b).length ? { blocks: b } : {}) };
+  const added = (Array.isArray(OVERRIDES.added) ? OVERRIDES.added : []).filter(a => a && !a.hidden);   // 어드민에서 새로 등록한 상품(숨긴 것은 빼고)
+  return { products: OVERRIDES.products || {}, options29: OVERRIDES.options29 || {}, ...(OVERRIDES.opts ? { opts: OVERRIDES.opts } : {}), ...(added.length ? { added } : {}), ...(Object.keys(b).length ? { blocks: b } : {}) };
 };
 const ovTag = () => { const o = clientOv(); return Object.values(o).some(v => v && typeof v === 'object' && Object.keys(v).length)
   ? `<script>window.JAM_OVERRIDES=${JSON.stringify(o).replace(/</g, '\\u003c')}</script>\n` : ''; };
@@ -317,15 +318,15 @@ function infoHTML(p) {
     <div class="pd-info__badges">${p.badges.map(R.badge).join('')}</div>
     <h1 class="pd-info__name">${esc(p.name)}</h1>
     <p class="pd-info__sum">${esc(p.summary)}</p>
-    <a class="pd-info__rv" href="#reviews"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><b>${p.rating.toFixed(2)}</b><span>구매평 ${p.reviews.toLocaleString('ko-KR')}건</span></a>
+    ${p.reviews ? `<a class="pd-info__rv" href="#reviews"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><b>${p.rating.toFixed(2)}</b><span>구매평 ${p.reviews.toLocaleString('ko-KR')}건</span></a>` : ''}
     <div class="pd-price">
-      <p class="pd-price__list"><span class="sr-only">정가</span>${won(p.list)}</p>
-      <p class="pd-price__now"><b class="rate">${r}%</b><b id="pd-price">${won(p.price)}</b>${p.from ? '<span class="from">부터</span>' : ''}</p>
+      <p class="pd-price__list"${p.list > p.price ? '' : ' hidden'}><span class="sr-only">정가</span>${won(p.list)}</p>
+      <p class="pd-price__now"><b class="rate"${r > 0 ? '' : ' hidden'}>${r > 0 ? r + '%' : ''}</b><b id="pd-price">${won(p.price)}</b>${p.from ? '<span class="from">부터</span>' : ''}</p>
     </div>
     ${trustHTML29(p)}
     ${eventsHTML(p)}
     <dl class="pd-meta">
-      <div><dt>원산지</dt><dd>대한민국</dd></div>
+      ${p.added ? (p.origin ? `<div><dt>원산지</dt><dd>${esc(p.origin)}</dd></div>` : '') : '<div><dt>원산지</dt><dd>대한민국</dd></div>'}
       <div><dt>배송</dt><dd>택배 · 기본 무료<br><span class="note">오후 1시 이전 결제 확인 시 당일 출고 (주말·공휴일 제외)</span></dd></div>
       ${p.full ? '<div><dt>반품 배송비</dt><dd>편도 18,000원 (최초 배송비 무료인 경우 36,000원) · 교환 36,000원</dd></div>' : ''}
       <div><dt>적립</dt><dd>결제 금액의 1% 포인트</dd></div>
@@ -392,7 +393,7 @@ function specBase(p) {
   }
   // 원산지는 근거가 확인된 상품만 '대한민국'(MADE_KR), 나머지는 제공고시·상세 원문을 따른다
   const rows = [['제품명', p.name], ['브랜드', p.brand || '잠스쿨'], ['특징', p.points.length ? p.points.join(' · ') : p.summary],
-    ['원산지', MADE_KR.has(p.id) ? '대한민국' : '상품 상세·제공고시 참조'], ['판매원', '잠스쿨']];
+    ['원산지', p.origin || (MADE_KR.has(p.id) ? '대한민국' : '상품 상세·제공고시 참조')], ['판매원', '잠스쿨']];   // 새로 등록한 상품은 어드민에 적은 원산지
   return `<table class="info-tbl"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>`;
 }
 // 구매평 모아 보기(content/reviews — tools/reviews/import-ss.py): 상품 페이지에 개수·이야기(주제)·추천 6개를 미리 그리고,
@@ -402,7 +403,7 @@ const rvNorm = t => String(t || '').replace(/\s+/g, '').slice(0, 60);
 const rvPicks = id => REVIEWS.filter(r => +r.pid === id && r.text).map((r, i) => ({ n: `B${id}-${i + 1}`, i: r.id || '', d: '', s: 5, t: r.text, b: 1, pk: 1, ...(r.opt ? { o: r.opt } : {}) }));
 function rvAllHTML(p, photoStrip) {
   const picks = rvPicks(p.id), S0 = RV.stats(p.id);
-  if ((!S0 || !S0.total) && !picks.length && !photoStrip) return '';
+  if ((!S0 || !S0.total) && !picks.length && !photoStrip && p.reviews) return '';   // 구매평이 아직 없는 새 상품도 '구매평 쓰기' 버튼은 둔다
   const S = S0 || { total: 0, photo: 0, month: 0, best: 0, topics: [], list: [] };
   const fmt = n => n.toLocaleString('ko-KR');
   // 개수는 손님 목록(tools/reviews/api.mjs)과 같게: BEST 와 겹친 스마트스토어 글은 빼고, BEST 글도 주제에 센다
@@ -415,7 +416,7 @@ function rvAllHTML(p, photoStrip) {
     <div class="rva__head"><h3 class="pd-h3" id="rva-t">구매평 모아 보기</h3><button class="btn btn--primary btn--sm rva__write" type="button" data-write>구매평 쓰기</button></div>
     ${photoStrip ? '<div class="photo-strip" id="photo-strip" aria-label="포토 구매평"></div>' : ''}
     ${T.length ? `<div class="rva__topics" role="group" aria-label="이야기별로 보기"><button type="button" data-k="" aria-pressed="true">전체</button>${T.map(t => `<button type="button" data-k="${esc(t.k)}" aria-pressed="false">${esc(t.label)} <b>${fmt(t.n)}</b></button>`).join('')}</div>` : ''}
-    <div class="rva__bar"><div class="rva__tabs" role="group" aria-label="구매평 종류">${tabs.map(([f, t], i) => `<button type="button" data-f="${f}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
+    <div class="rva__bar"${S0 || picks.length ? '' : ' hidden'}><div class="rva__tabs" role="group" aria-label="구매평 종류">${tabs.map(([f, t], i) => `<button type="button" data-f="${f}" aria-pressed="${i === 0}">${t}</button>`).join('')}</div>
       <select class="rva__sort" aria-label="정렬"><option value="rec">추천순</option><option value="new">최신순</option><option value="star">별점순</option><option value="photo">포토리뷰순</option></select>
       <form class="rva__search" role="search"><label class="sr-only" for="rva-q">구매평에서 찾기</label><input id="rva-q" type="search" maxlength="20" placeholder="구매평에서 찾기(예: 퀸, 냄새)"><button class="btn btn--line btn--sm" type="submit">찾기</button></form></div>
     <p class="rva__info" aria-live="polite"></p>
@@ -425,6 +426,7 @@ function rvAllHTML(p, photoStrip) {
 }
 function reviewsHTMLp(p) {
   // 평점·별·구매평 수만(2026-12-15 요청: 「공식몰 구매평 보기」 버튼은 눌러도 오류라 없애고, 기준 날짜·스마트스토어 안내 줄도 뺌)
+  if (!p.reviews) return `<div class="rv-sum rv-sum--none"><p>아직 구매평이 없습니다. 구매하신 뒤 첫 구매평을 남겨 주세요.</p></div>` + rvAllHTML(p, JAM.PHOTOS.some(x => +x.pid === p.id));
   const sum = `<div class="rv-sum"><p class="rv-sum__score">${p.rating.toFixed(2)}</p><div class="rv-sum__meta"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><p>구매평 <b>${p.reviews.toLocaleString('ko-KR')}</b>건</p></div></div>`;
   // 그 상품 구매평·포토 구매평만(어드민 '구매평'에서 상품별로 고침)
   const mine = REVIEWS.filter(r => +r.pid === p.id), photos = JAM.PHOTOS.filter(x => +x.pid === p.id);
@@ -522,6 +524,11 @@ for (const p of PRODUCTS) {
   s = fill(s, 'extra-js', '');
   wr(`product-${p.id}.html`, picturize(s));
 }
+// 어드민에서 지우거나 숨긴 상품의 예전 페이지는 지운다(남아 있으면 검색·옛 링크로 들어와 살 수 없는 상품을 보게 된다)
+for (const f of fs.readdirSync(ROOT)) {
+  const m = /^product-(\d+)\.html$/.exec(f);
+  if (m && !PRODUCTS.some(p => p.id === +m[1])) { fs.rmSync(path.join(ROOT, f)); console.log(`removed: ${f} (없는 상품)`); }
+}
 
 // ───────── 진열·장바구니·주문서·주문 완료 (src/page.tpl.html + src/pages/*.html)
 const { CATEGORIES, CHECKOUT } = JAM;
@@ -543,7 +550,7 @@ function shopMain() {
   const p29 = PRODUCTS.find(p => p.id === 29);
   const n = id => PRODUCTS.filter(p => p.cat === id).length;
   const mat = PRODUCTS.filter(p => p.cat === 'mattress');
-  const cmp = mat.map(p => `<tr><th scope="row"><a href="${R.href(p)}">${R.pic(p.imgs[0], 'alt="" width="64" height="64" loading="lazy"')}<span>${esc(p.short)}</span></a></th><td data-k="특징">${esc(p.summary)}</td><td data-k="판매가"><b>${won(p.price)}${p.full ? '부터' : ''}</b></td><td data-k="구매평"><span class="star1" aria-hidden="true">★</span> ${p.rating.toFixed(2)} <span class="cmp-tbl__n">(${p.reviews.toLocaleString('ko-KR')})</span></td></tr>`).join('');
+  const cmp = mat.map(p => `<tr><th scope="row"><a href="${R.href(p)}">${R.pic(p.imgs[0], 'alt="" width="64" height="64" loading="lazy"')}<span>${esc(p.short)}</span></a></th><td data-k="특징">${esc(p.summary)}</td><td data-k="판매가"><b>${won(p.price)}${p.full ? '부터' : ''}</b></td><td data-k="구매평">${p.reviews ? `<span class="star1" aria-hidden="true">★</span> ${p.rating.toFixed(2)} <span class="cmp-tbl__n">(${p.reviews.toLocaleString('ko-KR')})</span>` : '새 상품'}</td></tr>`).join('');
   return `<main id="main" class="shop">
   <div class="wrap">
     <nav class="crumb" aria-label="현재 위치"><a href="index.html">홈</a>${svg('i-right')}<span aria-current="page">전체 상품</span></nav>

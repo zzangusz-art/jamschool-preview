@@ -331,3 +331,17 @@ tr.sub>td{background:var(--soft);padding:6px 10px 12px}
 .prd{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.prd .ofpick{justify-content:flex-end}
 /* 소유확인·추적 코드: 운영 홈 화면에 들어가 있는지 */
 small.st{display:block;margin-top:5px;font-size:12.5px;color:var(--sub)}small.st.ok{color:#0B5A41}small.st.warn{color:#8A5A00}
+/* 상품 목록·새 상품 등록(2026-12-21) */
+.pcard.off img{opacity:.45}
+.pc-tags{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0}
+.pc-tags .tag{font-style:normal}
+.pcard.pnew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:260px;border-style:dashed;border-width:2px;text-align:center;padding:20px}
+.pcard.pnew .pnew__plus{font-size:44px;line-height:1;color:var(--sub);margin:0 0 6px}
+.pcard.pnew b{font-size:16px}
+.checks.vis{flex-direction:column;gap:10px}
+.checks.vis label{align-items:flex-start;line-height:1.5}
+.checks.vis label input{margin-top:4px}
+.checks.vis span{font-size:13.5px;color:var(--sub)}
+.checks.vis b{color:var(--ink);margin-right:6px}
+em.req{color:var(--bad);font-style:normal;font-weight:700}
+.card.drop{outline:2px dashed var(--ink);outline-offset:-6px;background:var(--soft)}

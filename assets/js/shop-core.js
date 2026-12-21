@@ -64,8 +64,8 @@
         <div class="pd-info__badges">${p.badges.map(RENDER.badge).join('')}</div>
         <h3 class="qv__name">${esc(p.name)}</h3>
         <p class="pcard__rv"><span class="stars" style="--v:${p.rating}" aria-hidden="true"></span><b>${p.rating.toFixed(2)}</b><span>구매평 ${p.reviews.toLocaleString('ko-KR')}</span></p>
-        <p class="pcard__list" style="margin-top:12px" id="qv-list">${won(p.list)}</p>
-        <p class="qv__price"><span class="rate" id="qv-rate">${RENDER.rate(p)}%</span><b id="qv-price">${won(price())}</b></p>
+        <p class="pcard__list" style="margin-top:12px" id="qv-list">${p.list > p.price ? won(p.list) : ''}</p>
+        <p class="qv__price"><span class="rate" id="qv-rate">${p.list > p.price ? RENDER.rate(p) + '%' : ''}</span><b id="qv-price">${won(price())}</b></p>
         ${o ? `<div style="margin-top:18px">${o.groups.map((g, i) => groupField(g, st[i])).join('')}</div>`
         : `<ul class="qv__pts">${(p.points.length ? p.points : [p.summary]).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`}
         <div class="qv__btns"><a class="btn btn--line" href="${RENDER.href(p)}">상세 보기</a><button class="btn btn--primary" type="button" id="qv-add">장바구니 담기</button></div>

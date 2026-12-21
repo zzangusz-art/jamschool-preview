@@ -338,7 +338,17 @@
 
   // 관리자 어드민에서 고친 값(content/site.json → 빌드가 페이지마다 window.JAM_OVERRIDES 로 넣는다): 상품 기본 정보·사진, 3단 옵션 가격
   const OV = (typeof window !== 'undefined' && window.JAM_OVERRIDES) || {};
+  // 어드민 '새 상품 등록'으로 넣은 상품(content/site.json 의 added, 번호 101부터 — tools/admin/products.mjs): 위 PRODUCTS 와 같은 모양으로 끝에 붙인다
+  for (const a of Array.isArray(OV.added) ? OV.added : []) {
+    const id = +(a && a.id);
+    if (!(id > 0) || !Array.isArray(a.imgs) || !a.imgs.length || PRODUCTS.some(p => p.id === id)) continue;
+    PRODUCTS.push({ id, cat: a.cat || 'bedding', key: a.key || '', name: a.name || '', short: a.short || a.name || '', summary: a.summary || '',
+      list: +a.list || +a.price || 0, price: +a.price || 0, badges: Array.isArray(a.badges) ? a.badges : [], rating: +a.rating || 0, reviews: +a.reviews || 0,
+      imgs: a.imgs.slice(), points: Array.isArray(a.points) ? a.points : [], store: a.store || STORE, ...(a.brand ? { brand: a.brand } : {}), ...(a.origin ? { origin: a.origin } : {}), added: true, ...(a.hidden ? { hidden: true } : {}) });
+  }
   for (const p of PRODUCTS) { const o = (OV.products || {})[p.id]; if (o) Object.assign(p, o); }
+  // 숨긴 새 상품은 사이트·결제 서버에서 뺀다(어드민만 window.JAM_SHOW_HIDDEN 으로 본다)
+  if (!(typeof window !== 'undefined' && window.JAM_SHOW_HIDDEN)) for (let i = PRODUCTS.length - 1; i >= 0; i--) if (PRODUCTS[i].hidden) PRODUCTS.splice(i, 1);
   if (OV.options29) for (const k of ['price', 'list']) Object.assign(OPTIONS_29[k], OV.options29[k] || {});   // 예전 저장 형식(3단 가격표만)
 
   // ───────── 상품 옵션(어드민 '상품 › 옵션'): 옵션 묶음(사이즈·두께·색상 등, 최대 4개)과 선택지, 가격이 달라지는 묶음의 조합별 판매가·정가·품절

@@ -15,6 +15,7 @@ import { COURIERS } from '../pay/fulfil.mjs';
 import { xlsx } from './xlsx.mjs';
 import * as BACKUP from './backup.mjs';
 import { cleanOpts, canon } from './options.mjs';
+import { cleanNew, nextId, optsCopy } from './products.mjs';
 import { parseFrontmatter, renderMarkdown } from '../blog/lib.mjs';
 import { CATEGORIES, checkPost, similar } from '../blog-ai/rules.mjs';
 import * as PAY from '../pay/seedpay.mjs';
@@ -66,7 +67,7 @@ const msg = (u, what) => `어드민: ${what}\n\n${ROLES[u.role] || u.role} ${u.n
 async function readText(p, fresh) { const f = await store.read(p, { fresh: !!fresh }); return f ? f.text : null; }
 async function readJson(p, def, fresh) { const t = await readText(p, fresh); return t ? JSON.parse(t) : def; }
 function evalData(src, overrides) {
-  const ctx = { window: { WEBP: new Set(), JAM_OVERRIDES: overrides || {} }, console };
+  const ctx = { window: { WEBP: new Set(), JAM_OVERRIDES: overrides || {}, JAM_SHOW_HIDDEN: true }, console };   // 어드민은 숨긴 새 상품도 본다
   ctx.globalThis = ctx.window; vm.createContext(ctx);
   vm.runInContext(src.replace(/typeof window !== 'undefined' \? window : globalThis/, 'window'), ctx);
   return ctx.window.JAM;
@@ -206,17 +207,20 @@ route('DELETE', '/api/admin/posts/:slug', 'owner', async ({ params, user }) => {
 const EDITABLE = ['name', 'short', 'summary', 'list', 'price', 'badges', 'points', 'imgs', 'store', 'rating', 'reviews'];
 route('GET', '/api/admin/products', 'client', async () => {
   const { cur } = await products();
-  return { products: cur.PRODUCTS.map(p => ({ id: p.id, name: p.name, short: p.short, price: p.price, list: p.list, img: p.imgs[0], from: !!p.from, opts: cur.OPT.of(p) ? cur.OPT.of(p).groups.map(g => g.name) : [] })) };
+  return { products: cur.PRODUCTS.map(p => ({ id: p.id, name: p.name, short: p.short, price: p.price, list: p.list, img: p.imgs[0], from: !!p.from, cat: p.cat, added: !!p.added, hidden: !!p.hidden, opts: cur.OPT.of(p) ? cur.OPT.of(p).groups.map(g => g.name) : [] })),
+    cats: (cur.CATEGORIES || []).map(c => ({ id: c.id, label: c.label })) };
 });
 route('GET', '/api/admin/products/:id', 'client', async ({ params }) => {
   const { cur, base } = await products();
   const p = cur.PRODUCTS.find(x => String(x.id) === params.id); need(p, 404, '상품을 찾지 못했습니다');
   const b = base.PRODUCTS.find(x => x.id === p.id), o = cur.OPT.of(p), ob = b && base.OPT.of(b);
-  return { product: Object.fromEntries(['id', 'cat', ...EDITABLE].map(k => [k, p[k] ?? ''])), opts: o ? JSON.parse(JSON.stringify(o)) : null, optsBase: ob ? JSON.parse(JSON.stringify(ob)) : null,
+  return { product: Object.fromEntries(['id', 'cat', ...EDITABLE, 'key', 'brand', 'origin'].map(k => [k, p[k] ?? ''])), added: !!p.added, hidden: !!p.hidden, cats: (cur.CATEGORIES || []).map(c => ({ id: c.id, label: c.label })), opts: o ? JSON.parse(JSON.stringify(o)) : null, optsBase: ob ? JSON.parse(JSON.stringify(ob)) : null,
     optsChanged: canon(o || null) !== canon(ob || null), priceByOpts: !!(o && o.groups.some(g => g.price)) };
 });
 route('POST', '/api/admin/products/:id', 'client', async ({ params, data, user }) => {
   const { base, site, cur } = await products(true);
+  const a = addedOf(site, params.id);
+  if (a) return saveAdded(a, { site, cur, data, user });   // 어드민에서 새로 등록한 상품
   const b = base.PRODUCTS.find(x => String(x.id) === params.id); need(b, 404, '상품을 찾지 못했습니다');
   const co = cur.OPT.of(cur.PRODUCTS.find(x => x.id === b.id));
   const f = data.product || {}, files = [];
@@ -243,11 +247,73 @@ route('POST', '/api/admin/products/:id', 'client', async ({ params, data, user }
   return { ok: true, commit: c.sha };
 });
 
+// 새 상품 등록 — content/site.json 의 added(상품 통째로, 번호 101부터 — products.mjs). 처음부터 있던 상품(data.js)은 위 '상품 정보 수정'
+//   숨김(hidden): 사이트·결제에서 빠지고 어드민에만 보인다(공개하면 다음 배포 때 상품 페이지가 생긴다). 지우기는 새로 등록한 상품만, 총괄 관리자만
+const addedList = site => (Array.isArray(site.added) ? site.added : []);
+const addedOf = (site, id) => addedList(site).find(a => String(a.id) === String(id));
+const catIds = cur => (cur.CATEGORIES || []).map(c => c.id);
+function takeImgs(list, id, files) {
+  const imgs = [];
+  for (const it of Array.isArray(list) ? list : []) {
+    if (it && it.data) { const img = decodeImage(it.data), p = `assets/img/products/${id}/up-${stamp()}${imgs.length}.${img.ext}`; files.push({ path: p, base64: img.base64 }); imgs.push(p); }
+    else if (typeof it === 'string' && /^assets\/img\/[\w\-./]+\.(jpe?g|png|webp|gif)$/i.test(it)) imgs.push(it);
+  }
+  need(imgs.length <= 20, 400, '상품 사진은 20장까지 올릴 수 있습니다');
+  return imgs;
+}
+// copy: { from: 비슷한 상품 번호, opts: 옵션·가격표도 복사, notice: 제공고시도 복사 } — 사진·상세페이지는 복사하지 않는다
+route('POST', '/api/admin/products', 'client', async ({ data, user }) => {
+  const { base, site, cur } = await products(true);
+  const f = data.product || {}, cp = data.copy || {};
+  const src = cp.from != null && cp.from !== '' ? cur.PRODUCTS.find(x => String(x.id) === String(cp.from)) : null;
+  need(src || cp.from == null || cp.from === '', 404, '복사할 상품을 찾지 못했습니다');
+  const so = src && cp.opts ? optsCopy(cur.OPT.of(src)) : null, byOpts = !!(so && so.groups.some(g => g.price));
+  const p = cleanNew(f, { cats: catIds(cur), priceByOpts: byOpts });
+  const id = nextId([...base.PRODUCTS.map(x => x.id), ...addedList(site).map(x => x.id)]);
+  const files = [], imgs = takeImgs(f.imgs, id, files);
+  need(imgs.length, 400, '대표 사진을 한 장 이상 올려 주세요');
+  const entry = { id, ...p, imgs, at: kst() };
+  if (so) { site.opts = site.opts || {}; site.opts[id] = cleanOpts(so, entry); }
+  if (src && cp.notice && (cur.NOTICE[src.id] || []).length) { site.notice = site.notice || {}; site.notice[id] = JSON.parse(JSON.stringify(cur.NOTICE[src.id])); }
+  site.added = [...addedList(site), entry];
+  const c = await saveSite(site, files, user, `새 상품 등록 「${p.short}」${p.hidden ? ' (숨김)' : ''}${src ? ` — 「${src.short}」 내용 복사` : ''}`);
+  return { ok: true, id, commit: c.sha };
+});
+async function saveAdded(a, { site, cur, data, user }) {
+  const p = cur.PRODUCTS.find(x => x.id === a.id), o = p && cur.OPT.of(p), byOpts = !!(o && o.groups.some(g => g.price));
+  const f = data.product || {}, next = cleanNew(f, { cats: catIds(cur), priceByOpts: byOpts });
+  const files = [], imgs = takeImgs(f.imgs, a.id, files);
+  need(imgs.length, 400, '대표 사진이 한 장은 있어야 합니다');
+  const entry = { id: a.id, ...next, ...(byOpts ? { list: a.list, price: a.price } : {}), imgs, at: a.at };
+  for (const k of Object.keys(entry)) if (entry[k] === undefined) delete entry[k];
+  site.added = addedList(site).map(x => (x === a ? entry : x));
+  const flip = !!a.hidden !== !!entry.hidden ? (entry.hidden ? ' — 숨김' : ' — 공개') : '';
+  const c = await saveSite(site, files, user, `새로 등록한 상품 수정 「${entry.short}」${flip}`);
+  return { ok: true, commit: c.sha };
+}
+route('DELETE', '/api/admin/products/:id', 'owner', async ({ params, user }) => {
+  need(/^\d+$/.test(params.id), 400, '상품 번호 오류');
+  const { site } = await products(true);
+  const a = addedOf(site, params.id);
+  need(a, 400, '처음부터 있던 상품은 지울 수 없습니다(어드민에서 새로 등록한 상품만 지울 수 있습니다)');
+  site.added = addedList(site).filter(x => x !== a); if (!site.added.length) delete site.added;
+  for (const k of ['products', 'opts', 'notice']) if (site[k] && typeof site[k] === 'object') { delete site[k][a.id]; if (!Object.keys(site[k]).length) delete site[k]; }
+  // 이 상품에 올린 사진(상품 사진·상세페이지 사진)과 상세페이지 파일도 지운다
+  const files = [];
+  for (const dir of [`assets/img/products/${a.id}`, `assets/img/detail/${a.id}`]) {
+    let list = []; try { list = await store.list(dir); } catch { list = []; }
+    for (const f of list || []) if (f.type !== 'dir') files.push({ path: f.path, delete: true });
+  }
+  if (await readText(detailPath(a.id))) files.push({ path: detailPath(a.id), delete: true });
+  const c = await saveSite(site, files, user, `새로 등록한 상품 삭제 「${a.short}」`);
+  return { ok: true, commit: c.sha };
+});
+
 // 상품 옵션(사이즈·두께·색상 등 묶음과 선택지, 조합별 판매가·정가·품절) — content/site.json 의 opts.<상품>(처음 값과 다를 때만, null = 옵션 없음)
 route('POST', '/api/admin/products/:id/options', 'client', async ({ params, data, user }) => {
   const { base, site, cur } = await products(true);
-  const b = base.PRODUCTS.find(x => String(x.id) === params.id); need(b, 404, '상품을 찾지 못했습니다');
-  const p = cur.PRODUCTS.find(x => x.id === b.id), ob = base.OPT.of(b) || null;
+  const b0 = base.PRODUCTS.find(x => String(x.id) === params.id), b = b0 || cur.PRODUCTS.find(x => x.added && String(x.id) === params.id); need(b, 404, '상품을 찾지 못했습니다');
+  const p = cur.PRODUCTS.find(x => x.id === b.id), ob = (b0 && base.OPT.of(b0)) || null;
   site.opts = site.opts || {};
   if (data.reset) delete site.opts[b.id];
   else {
@@ -529,8 +595,8 @@ route('GET', '/api/admin/notice/:id', 'client', async ({ params }) => {
 });
 route('POST', '/api/admin/notice/:id', 'client', async ({ params, data, user }) => {
   need(/^\d+$/.test(params.id), 400, '상품 번호 오류');
-  const { base, site } = await products(true);
-  const p = base.PRODUCTS.find(x => String(x.id) === params.id); need(p, 404, '상품을 찾지 못했습니다');
+  const { base, site, cur } = await products(true);
+  const p = cur.PRODUCTS.find(x => String(x.id) === params.id); need(p, 404, '상품을 찾지 못했습니다');   // 새로 등록한 상품 포함
   site.notice = site.notice || {};
   if (data.reset) delete site.notice[params.id];
   else {

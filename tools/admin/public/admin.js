@@ -1283,44 +1283,129 @@
 
   // ── 상품·상세페이지(한 상품 안에서 탭으로)
   async function productList() {
-    const v = shell('상품·상세페이지', { desc: '상품을 누르면 이름·가격·사진과 상세페이지(긴 설명 사진)를 한 화면에서 고칩니다.' });
-    const { products } = await api('GET', '/api/admin/products');
-    v.innerHTML = `<div class="grid">${products.map(p => `<div class="pcard"><a href="#/products/${p.id}"><img src="${h(site(p.img))}" alt="" loading="lazy"></a><div><a href="#/products/${p.id}"><b>${h(p.short)}</b></a><span>${won(p.price)}${p.from ? '부터' : ''}</span>${p.opts.length ? `<span class="sm">옵션: ${h(p.opts.join('·'))}</span>` : ''}
-      <p class="pc-links"><a href="#/products/${p.id}">기본 정보</a><a href="#/products/${p.id}/options">옵션</a><a href="#/products/${p.id}/detail">상세페이지</a></p></div></div>`).join('')}</div>`;
+    const v = shell('상품·상세페이지', { desc: '상품을 누르면 이름·가격·사진과 상세페이지(긴 설명 사진)를 한 화면에서 고칩니다. 새 상품은 오른쪽 위 「새 상품 등록」에서 넣습니다.', tool: '<a class="btn pri" href="#/products/new">+ 새 상품 등록</a>' });
+    const { products, cats } = await api('GET', '/api/admin/products');
+    const catName = id => ((cats || []).find(c => c.id === id) || {}).label || '';
+    v.innerHTML = `<div class="grid">${products.map(p => `<div class="pcard${p.hidden ? ' off' : ''}"><a href="#/products/${p.id}"><img src="${h(site(p.img))}" alt="" loading="lazy"></a><div><a href="#/products/${p.id}"><b>${h(p.short)}</b></a><span>${won(p.price)}${p.from ? '부터' : ''}</span>${p.opts.length ? `<span class="sm">옵션: ${h(p.opts.join('·'))}</span>` : ''}
+      <p class="pc-tags"><i class="tag">${h(catName(p.cat))}</i>${p.added ? '<i class="tag ai">새로 등록</i>' : ''}${p.hidden ? '<i class="tag draft">숨김 · 사이트에 안 보임</i>' : ''}</p>
+      <p class="pc-links"><a href="#/products/${p.id}">기본 정보</a><a href="#/products/${p.id}/options">옵션</a><a href="#/products/${p.id}/detail">상세페이지</a></p></div></div>`).join('')}
+      <a class="pcard pnew" href="#/products/new"><span class="pnew__plus" aria-hidden="true">+</span><b>새 상품 등록</b><span>사진과 이름·가격만 넣으면 됩니다</span></a></div>`;
+  }
+  // 상품 기본 정보 칸 — 새 상품 등록·상품 고치기가 같이 쓴다
+  //   o: { isNew: 등록 화면, added: 어드민에서 새로 등록한 상품(분류·검색어·브랜드·공개 여부도 고침), byOpts: 옵션 가격표로 가격을 정하는 상품, cats: 분류 }
+  const BADGES = ['BEST', 'SALE', 'MD', 'NEW', '오늘출발'];
+  function productFormHTML(p, o) {
+    const ext = o.isNew || o.added, req = o.isNew ? ' <em class="req">*</em>' : '';
+    return `<div class="card"><h2>기본 정보</h2><p class="h-sub">상품 카드와 상품 페이지 위쪽에 보이는 내용${o.isNew ? ' — <em class="req">*</em> 표시만 채우면 등록됩니다' : ''}</p>
+      ${ext ? `<label>분류${req}</label><div class="checks" id="p-cat">${(o.cats || []).map(c => `<label><input type="radio" name="p-cat" value="${h(c.id)}" ${p.cat === c.id ? 'checked' : ''}>${h(c.label)}</label>`).join('')}</div>` : ''}
+      <label for="p-name">상품명${req} <small>상품 페이지 제목에 쓰입니다</small></label><input type="text" id="p-name" value="${h(p.name)}" maxlength="80"${p.namePh ? ` placeholder="${h(p.namePh)}"` : ''}>
+      <div class="row"><div><label for="p-short">짧은 이름 <small>카드·메뉴${ext ? ' — 비우면 상품명에서 「잠스쿨」을 뺀 이름' : ''}</small></label><input type="text" id="p-short" value="${h(p.short)}" maxlength="40"></div>
+        <div><label for="p-store">스마트스토어 링크 <small>참고용 — 사이트에는 보이지 않음(N Pay 는 홈페이지 결제)</small></label><input type="text" id="p-store" value="${h(p.store)}"${ext ? ' placeholder="비워도 됩니다"' : ''}></div></div>
+      <label for="p-sum">한 줄 요약 <small>${ext ? '상품명 아래 한 줄 — 비우면 특징 앞 두 줄' : '상품명 아래 한 줄'}</small></label><input type="text" id="p-sum" value="${h(p.summary)}"${ext ? ' placeholder="예: 몸을 감싸는 폭신한 쿠션감 · 8cm"' : ''}>
+      ${o.byOpts ? `<p class="box">판매가·정가는 ${o.isNew ? '복사한 옵션의 조합별 가격표에서 정합니다(등록한 뒤 「옵션」 탭에서 고칠 수 있습니다).' : `<a href="#/products/${p.id}/options">옵션</a> 탭의 조합별 가격표에서 정합니다. 가장 싼 조합 가격(지금 ${won(p.price)})이 '~원부터'로 보입니다.`}</p>`
+        : `<div class="row"><div><label for="p-price">판매가${req} <small>손님이 내는 금액(원)</small></label><input type="number" id="p-price" min="0" step="100" value="${h(p.price)}"></div><div><label for="p-list">정가 <small>할인 전 가격 — ${ext ? '할인이 없으면 비워 두세요' : '판매가보다 크면 할인율이 보임'}</small></label><input type="number" id="p-list" min="0" step="100" value="${h(p.list)}"></div></div><p class="help" id="p-rate"></p>`}
+      <div class="row"><div><label for="p-rating">평점 <small>별점 평균(0~5, 예: 4.87)${ext ? ' — 새 상품은 비워 두세요' : ''}</small></label><input type="number" id="p-rating" step="0.01" min="0" max="5" value="${h(p.rating)}"></div><div><label for="p-reviews">구매평 수 <small>${ext ? '0이면 카드에 「새 상품」으로 보입니다' : '상품 카드·상품 페이지에 보임'}</small></label><input type="number" id="p-reviews" min="0" value="${h(p.reviews)}"></div></div>
+      <label>배지</label><div class="checks">${BADGES.map(b => `<label><input type="checkbox" value="${b}" class="p-badge" ${(p.badges || []).includes(b) ? 'checked' : ''}>${b}</label>`).join('')}</div>
+      <label for="p-points">특징 <small>한 줄에 하나씩(8줄까지), 상품 카드·상세 위에 보입니다</small></label><textarea id="p-points" style="min-height:110px"${ext ? ' placeholder="예:\n미끄럼 방지 바닥면\n커버 분리 세탁"' : ''}>${h((p.points || []).join('\n'))}</textarea>
+      ${ext ? `<div class="row"><div><label for="p-key">검색어 <small>사이트 검색창에서 이 말로도 찾게(띄어 써서 여러 개)</small></label><input type="text" id="p-key" value="${h(p.key)}" maxlength="120" placeholder="예: 토퍼 접이식 바닥"></div>
+        <div><label for="p-brand">브랜드 <small>다른 브랜드 입점 상품만(예: 하픽) — 비우면 잠스쿨</small></label><input type="text" id="p-brand" value="${h(p.brand)}" maxlength="20"></div></div>
+        <label for="p-origin">원산지 <small>상품 페이지에 그대로 보임(예: 대한민국, 중국) — 확실하지 않으면 비워 두세요(비우면 표시 안 함)</small></label><input type="text" id="p-origin" value="${h(p.origin)}" maxlength="30">
+        <label>공개</label><div class="checks vis"><label><input type="radio" name="p-vis" value="show" ${p.hidden ? '' : 'checked'}><span><b>바로 공개</b> 저장하고 2~3분 뒤 상품 페이지가 생기고 진열·검색에 나옵니다</span></label>
+          <label><input type="radio" name="p-vis" value="hide" ${p.hidden ? 'checked' : ''}><span><b>숨김(준비 중)</b> 사이트에 안 보이고 살 수 없음 — 옵션·상세페이지를 다 넣은 뒤 공개로 바꾸세요</span></label></div>` : ''}</div>
+      <div class="card" id="p-imgcard"><h2>상품 사진${req}</h2><p class="h-sub">첫 번째 사진이 대표 사진입니다. 화살표로 순서를 바꾸세요. 정사각형(1000×1000)이 가장 잘 보입니다. 사진 파일을 이 칸에 끌어다 놓아도 됩니다.</p><div class="thumbs" id="imgs"></div><div class="actions static"><button class="btn sm" id="p-add" type="button">사진 추가</button></div></div>`;
+  }
+  // imgs: [{ src } | { data }] (바깥에서 들고 있는 배열을 그대로 고친다)
+  function productFormBind(v, imgs, o) {
+    const ext = o.isNew || o.added;
+    const drawImgs = () => {
+      $('#imgs').innerHTML = imgs.length ? imgs.map((x, i) => `<figure class="${i ? '' : 'first'}"><img src="${h(x.data || site(x.src))}" alt=""><figcaption><button class="btn sm" type="button" data-mv="${i}" data-d="-1" ${i ? '' : 'disabled'}>←</button><button class="btn sm danger" type="button" data-rm="${i}">삭제</button><button class="btn sm" type="button" data-mv="${i}" data-d="1" ${i < imgs.length - 1 ? '' : 'disabled'}>→</button></figcaption></figure>`).join('')
+        : '<p class="help">아직 사진이 없습니다. 「사진 추가」를 누르거나 사진 파일을 여기로 끌어다 놓으세요.</p>';
+      $('#imgs').querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; [imgs[i], imgs[j]] = [imgs[j], imgs[i]]; dirty = true; drawImgs(); });
+      $('#imgs').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (!o.isNew && imgs.length < 2) return toast('사진은 한 장 이상 있어야 합니다'); imgs.splice(+b.dataset.rm, 1); dirty = true; drawImgs(); });
+    };
+    const addFiles = async files => { try { for (const f of files) { const x = await prepImage(f, 1000); imgs.push({ data: x.data }); } if (files.length) { dirty = true; drawImgs(); } } catch (e) { fail(e); } };
+    drawImgs();
+    $('#p-add').onclick = async () => addFiles(await pickFiles(true));
+    const card = $('#p-imgcard');
+    card.addEventListener('dragover', e => { if ([...(e.dataTransfer.types || [])].includes('Files')) { e.preventDefault(); card.classList.add('drop'); } });
+    card.addEventListener('dragleave', e => { if (!card.contains(e.relatedTarget)) card.classList.remove('drop'); });
+    card.addEventListener('drop', e => { e.preventDefault(); card.classList.remove('drop'); addFiles([...e.dataTransfer.files].filter(f => /^image\//.test(f.type))); });
+    // 할인율 미리 보기
+    const rateNote = () => { const el = $('#p-rate'); if (!el) return; const pr = +$('#p-price').value, li = +$('#p-list').value; el.textContent = pr > 0 && li > pr ? `할인율 ${Math.floor((1 - pr / li) * 100 + 1e-9)}% 로 보입니다` : pr > 0 ? '할인 없이 판매가만 보입니다' : ''; };
+    v.addEventListener('input', e => { dirty = true; if (e.target.id === 'p-price' || e.target.id === 'p-list') rateNote(); });
+    rateNote();
+    return () => ({ name: $('#p-name').value, short: $('#p-short').value, summary: $('#p-sum').value, store: $('#p-store').value, rating: $('#p-rating').value, reviews: $('#p-reviews').value,
+      list: o.byOpts ? 0 : $('#p-list').value, price: o.byOpts ? 0 : $('#p-price').value, badges: [...v.querySelectorAll('.p-badge:checked')].map(x => x.value), points: $('#p-points').value.split('\n'),
+      imgs: imgs.map(x => x.data ? { data: x.data } : x.src),
+      ...(ext ? { cat: (v.querySelector('[name=p-cat]:checked') || {}).value || '', key: $('#p-key').value, brand: $('#p-brand').value, origin: $('#p-origin').value, hidden: (v.querySelector('[name=p-vis]:checked') || {}).value === 'hide' } : {}) });
+  }
+  async function productNew() {
+    const v = shell('새 상품 등록', { back: ['#/products', '상품 목록'], desc: '<em class="req">*</em> 칸과 사진만 넣으면 등록됩니다. 옵션(사이즈·색상)·상세페이지·상품정보 제공고시는 등록한 뒤 이어서 넣습니다.' });
+    const { products, cats } = await api('GET', '/api/admin/products');
+    const imgs = [];
+    let p = { cat: '', name: '', short: '', summary: '', store: '', rating: '', reviews: '', list: '', price: '', badges: ['NEW'], points: [], key: '', brand: '', origin: '', hidden: false };
+    let src = null;   // 비슷한 상품에서 시작: { id, short, opts, byOpts, notice }
+    const draw = () => {
+      const byOpts = !!(src && src.byOpts && src.copyOpts);
+      v.innerHTML = `<div class="card"><h2>비슷한 상품에서 시작하기 <small>고르지 않아도 됩니다</small></h2><p class="h-sub">고르면 분류·요약·특징·가격·배지 칸을 그 상품 내용으로 채웁니다. 상품명·사진·상세페이지는 새로 넣어 주세요.</p>
+        <select id="p-from" aria-label="비슷한 상품"><option value="">빈 양식에서 시작</option>${products.map(x => `<option value="${x.id}" ${src && src.id === x.id ? 'selected' : ''}>${h(x.short)}${x.hidden ? ' (숨김)' : ''}</option>`).join('')}</select>
+        ${src ? `<div class="checks" style="margin-top:12px"><label><input type="checkbox" id="c-opts" ${src.opts ? (src.copyOpts ? 'checked' : '') : 'disabled'}>옵션${src.opts ? `(${h(src.opts)})` : '(없음)'}·옵션별 가격도 복사</label>
+          <label><input type="checkbox" id="c-notice" ${src.notice ? (src.copyNotice ? 'checked' : '') : 'disabled'}>상품정보 제공고시도 복사${src.notice ? ' <small>— 품명·모델명 등은 등록한 뒤 꼭 고쳐 주세요</small>' : '(없음)'}</label></div>` : ''}</div>
+        ${productFormHTML(p, { isNew: true, cats, byOpts })}
+        <div class="actions"><button class="btn ok" id="p-save" type="button">등록하기</button><a class="btn" href="#/products">취소</a></div>`;
+      const collect = productFormBind(v, imgs, { isNew: true, byOpts });
+      const keep = () => { const c = collect(); p = { ...p, ...c, list: byOpts ? p.list : c.list, price: byOpts ? p.price : c.price }; };
+      $('#p-from').onchange = async e => {
+        keep();
+        const id = e.target.value;
+        if (!id) { src = null; p.namePh = ''; draw(); return; }
+        try {
+          const [d, n] = await Promise.all([api('GET', `/api/admin/products/${id}`), api('GET', `/api/admin/notice/${id}`)]);
+          const s = d.product;
+          src = { id: s.id, short: s.short, opts: d.opts ? d.opts.groups.map(g => g.name).join('·') : '', byOpts: !!d.priceByOpts, notice: (n.rows || []).length, copyOpts: !!d.opts, copyNotice: !!(n.rows || []).length };
+          p = { ...p, cat: s.cat, name: '', namePh: `예: ${s.name}`, summary: s.summary, points: s.points, badges: s.badges, list: s.list, price: s.price, key: s.key, brand: s.brand };
+          dirty = true; draw();
+        } catch (err) { fail(err); }
+      };
+      ['c-opts', 'c-notice'].forEach(k => { const el = $('#' + k); if (el) el.onchange = () => { keep(); src[k === 'c-opts' ? 'copyOpts' : 'copyNotice'] = el.checked; draw(); }; });
+      $('#p-save').onclick = async () => {
+        const product = collect();
+        if (!product.cat) return toast('분류(매트리스·침구 등)를 골라 주세요');
+        if (!product.name.trim()) { $('#p-name').focus(); return toast('상품명을 입력해 주세요'); }
+        if (!byOpts && !(+product.price > 0)) { $('#p-price').focus(); return toast('판매가를 넣어 주세요'); }
+        if (!imgs.length) return toast('대표 사진을 한 장 이상 올려 주세요');
+        const b = $('#p-save'); b.disabled = true; b.textContent = '등록하는 중…';
+        try {
+          const r = await api('POST', '/api/admin/products', { product, copy: src ? { from: src.id, opts: !!src.copyOpts, notice: !!src.copyNotice } : null });
+          saved(r, product.hidden ? '새 상품을 숨김으로' : '새 상품을');
+          location.hash = `#/products/${r.id}`;
+        } catch (e) { fail(e); b.disabled = false; b.textContent = '등록하기'; }
+      };
+    };
+    draw();
   }
   const ptabs = (id, on) => `<nav class="ptabs" aria-label="상품 편집"><a href="#/products/${id}" class="${on === 'info' ? 'on' : ''}">기본 정보·사진</a><a href="#/products/${id}/options" class="${on === 'options' ? 'on' : ''}">옵션</a><a href="#/products/${id}/detail" class="${on === 'detail' ? 'on' : ''}">상세페이지</a><a href="#/products/${id}/notice" class="${on === 'notice' ? 'on' : ''}">상품정보 제공고시</a></nav>`;
   async function productEdit(id) {
     const v = shell('상품', { back: ['#/products', '상품 목록'] });
-    const { product: p, priceByOpts: o } = await api('GET', `/api/admin/products/${id}`);
+    const d = await api('GET', `/api/admin/products/${id}`), p = { ...d.product, hidden: d.hidden }, o = { added: d.added, byOpts: d.priceByOpts, cats: d.cats };
     $('#ttl').textContent = p.short;
-    let imgs = p.imgs.map(src => ({ src }));
-    const BADGES = ['BEST', 'SALE', 'MD', 'NEW', '오늘출발'];
-    v.innerHTML = `${ptabs(id, 'info')}<div class="card"><h2>기본 정보</h2><p class="h-sub">상품 카드와 상품 페이지 위쪽에 보이는 내용</p>
-      <label for="p-name">상품명 <small>상품 페이지 제목에 쓰입니다</small></label><input type="text" id="p-name" value="${h(p.name)}">
-      <div class="row"><div><label for="p-short">짧은 이름 <small>카드·메뉴</small></label><input type="text" id="p-short" value="${h(p.short)}"></div>
-        <div><label for="p-store">스마트스토어 링크 <small>참고용 — 사이트에는 보이지 않음(N Pay 는 홈페이지 결제)</small></label><input type="text" id="p-store" value="${h(p.store)}"></div></div>
-      <label for="p-sum">한 줄 요약</label><input type="text" id="p-sum" value="${h(p.summary)}">
-      <div class="row"><div><label for="p-rating">평점 <small>별점 평균(0~5, 예: 4.87)</small></label><input type="number" id="p-rating" step="0.01" min="0" max="5" value="${h(p.rating)}"></div><div><label for="p-reviews">구매평 수 <small>상품 카드·상품 페이지에 보임</small></label><input type="number" id="p-reviews" min="0" value="${h(p.reviews)}"></div></div>
-      ${o ? `<p class="box">판매가·정가는 <a href="#/products/${p.id}/options">옵션</a> 탭의 조합별 가격표에서 정합니다. 가장 싼 조합 가격(지금 ${won(p.price)})이 '~원부터'로 보입니다.</p>` : `<div class="row"><div><label for="p-list">정가</label><input type="number" id="p-list" value="${h(p.list)}"></div><div><label for="p-price">판매가</label><input type="number" id="p-price" value="${h(p.price)}"></div></div>`}
-      <label>배지</label><div class="checks">${BADGES.map(b => `<label><input type="checkbox" value="${b}" class="p-badge" ${p.badges.includes(b) ? 'checked' : ''}>${b}</label>`).join('')}</div>
-      <label for="p-points">특징 <small>한 줄에 하나씩, 상품 카드·상세 위에 보입니다</small></label><textarea id="p-points" style="min-height:110px">${h(p.points.join('\n'))}</textarea></div>
-      <div class="card"><h2>상품 사진</h2><p class="h-sub">첫 번째 사진이 대표 사진입니다. 화살표로 순서를 바꾸세요. 정사각형(1000×1000)이 가장 잘 보입니다.</p><div class="thumbs" id="imgs"></div><div class="actions static"><button class="btn sm" id="p-add" type="button">사진 추가</button></div></div>
-      <div class="actions"><button class="btn ok" id="p-save">저장하기</button><a class="btn" href="#/products/${p.id}/detail">상세페이지 고치기</a><a class="btn" href="#/site/reviews/REVIEWS/${p.id}">이 상품 구매평</a><a class="btn" href="/product-${p.id}.html" target="_blank" rel="noopener">상품 페이지 보기 ↗</a></div>`;
-    const drawImgs = () => {
-      $('#imgs').innerHTML = imgs.map((x, i) => `<figure class="${i ? '' : 'first'}"><img src="${h(x.data || site(x.src))}" alt=""><figcaption><button class="btn sm" data-mv="${i}" data-d="-1" ${i ? '' : 'disabled'}>←</button><button class="btn sm danger" data-rm="${i}">삭제</button><button class="btn sm" data-mv="${i}" data-d="1" ${i < imgs.length - 1 ? '' : 'disabled'}>→</button></figcaption></figure>`).join('');
-      $('#imgs').querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; [imgs[i], imgs[j]] = [imgs[j], imgs[i]]; dirty = true; drawImgs(); });
-      $('#imgs').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { if (imgs.length < 2) return toast('사진은 한 장 이상 있어야 합니다'); imgs.splice(+b.dataset.rm, 1); dirty = true; drawImgs(); });
-    };
-    drawImgs(); v.addEventListener('input', () => { dirty = true; });
-    $('#p-add').onclick = async () => { try { for (const f of await pickFiles(true)) { const x = await prepImage(f, 1000); imgs.push({ data: x.data }); } dirty = true; drawImgs(); } catch (e) { fail(e); } };
+    const imgs = p.imgs.map(src => ({ src }));
+    const owner = ME.user.role === 'owner';
+    v.innerHTML = `${ptabs(id, 'info')}${d.added ? `<div class="box ${d.hidden ? 'warn' : 'info'}"><b>${d.hidden ? '숨김 상태 — 사이트에 안 보이고 살 수 없습니다.' : '어드민에서 새로 등록한 상품입니다.'}</b> 이어서 채우면 좋은 것: <a href="#/products/${id}/options">옵션</a>(사이즈·색상이 있으면) · <a href="#/products/${id}/detail">상세페이지</a>(긴 설명 사진 — 비워 두면 상품 사진을 크게 보여 줍니다) · <a href="#/products/${id}/notice">상품정보 제공고시</a>${d.hidden ? '. 다 넣은 뒤 아래 「공개」를 「바로 공개」로 바꿔 저장하세요.' : ''}</div>` : ''}
+      ${productFormHTML(p, o)}
+      <div class="actions"><button class="btn ok" id="p-save" type="button">저장하기</button><a class="btn" href="#/products/${p.id}/detail">상세페이지 고치기</a><a class="btn" href="#/site/reviews/REVIEWS/${p.id}">이 상품 구매평</a>${d.hidden ? '<span class="help">숨김 상태라 상품 페이지가 없습니다</span>' : `<a class="btn" href="/product-${p.id}.html" target="_blank" rel="noopener">상품 페이지 보기 ↗</a>`}${d.added && owner ? '<button class="btn danger" id="p-del" type="button">이 상품 지우기</button>' : ''}</div>`;
+    const collect = productFormBind(v, imgs, o);
     $('#p-save').onclick = async () => {
-      const product = { name: $('#p-name').value, short: $('#p-short').value, summary: $('#p-sum').value, store: $('#p-store').value, rating: $('#p-rating').value, reviews: $('#p-reviews').value, list: o ? 0 : $('#p-list').value, price: o ? 0 : $('#p-price').value,
-        badges: [...v.querySelectorAll('.p-badge:checked')].map(x => x.value), points: $('#p-points').value.split('\n'), imgs: imgs.map(x => x.data ? { data: x.data } : x.src) };
+      const product = collect();
       $('#p-save').disabled = true;
       try { const r = await api('POST', `/api/admin/products/${id}`, { product }); saved(r, '상품 정보를'); productEdit(id); } catch (e) { fail(e); } finally { $('#p-save').disabled = false; }
     };
+    const del = $('#p-del');
+    if (del) del.onclick = async () => {
+      if (!confirm(`「${p.short}」 상품을 지울까요?\n상품 페이지와 이 상품에 올린 사진·상세페이지가 함께 지워지고 되돌릴 수 없습니다.\n(잠시 내리려면 지우지 말고 「숨김」으로 저장하세요)`)) return;
+      try { const r = await api('DELETE', `/api/admin/products/${id}`); saved(r, '상품 삭제를'); location.hash = '#/products'; } catch (e) { fail(e); }
+    };
   }
-
   async function detailEdit(id) {
     const v = shell('상품', { back: ['#/products', '상품 목록'] });
     const [{ items: raw }, { product: p }] = await Promise.all([api('GET', `/api/admin/detail/${id}`), api('GET', `/api/admin/products/${id}`)]);
@@ -1811,6 +1896,7 @@
       if (a === 'blog' && b === 'new') await blogEdit(null);
       else if (a === 'blog' && b === 'edit') await blogEdit(route()[2]);
       else if (a === 'blog') await blogList();
+      else if (a === 'products' && b === 'new') await productNew();
       else if (a === 'products' && b && route()[2] === 'detail') await detailEdit(b);
       else if (a === 'products' && b && route()[2] === 'notice') await noticeEdit(b);
       else if (a === 'products' && b && route()[2] === 'options') await optionsEdit(b);
