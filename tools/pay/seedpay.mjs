@@ -491,7 +491,7 @@ function publicView(o) {
     canReview: o.status === 'paid' && ['shipped', 'delivered'].includes(fulfilNow(o, shipSettings(DIR())).status),   // 보낸 뒤부터 구매평(반품·교환 요청 중이어도)
     payLabel: o.status === 'paid' && o.pg && o.pg.cardName ? `${o.payLabel} (${o.pg.cardName} · ${QUOTA(o.pg.cardQuota)})` : o.payLabel,
     total: o.amount, orderTotal: o.total || o.amount, points: o.pointsUsed || 0, member: !!o.member, sub: o.sub, ship: o.ship, items: o.items.map(({ id, name, opt, qty, price, img, cat }) => ({ id, name, opt, qty, price, img, cat })),
-    name: mask(o.receiver.name), tel: `${o.receiver.tel.slice(0, 3)}-****-${o.receiver.tel.slice(-4)}`, addr: `(${o.receiver.zip}) ${o.receiver.addr1} · 상세 주소 생략`,
+    name: mask(o.receiver.name), tel: `${o.receiver.tel.slice(0, 3)}-****-${o.receiver.tel.slice(-4)}`, addr: `(${o.receiver.zip}) ${o.receiver.addr1}${o.receiver.addr2 ? ' ' + o.receiver.addr2 : ''}`,   // 2026-12-21: 손님이 동·호수까지 확인하도록 상세 주소도 보임(조회키로만 열림)
     memo: o.receiver.memo, jeju: o.receiver.jeju, buyNow: o.buyNow, ec: adMatch(o), ship: ['paid', 'cancelled'].includes(o.status) ? customerView(o, { ...shipSettings(DIR()), holidays: holidays() }) : null, fail: o.status === 'paid' ? '' : (o.fail && o.fail.msg) || '',
   };
 }
