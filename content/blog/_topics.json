@@ -2080,7 +2080,9 @@
         "angle": "엄마품 메모리폼 토퍼 \"60kg 고밀도 메모리폼\"은 상품 표기 그대로만 쓰고 단위를 해석하지 않음. 3단 접이식 31.30kg/m³(KATRI)와 표기 방식이 다르다는 점, 텐셀 겉커버·보관 고리. firm-topper·memory-foam-topper와 겹치지 않게 \"표기 읽기\" 중심.",
         "category": "구매 가이드",
         "product": 40,
-        "status": "todo"
+        "status": "done",
+        "slug": "high-density-topper",
+        "date": "2026-12-21"
     },
     {
         "id": "spec-reading",
@@ -2093,7 +2095,9 @@
         "angle": "밀도(31.30kg/m³, KS M 6672), 영구 줄음률 1%, 경도 129.3N, 두께, 시험 기관 이름을 사양표에서 읽는 순서. HR폼·고탄성은 표기 읽는 법 키워드로만, 잠스쿨 제품을 HR폼이라 부르지 않음. 다나와 사양란 밀도 표기 11개 중 0개.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "spec-reading",
+        "date": "2026-12-21"
     },
     {
         "id": "ddeok-vs-folding",
@@ -2106,7 +2110,9 @@
         "angle": "떡실신(8cm/12cm 제공고시 치수, 64,000원, 폭신) vs 3단 접이식(7/12cm, 139,000~269,000원, 탄탄, 31.30kg/m³) 표. 매트리스 쿠션감 비교 글과 겹치지 않게 사이즈·구성품·세탁 중심.",
         "category": "제품 이야기",
         "product": 30,
-        "status": "todo"
+        "status": "done",
+        "slug": "ddeok-vs-folding",
+        "date": "2026-12-21"
     },
     {
         "id": "memory-topper-vs-folding",
