@@ -98,6 +98,29 @@ function parseDetail(src) {
   need(m, 500, '상세 파일 형식을 읽지 못했습니다');
   return { head: m[1], items: JSON.parse(m[3]) };
 }
+const detailHead = id => `/* 상품 ${id} 상세 — 어드민에서 만든 상세. 빌드 전용 데이터(build.mjs detailHTML). */\n`;
+// 화면에서 받은 상세 항목 → 저장할 항목(상세페이지 탭·새 상품 등록 같이 씀). 새 사진(data)은 files 에 넣고, 원래 있던 항목(src)은 prev 에 있어야 한다
+function detailItems(id, list, prev, files) {
+  const okSrc = s => typeof s === 'string' && /^assets\/(img|video)\/[\w\-./가-힣]+\.(jpe?g|png|webp|gif|mp4)$/i.test(s);
+  const items = [];
+  for (const it of Array.isArray(list) ? list : []) {
+    if (!it || typeof it !== 'object') continue;
+    if (it.t === 't') { const lines = (Array.isArray(it.text) ? it.text : String(it.text || '').split('\n')).map(oneLine).filter(Boolean); if (lines.length) items.push({ t: 't', text: lines }); continue; }
+    if (it.data) {
+      const img = decodeImage(it.data), src = `assets/img/detail/${id}/up-${stamp()}${items.length}.${img.ext}`;
+      need(+it.w > 0 && +it.h > 0, 400, '사진 크기를 읽지 못했습니다'); files.push({ path: src, base64: img.base64 });
+      items.push({ t: 'i', src, w: Math.round(+it.w), h: Math.round(+it.h), alt: oneLine(it.alt) }); continue;
+    }
+    const old = prev.items.find(x => x.src === it.src && x.t === it.t) || (it.t === 'y' && prev.items.find(x => x.t === 'y' && x.id === it.id));
+    need(old && (it.t === 'y' || okSrc(old.src)), 400, '알 수 없는 상세 항목이 있습니다');
+    items.push(it.t === 'i' ? { ...old, alt: oneLine(it.alt) } : old);
+  }
+  return items;
+}
+const detailFile = (id, head, items, user) => {
+  const h = head.replace(/\n?\/\/ 어드민 마지막 수정:.*\n?$/, '\n') + `// 어드민 마지막 수정: ${kst()} ${user.name}\n`;
+  return { path: detailPath(id), text: `${h.replace(/\n+$/, '\n')}(window.DETAIL = window.DETAIL || {})[${id}] = ${JSON.stringify(items)};\n` };
+};
 
 // ── 화면 파일
 let shellCache = null;
@@ -262,6 +285,7 @@ function takeImgs(list, id, files) {
   return imgs;
 }
 // copy: { from: 비슷한 상품 번호, opts: 옵션·가격표도 복사, notice: 제공고시도 복사 } — 사진·상세페이지는 복사하지 않는다
+// detail: 상세페이지 항목(새 사진 data·글) — 있으면 상품·사진과 한 커밋으로 assets/js/detail-<번호>.js 까지 만든다
 route('POST', '/api/admin/products', 'client', async ({ data, user }) => {
   const { base, site, cur } = await products(true);
   const f = data.product || {}, cp = data.copy || {};
@@ -272,11 +296,14 @@ route('POST', '/api/admin/products', 'client', async ({ data, user }) => {
   const id = nextId([...base.PRODUCTS.map(x => x.id), ...addedList(site).map(x => x.id)]);
   const files = [], imgs = takeImgs(f.imgs, id, files);
   need(imgs.length, 400, '대표 사진을 한 장 이상 올려 주세요');
+  const ditems = detailItems(id, data.detail, { items: [] }, files);
+  need(!ditems.length || ditems.some(x => x.t !== 't'), 400, '상세페이지에는 사진이 한 장은 있어야 합니다(글만으로는 넣을 수 없습니다)');
+  if (ditems.length) files.push(detailFile(id, detailHead(id), ditems, user));
   const entry = { id, ...p, imgs, at: kst() };
   if (so) { site.opts = site.opts || {}; site.opts[id] = cleanOpts(so, entry); }
   if (src && cp.notice && (cur.NOTICE[src.id] || []).length) { site.notice = site.notice || {}; site.notice[id] = JSON.parse(JSON.stringify(cur.NOTICE[src.id])); }
   site.added = [...addedList(site), entry];
-  const c = await saveSite(site, files, user, `새 상품 등록 「${p.short}」${p.hidden ? ' (숨김)' : ''}${src ? ` — 「${src.short}」 내용 복사` : ''}`);
+  const c = await saveSite(site, files, user, `새 상품 등록 「${p.short}」${p.hidden ? ' (숨김)' : ''}${ditems.length ? ` · 상세페이지 ${ditems.length}개 항목` : ''}${src ? ` — 「${src.short}」 내용 복사` : ''}`);
   return { ok: true, id, commit: c.sha };
 });
 async function saveAdded(a, { site, cur, data, user }) {
@@ -337,23 +364,10 @@ route('POST', '/api/admin/detail/:id', 'client', async ({ params, data, user }) 
   need(/^\d+$/.test(params.id), 400, '상품 번호 오류');
   const { cur } = await products(); const p = cur.PRODUCTS.find(x => String(x.id) === params.id); need(p, 404, '상품을 찾지 못했습니다');
   const t = await readText(detailPath(params.id), true);
-  const prev = t ? parseDetail(t) : { head: `/* 상품 ${params.id} 상세 — 어드민에서 만든 상세. 빌드 전용 데이터(build.mjs detailHTML). */\n`, items: [] };
-  const okSrc = s => typeof s === 'string' && /^assets\/(img|video)\/[\w\-./가-힣]+\.(jpe?g|png|webp|gif|mp4)$/i.test(s);
-  const files = [], items = [];
-  for (const it of data.items || []) {
-    if (it.t === 't') { const lines = (Array.isArray(it.text) ? it.text : String(it.text || '').split('\n')).map(oneLine).filter(Boolean); if (lines.length) items.push({ t: 't', text: lines }); continue; }
-    if (it.data) {
-      const img = decodeImage(it.data), src = `assets/img/detail/${params.id}/up-${stamp()}${items.length}.${img.ext}`;
-      need(+it.w > 0 && +it.h > 0, 400, '사진 크기를 읽지 못했습니다'); files.push({ path: src, base64: img.base64 });
-      items.push({ t: 'i', src, w: Math.round(+it.w), h: Math.round(+it.h), alt: oneLine(it.alt) }); continue;
-    }
-    const old = prev.items.find(x => x.src === it.src && x.t === it.t) || (it.t === 'y' && prev.items.find(x => x.t === 'y' && x.id === it.id));
-    need(old && (it.t === 'y' || okSrc(old.src)), 400, '알 수 없는 상세 항목이 있습니다');
-    items.push(it.t === 'i' ? { ...old, alt: oneLine(it.alt) } : old);
-  }
+  const prev = t ? parseDetail(t) : { head: detailHead(params.id), items: [] };
+  const files = [], items = detailItems(params.id, data.items, prev, files);
   need(items.some(x => x.t !== 't'), 400, '상세에는 사진이나 영상이 한 개는 있어야 합니다');
-  const head = prev.head.replace(/\n?\/\/ 어드민 마지막 수정:.*\n?$/, '\n') + `// 어드민 마지막 수정: ${kst()} ${user.name}\n`;
-  files.push({ path: detailPath(params.id), text: `${head.replace(/\n+$/, '\n')}(window.DETAIL = window.DETAIL || {})[${params.id}] = ${JSON.stringify(items)};\n` });
+  files.push(detailFile(params.id, prev.head, items, user));
   const c = await store.commit(files, msg(user, `상세페이지 수정 「${p.short}」 (${items.length}개 항목)`), user.name);
   return { ok: true, commit: c.sha };
 });

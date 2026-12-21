@@ -52,6 +52,23 @@
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, ht); x.drawImage(img, sx, sy, sw, sh, 0, 0, w, ht);
     return { data: c.toDataURL('image/jpeg', 0.86), w, h: ht };
   }
+  // 상세페이지 사진: 폭 1000px 이하로 줄인다. 아주 긴 한 장(12000px 넘음)은 브라우저 그림판 한계·느린 표시를 피하려고 8000px 이하로 나눈다
+  async function prepDetail(file) {
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('JPG·PNG·WebP·GIF 사진만 올릴 수 있습니다');
+    if (file.type === 'image/gif') return [await prepImage(file, 1000)];
+    const img = await loadImg(await readURL(file));
+    const sw = img.naturalWidth, sh = img.naturalHeight, s = Math.min(1, 1000 / sw), w = Math.round(sw * s), H = Math.round(sh * s);
+    const n = H > 12000 ? Math.ceil(H / 8000) : 1, out = [];
+    for (let k = 0; k < n; k++) {
+      const y0 = Math.round(H * k / n), ht = Math.round(H * (k + 1) / n) - y0;
+      const c = document.createElement('canvas'); c.width = w; c.height = ht;
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, ht); x.drawImage(img, 0, y0 / s, sw, ht / s, 0, 0, w, ht);
+      const data = c.toDataURL('image/jpeg', 0.86);
+      if (!/^data:image\/jpeg;base64,./.test(data)) throw new Error(`「${file.name}」 사진이 너무 커서 읽지 못했습니다`);
+      out.push({ data, w, h: ht });
+    }
+    return out;
+  }
   function pickFiles(multiple) {
     return new Promise(ok => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/jpeg,image/png,image/webp,image/gif'; i.multiple = multiple; i.onchange = () => ok([...i.files]); i.click(); });
   }
@@ -1340,9 +1357,9 @@
       ...(ext ? { cat: (v.querySelector('[name=p-cat]:checked') || {}).value || '', key: $('#p-key').value, brand: $('#p-brand').value, origin: $('#p-origin').value, hidden: (v.querySelector('[name=p-vis]:checked') || {}).value === 'hide' } : {}) });
   }
   async function productNew() {
-    const v = shell('새 상품 등록', { back: ['#/products', '상품 목록'], desc: '<em class="req">*</em> 칸과 사진만 넣으면 등록됩니다. 옵션(사이즈·색상)·상세페이지·상품정보 제공고시는 등록한 뒤 이어서 넣습니다.' });
+    const v = shell('새 상품 등록', { back: ['#/products', '상품 목록'], desc: '<em class="req">*</em> 칸과 사진만 넣으면 등록됩니다. 상세페이지도 이 화면에서 같이 올릴 수 있고, 옵션(사이즈·색상)·상품정보 제공고시는 등록한 뒤 이어서 넣습니다.' });
     const { products, cats } = await api('GET', '/api/admin/products');
-    const imgs = [];
+    const imgs = [], ditems = [];   // 상품 사진 · 상세페이지 항목(다시 그려도 유지)
     let p = { cat: '', name: '', short: '', summary: '', store: '', rating: '', reviews: '', list: '', price: '', badges: ['NEW'], points: [], key: '', brand: '', origin: '', hidden: false };
     let src = null;   // 비슷한 상품에서 시작: { id, short, opts, byOpts, notice }
     const draw = () => {
@@ -1352,8 +1369,12 @@
         ${src ? `<div class="checks" style="margin-top:12px"><label><input type="checkbox" id="c-opts" ${src.opts ? (src.copyOpts ? 'checked' : '') : 'disabled'}>옵션${src.opts ? `(${h(src.opts)})` : '(없음)'}·옵션별 가격도 복사</label>
           <label><input type="checkbox" id="c-notice" ${src.notice ? (src.copyNotice ? 'checked' : '') : 'disabled'}>상품정보 제공고시도 복사${src.notice ? ' <small>— 품명·모델명 등은 등록한 뒤 꼭 고쳐 주세요</small>' : '(없음)'}</label></div>` : ''}</div>
         ${productFormHTML(p, { isNew: true, cats, byOpts })}
+        <div class="card" id="p-dcard"><h2>상세페이지 <small>지금 넣지 않아도 됩니다</small></h2><p class="h-sub">상품 페이지 아래 '상세정보'에 위에서부터 이 순서로 보입니다. 상세 이미지를 한꺼번에 고르면 파일 이름 순서(1, 2, … 10)대로 들어가고, 사진 파일을 이 칸에 끌어다 놓아도 됩니다. ↑↓ 로 순서를 바꾸고 중간에 글도 넣을 수 있습니다. 비워 두면 상품 사진이 상세 자리에 보이고, 등록한 뒤 「상세페이지」 탭에서 넣어도 됩니다.</p>
+          <div class="items"></div>
+          <div class="actions static"><button class="btn sm" type="button" data-dimg>상세 사진 추가(여러 장)</button><button class="btn sm" type="button" data-dtxt>글 추가</button></div></div>
         <div class="actions"><button class="btn ok" id="p-save" type="button">등록하기</button><a class="btn" href="#/products">취소</a></div>`;
       const collect = productFormBind(v, imgs, { isNew: true, byOpts });
+      detailList($('#p-dcard'), ditems);
       const keep = () => { const c = collect(); p = { ...p, ...c, list: byOpts ? p.list : c.list, price: byOpts ? p.price : c.price }; };
       $('#p-from').onchange = async e => {
         keep();
@@ -1363,7 +1384,7 @@
           const [d, n] = await Promise.all([api('GET', `/api/admin/products/${id}`), api('GET', `/api/admin/notice/${id}`)]);
           const s = d.product;
           src = { id: s.id, short: s.short, opts: d.opts ? d.opts.groups.map(g => g.name).join('·') : '', byOpts: !!d.priceByOpts, notice: (n.rows || []).length, copyOpts: !!d.opts, copyNotice: !!(n.rows || []).length };
-          p = { ...p, cat: s.cat, name: '', namePh: `예: ${s.name}`, summary: s.summary, points: s.points, badges: s.badges, list: s.list, price: s.price, key: s.key, brand: s.brand };
+          p = { ...p, cat: s.cat, name: p.name || '', namePh: `예: ${s.name}`, summary: s.summary, points: s.points, badges: s.badges, list: s.list, price: s.price, key: s.key, brand: s.brand };
           dirty = true; draw();
         } catch (err) { fail(err); }
       };
@@ -1374,10 +1395,15 @@
         if (!product.name.trim()) { $('#p-name').focus(); return toast('상품명을 입력해 주세요'); }
         if (!byOpts && !(+product.price > 0)) { $('#p-price').focus(); return toast('판매가를 넣어 주세요'); }
         if (!imgs.length) return toast('대표 사진을 한 장 이상 올려 주세요');
-        const b = $('#p-save'); b.disabled = true; b.textContent = '등록하는 중…';
+        const dd = ditems.filter(x => x.t !== 't' || String(x.text || '').trim());
+        if (dd.length && !dd.some(x => x.t === 'i')) return toast('상세페이지에는 사진이 한 장은 있어야 합니다(글만으로는 넣을 수 없습니다)');
+        // 한 번에 올리는 양: 서버 한도 40MB(글자로 바꾼 사진 기준) — 넘으면 상세 일부를 빼고 등록한 뒤 상세페이지 탭에서 나머지를 넣는다
+        const mb = [...imgs, ...dd].reduce((n, x) => n + (x.data ? x.data.length : 0), 0) / 1e6;
+        if (mb > 36) return toast(`사진 용량이 한 번에 올릴 수 있는 양을 넘었습니다(약 ${Math.round(mb)}MB / 36MB). 상세 사진 일부를 빼고 등록한 뒤 「상세페이지」 탭에서 나머지를 넣어 주세요.`, 10000);
+        const b = $('#p-save'); b.disabled = true; b.textContent = mb > 3 ? `등록하는 중… (사진 약 ${Math.round(mb)}MB 올리는 중)` : '등록하는 중…';
         try {
-          const r = await api('POST', '/api/admin/products', { product, copy: src ? { from: src.id, opts: !!src.copyOpts, notice: !!src.copyNotice } : null });
-          saved(r, product.hidden ? '새 상품을 숨김으로' : '새 상품을');
+          const r = await api('POST', '/api/admin/products', { product, copy: src ? { from: src.id, opts: !!src.copyOpts, notice: !!src.copyNotice } : null, detail: detailOut(dd) });
+          saved(r, `새 상품${dd.length ? '과 상세페이지를' : '을'}${product.hidden ? ' 숨김으로' : ''}`);
           location.hash = `#/products/${r.id}`;
         } catch (e) { fail(e); b.disabled = false; b.textContent = '등록하기'; }
       };
@@ -1410,39 +1436,58 @@
     const v = shell('상품', { back: ['#/products', '상품 목록'] });
     const [{ items: raw }, { product: p }] = await Promise.all([api('GET', `/api/admin/detail/${id}`), api('GET', `/api/admin/products/${id}`)]);
     $('#ttl').textContent = p.short;
-    let items = raw.map(x => ({ ...x, key: tmpId(), text: x.t === 't' ? (x.text || []).join('\n') : undefined }));
-    v.innerHTML = `${ptabs(id, 'detail')}<div class="card"><h2>상세페이지</h2><p class="h-sub">상품 페이지 아래 '상세정보'에 위에서부터 이 순서로 보입니다. ↑↓ 로 순서를 바꾸고, '이 아래에 추가'로 사진이나 글을 끼워 넣습니다. 사진 설명은 검색엔진과 화면 낭독기가 읽습니다(무엇이 보이는지 한 문장).</p>
-      <div class="items" id="items"></div>
-      <div class="actions static"><button class="btn sm" id="d-img">맨 아래에 사진 추가</button><button class="btn sm" id="d-txt">맨 아래에 글 추가</button></div></div>
+    const items = raw.map(x => ({ ...x, key: tmpId(), text: x.t === 't' ? (x.text || []).join('\n') : undefined }));
+    v.innerHTML = `${ptabs(id, 'detail')}<div class="card" id="d-card"><h2>상세페이지</h2><p class="h-sub">상품 페이지 아래 '상세정보'에 위에서부터 이 순서로 보입니다. ↑↓ 로 순서를 바꾸고, '이 아래에 추가'로 사진이나 글을 끼워 넣습니다. 사진 설명은 검색엔진과 화면 낭독기가 읽습니다(무엇이 보이는지 한 문장). 여러 장을 한꺼번에 고르면 파일 이름 순서(1, 2, … 10)대로 들어가고, 사진 파일을 이 칸에 끌어다 놓아도 됩니다.</p>
+      <div class="items"></div>
+      <div class="actions static"><button class="btn sm" type="button" data-dimg>맨 아래에 사진 추가</button><button class="btn sm" type="button" data-dtxt>맨 아래에 글 추가</button></div></div>
       <div class="actions"><button class="btn ok" id="d-save">저장하기</button><a class="btn" href="#/products/${id}">기본 정보 고치기</a><a class="btn" href="/product-${id}.html#detail" target="_blank" rel="noopener">상품 페이지 보기 ↗</a></div>`;
-    const addImgs = async at => { try { const files = await pickFiles(true); const add = []; for (const f of files) { const x = await prepImage(f, 1000); add.push({ t: 'i', data: x.data, w: x.w, h: x.h, alt: '', key: tmpId() }); } items.splice(at, 0, ...add); dirty = true; draw(); } catch (e) { fail(e); } };
+    detailList($('#d-card'), items);
+    $('#d-save').onclick = async () => {
+      $('#d-save').disabled = true;
+      try {
+        const r = await api('POST', `/api/admin/detail/${id}`, { items: detailOut(items) });
+        saved(r, '상세페이지를'); detailEdit(id);
+      } catch (e) { fail(e); } finally { $('#d-save').disabled = false; }
+    };
+  }
+  // 상세페이지 항목 목록 — 상세페이지 탭과 새 상품 등록이 같이 쓴다. items 배열을 그 자리에서 고친다
+  //   card 안의 .items 에 그리고, [data-dimg]·[data-dtxt] 버튼과 끌어다 놓기로 추가. 여러 장은 파일 이름 순서(1, 2, … 10)로 넣는다
+  function detailList(card, items) {
+    const box = card.querySelector('.items');
+    const byName = files => [...files].filter(f => /^image\//.test(f.type)).sort((a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true }));
+    const addImgs = async (at, files) => {
+      files = byName(files); if (!files.length) return;
+      if (files.length > 3) toast(`사진 ${files.length}장을 준비하는 중…`, 60000);
+      try {
+        const add = [];
+        for (const f of files) for (const x of await prepDetail(f)) add.push({ t: 'i', data: x.data, w: x.w, h: x.h, alt: '', key: tmpId() });
+        items.splice(at, 0, ...add); dirty = true; draw();
+        if (files.length > 3 || add.length > files.length) toast(`사진 ${add.length}장을 넣었습니다${add.length > files.length ? ' (아주 긴 사진은 나눠서 넣었습니다)' : ''}`);
+      } catch (e) { fail(e); }
+    };
     const draw = () => {
-      $('#items').innerHTML = items.map((x, i) => {
+      box.innerHTML = items.map((x, i) => {
         const pic = x.t === 'i' ? `<img class="pic" src="${h(x.data || site(x.src))}" alt="" loading="lazy">` : x.t === 'v' ? `<img class="pic" src="${h(site(x.poster))}" alt="">` : x.t === 'y' ? `<img class="pic" src="${h(site(x.poster))}" alt="">` : '<div class="txt">글</div>';
         const body = x.t === 'i' ? `<label style="margin:0 0 4px">사진 설명</label><input type="text" data-alt="${i}" value="${h(x.alt)}" placeholder="예: 3단 접이식 매트리스를 접어 세운 모습">${x.data ? '<p class="help">새로 추가한 사진(저장하면 올라갑니다)</p>' : ''}`
           : x.t === 't' ? `<label style="margin:0 0 4px">글</label><textarea data-txt="${i}" style="min-height:90px">${h(x.text)}</textarea>`
           : `<p class="help">${x.t === 'v' ? '움직이는 영상(순서만 바꾸거나 뺄 수 있습니다)' : '유튜브 영상'}</p>`;
-        return `<div class="item"><div>${pic}</div><div>${body}</div><div class="ctl"><button class="btn sm" data-mv="${i}" data-d="-1" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" data-mv="${i}" data-d="1" ${i < items.length - 1 ? '' : 'disabled'}>↓</button><button class="btn sm" data-ai="${i}">이 아래에 사진 추가</button><button class="btn sm" data-at="${i}">이 아래에 글 추가</button><button class="btn sm danger" data-rm="${i}">빼기</button></div></div>`;
+        return `<div class="item"><div>${pic}</div><div>${body}</div><div class="ctl"><button class="btn sm" type="button" data-mv="${i}" data-d="-1" ${i ? '' : 'disabled'}>↑</button><button class="btn sm" type="button" data-mv="${i}" data-d="1" ${i < items.length - 1 ? '' : 'disabled'}>↓</button><button class="btn sm" type="button" data-ai="${i}">이 아래에 사진 추가</button><button class="btn sm" type="button" data-at="${i}">이 아래에 글 추가</button><button class="btn sm danger" type="button" data-rm="${i}">빼기</button></div></div>`;
       }).join('') || '<p class="help">아직 항목이 없습니다. 사진을 추가하세요.</p>';
-      const box = $('#items');
       box.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const i = +b.dataset.mv, j = i + +b.dataset.d; [items[i], items[j]] = [items[j], items[i]]; dirty = true; draw(); });
       box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { items.splice(+b.dataset.rm, 1); dirty = true; draw(); });
-      box.querySelectorAll('[data-ai]').forEach(b => b.onclick = () => addImgs(+b.dataset.ai + 1));
+      box.querySelectorAll('[data-ai]').forEach(b => b.onclick = async () => addImgs(+b.dataset.ai + 1, await pickFiles(true)));
       box.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { items.splice(+b.dataset.at + 1, 0, { t: 't', text: '', key: tmpId() }); dirty = true; draw(); });
       box.querySelectorAll('[data-alt]').forEach(i => i.oninput = () => { items[+i.dataset.alt].alt = i.value; dirty = true; });
       box.querySelectorAll('[data-txt]').forEach(i => i.oninput = () => { items[+i.dataset.txt].text = i.value; dirty = true; });
     };
     draw();
-    $('#d-img').onclick = () => addImgs(items.length);
-    $('#d-txt').onclick = () => { items.push({ t: 't', text: '', key: tmpId() }); dirty = true; draw(); };
-    $('#d-save').onclick = async () => {
-      $('#d-save').disabled = true;
-      try {
-        const r = await api('POST', `/api/admin/detail/${id}`, { items: items.map(x => x.t === 't' ? { t: 't', text: x.text } : x.data ? { t: 'i', data: x.data, w: x.w, h: x.h, alt: x.alt } : { t: x.t, src: x.src, id: x.id, alt: x.alt }) });
-        saved(r, '상세페이지를'); detailEdit(id);
-      } catch (e) { fail(e); } finally { $('#d-save').disabled = false; }
-    };
+    card.querySelector('[data-dimg]').onclick = async () => addImgs(items.length, await pickFiles(true));
+    card.querySelector('[data-dtxt]').onclick = () => { items.push({ t: 't', text: '', key: tmpId() }); dirty = true; draw(); };
+    card.addEventListener('dragover', e => { if ([...(e.dataTransfer.types || [])].includes('Files')) { e.preventDefault(); card.classList.add('drop'); } });
+    card.addEventListener('dragleave', e => { if (!card.contains(e.relatedTarget)) card.classList.remove('drop'); });
+    card.addEventListener('drop', e => { e.preventDefault(); card.classList.remove('drop'); addImgs(items.length, e.dataTransfer.files); });
   }
+  const detailOut = items => items.map(x => x.t === 't' ? { t: 't', text: x.text } : x.data ? { t: 'i', data: x.data, w: x.w, h: x.h, alt: x.alt } : { t: x.t, src: x.src, id: x.id, alt: x.alt });
 
   // ── 사이트 꾸미기 ① 목록 편집(홈 화면·구매평·자주 묻는 질문·기본 정보) — 서버 정의(tools/admin/blocks.mjs)대로 칸을 그린다
   const MENU_FIRST = { home: 'HERO_SLIDES', reviews: 'REVIEWS', faq: 'FAQ', info: 'CS', event: 'POPUPS' };
