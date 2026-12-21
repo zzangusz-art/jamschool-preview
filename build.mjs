@@ -90,7 +90,8 @@ const withTags = s => {
   // CSS·JS 주소에 파일 내용 버전(?v=)을 붙인다 → 배포하면 바뀐 파일만 브라우저·Cloudflare 캐시와 상관없이 바로 새로 받음
   s = s.replace(/(href|src)="(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))"/g, (m, a, rel) => { const v = verOf(rel); return v ? `${a}="${rel}?v=${v}"` : m; });
   // 블로그 썸네일은 같은 주소로 다시 만들기 때문에, 버전이 없으면 Cloudflare·브라우저가 7일(max-age)간 옛 그림을 보여 준다(공유 이미지·JSON-LD 포함)
-  return s.replace(/assets\/img\/blog\/[\w.-]+\.(?:jpe?g|png|webp)/g, rel => { const v = verOf(rel); return v ? `${rel}?v=${v}` : rel; });
+  // 홈 슬라이드 사진도 같은 이름으로 바꿔 넣는다(2026-12-21 slide-29 재압축이 캐시 때문에 안 바뀜)
+  return s.replace(/assets\/img\/(?:blog|hero)\/[\w.-]+\.(?:jpe?g|png|webp)/g, rel => { const v = verOf(rel); return v ? `${rel}?v=${v}` : rel; });
 };
 const VER = new Map();
 function verOf(rel) {
