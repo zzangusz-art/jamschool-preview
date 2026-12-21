@@ -45,7 +45,8 @@ function send(n,p){w.dataLayer.push(Object.assign({event:'jam_'+n},p));if(typeof
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',id=a.id||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,40);
 if(/smartstore\\.naver\\.com/.test(h))send('store_click',{link_url:h,label:t});else if(/^tel:/.test(h))send('call_click',{link_url:h});
 else if(/kakao/.test(h))send('kakao_click',{link_url:h});else if(/jamschool\\.co\\.kr/.test(h))send('mall_click',{link_url:h,label:t});
-else if(/^(pd-buy|pd-npay|pd-kpay|bb-buy|sh-buy)$/.test(id))send('buy_click',{label:t});else if(id==='sh-cart')send('cart_click',{label:t});},true);
+else if(/^(pd-buy|pd-npay|pd-kpay|bb-buy|sh-buy)$/.test(id))send('buy_click',{label:t});else if(id==='sh-cart')send('cart_click',{label:t});
+else if(a.closest('.post-midcta'))send('blog_mid_click',{link_url:h});else if(a.closest('.post-cta'))send('blog_end_click',{link_url:h});},true);
 ${SRC_JS}})();</script>`;
 // 광고 픽셀(메타·카카오·구글 광고 전환·네이버 전환): 운영 주소(jamschool.kr)에서만 켠다. 페이지 보기는 자동, 상품 보기·장바구니·주문서·구매는 window.jamAd(종류, 값)로
 //   종류: view(상품 상세) · cart(장바구니 담기, ui.js) · checkout(주문서 제출, checkout.js) · purchase(결제 완료, complete.js — 주문번호당 한 번)
@@ -354,7 +355,7 @@ function detailHTML(p) {
   return list.map((d, i) => {
     const box = `class="dt${d.t === 'y' ? ' dt--yt' : ''}" style="aspect-ratio:${d.w}/${d.h}"`;
     if (d.t === 't') return `<div class="dt-txt">${d.text.map(x => `<p>${esc(x)}</p>`).join('')}</div>`;
-    if (d.t === 'v') return `<figure ${box}>${sk}<video data-src="${esc(d.src)}" poster="${esc(d.poster)}" muted loop playsinline preload="none" width="${d.w}" height="${d.h}" aria-hidden="true"></video></figure>`;
+    if (d.t === 'v') return `<figure ${box}>${sk}<video data-src="${esc(d.src)}" data-poster="${esc(d.poster)}" muted loop playsinline preload="none" width="${d.w}" height="${d.h}" aria-hidden="true"></video></figure>`;
     if (d.t === 'y') return `<figure ${box}>${sk}${R.pic(d.poster, `alt="" width="1280" height="720" loading="lazy" decoding="async"`)}<button class="dt-yt" type="button" data-yt="${esc(d.id)}" data-title="${esc(d.title)}" aria-label="영상 재생: ${esc(d.title)}">${svg('i-play')}</button><figcaption class="sr-only">${esc(d.title)}</figcaption></figure>`;
     return `<figure ${box}>${sk}${R.pic(d.src, `alt="${esc(d.alt || `${p.short} 상세 이미지 ${i + 1}`)}" width="${d.w}" height="${d.h}" loading="lazy" decoding="async"`)}</figure>`;
   }).join('');
@@ -675,7 +676,7 @@ for (const p of POSTS) {
   s = fill(s, 'hero', p.thumb ? `<figure class="post__hero">${R.pic(p.thumb, `alt="${esc(p.title)}" width="1200" height="630" fetchpriority="high" decoding="async"`)}</figure>` : ''); s = fill(s, 'datetxt', esc(p.date.replace(/-/g, '.')));
   s = fill(s, 'cat', esc(p.category)); s = fill(s, 'author', esc(p.author || '잠스쿨 편집팀')); s = fill(s, 'minutes', String(p.minutes));
   s = fill(s, 'toc', p.toc.length > 2 ? `<nav class="post__toc" aria-label="목차"><p>이 글의 순서</p><ol>${p.toc.map(t => `<li><a href="blog/${esc(p.slug)}.html#${t.id}">${esc(t.t)}</a></li>`).join('')}</ol></nav>` : '');
-  s = fill(s, 'body', p.html);
+  s = fill(s, 'body', postMidCta(p, prod));
   s = fill(s, 'faq', p.faq.length ? `<section class="post-faq" aria-labelledby="pf-t"><h2 id="pf-t">자주 묻는 질문</h2><div class="acc">${p.faq.map((f, i) => R.accItem(`pf-${i}`, f.q, f.html)).join('')}</div></section>` : '');
   s = fill(s, 'cta', `<aside class="post-cta" aria-label="관련 상품">${R.pic(prod.imgs[0], `alt="" width="96" height="96" loading="lazy"`)}<div><b>${esc(prod.name)}</b><span>${esc(prod.summary)} · ${won(prod.price)}${prod.full ? '부터' : ''}</span><a class="btn btn--primary btn--sm" href="${R.href(prod)}">상품 보기</a></div></aside>`);
   // 함께 읽을 글: 같은 상품 글 먼저, 그다음 최신순
@@ -689,6 +690,15 @@ for (const p of POSTS) {
   if (p.faq.length) graph.push({ '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } })) });
   s = fill(s, 'jsonld', ld({ '@context': 'https://schema.org', '@graph': graph }));
   wr(`blog/${p.slug}.html`, picturize(s));
+}
+// 글 중간 상품 안내(2026-12-21, 미래애드원 글 중간 상담 안내와 같은 방식): 두 번째 소제목 앞(소제목 4개 이상이면 세 번째 앞)에 한 줄 카드.
+//   글 끝 상품 카드(post-cta)까지 내려오기 전에 떠나는 손님에게 상품을 한 번 보여 준다. 가격은 빌드 때 상품 데이터(어드민에서 바꾼 가격 포함) —
+//   글 속 가격은 작성 시점 기준이라 지금 가격을 여기서 같이 보인다. 클릭은 TRACK_JS 가 blog_mid_click(글 끝 카드는 blog_end_click)으로 센다
+function postMidCta(p, prod) {
+  const n = p.toc.length; if (n < 2) return p.html;
+  const at = p.html.indexOf(`<h2 id="${p.toc[n >= 4 ? 2 : 1].id}"`); if (at < 0) return p.html;
+  const box = `<aside class="post-midcta" aria-label="이 글의 상품"><a href="${R.href(prod)}"><span class="post-midcta__img">${R.pic(prod.imgs[0], `alt="" width="56" height="56" loading="lazy" decoding="async"`)}</span><span class="post-midcta__t"><b>${esc(prod.short || prod.name)}</b><small>공식 홈페이지 ${won(prod.price)}${prod.full ? '부터' : ''} · 옵션·구매평 보기</small></span><span class="post-midcta__go" aria-hidden="true">보기 →</span></a></aside>`;
+  return p.html.slice(0, at) + box + p.html.slice(at);
 }
 const rssDate = d => new Date(d + 'T09:00:00+09:00').toUTCString();
 wr('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>

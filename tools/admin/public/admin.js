@@ -502,7 +502,7 @@
       const k = !t ? '' : t.kw ? `검색어 '${t.kw}'` : t.camp ? `캠페인 ${t.camp}` : t.host && !/검색$/.test(t.group) ? t.host.replace(/^(www|m)\./, '').slice(0, 28) : t.how ? `직접 방문 · ${t.how}` : '';
       if (k) srcDetail[k] = (srcDetail[k] || 0) + 1;
     }
-    const clicks = top({ '구매하기(N Pay 포함)': e.buy_click || 0, '장바구니 담기': e.cart_click || 0, '회원가입': e.member_join || 0, '전화': e.call_click || 0, '카카오톡': e.kakao_click || 0 }).filter(x => x[1]);
+    const clicks = top({ '구매하기(N Pay 포함)': e.buy_click || 0, '장바구니 담기': e.cart_click || 0, '회원가입': e.member_join || 0, '전화': e.call_click || 0, '카카오톡': e.kakao_click || 0, '수면 가이드 글 → 상품(글 중간 안내)': e.blog_mid_click || 0, '수면 가이드 글 → 상품(글 끝 카드)': e.blog_end_click || 0 }).filter(x => x[1]);
     v.innerHTML = `${persistNote(s)}<div class="box info"><b>상품 조회부터 홈페이지 결제까지의 흐름입니다.</b> 결제는 모두 이 홈페이지(씨드페이먼츠 — 카드·네이버페이·카카오페이)에서 합니다. 결제된 주문의 발송·취소·환불은 <a href="#/payments">결제 주문</a>, 결제가 안 된 시도는 <a href="#/payments" data-go="failed">결제 주문 › 결제 실패</a>에서 봅니다.${s.ordersSince ? ` <br><small>주문서 숫자는 ${h(s.ordersSince)}부터 셉니다(그 전은 시험 기록).</small>` : ''}</div>
       <div class="funnel">${step('상품 페이지 조회', views, null, '상품 상세를 연 수')}${step('구매·장바구니 클릭', buy, views, '조회 대비')}${step('주문서 제출', t.orders.n, buy || null, buy ? '클릭 대비 · 결제하기를 누름' : '결제하기를 누름')}${step('결제 완료', paid.length, t.orders.n || null, t.orders.n ? '주문서 대비' : '홈페이지 결제 승인')}</div>
       <div class="kpis"><div class="kpi"><span>결제 금액</span><b>${won(paidSum)}</b><small>결제 완료 ${num(paid.length)}건 · 취소 전 금액</small></div>

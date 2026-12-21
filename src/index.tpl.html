@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <link rel="preload" as="image" href="assets/video/hero-desktop.jpg" media="(min-aspect-ratio: 1/1)">
 <link rel="preload" as="image" href="assets/video/hero-mobile.jpg" media="(max-aspect-ratio: 1/1)">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -33,7 +33,7 @@
   <!-- HERO: 15초 쇼릴 → 끝나면(또는 건너뛰기) 제품 슬라이드 배너. 같은 세션에서 다시 오면 슬라이드부터 -->
   <section class="hero" id="top" aria-labelledby="hero-t">
     <div class="hero__reel" id="hero-reel">
-      <video id="hero-video" muted playsinline preload="metadata" poster="assets/video/hero-desktop.jpg" aria-label="잠스쿨 3단 접이식 매트리스 15초 소개 영상: 접힌 매트리스가 펼쳐져 침대와 소파가 되고, 밀도 31kg/m³ 폼 압축 시험, 7cm와 12cm 두께 비교, 시험 성적 수치를 보여 줍니다."></video>
+      <video id="hero-video" muted playsinline preload="metadata" aria-label="잠스쿨 3단 접이식 매트리스 15초 소개 영상: 접힌 매트리스가 펼쳐져 침대와 소파가 되고, 밀도 31kg/m³ 폼 압축 시험, 7cm와 12cm 두께 비교, 시험 성적 수치를 보여 줍니다."></video><script>document.getElementById('hero-video').poster=matchMedia('(max-aspect-ratio: 1/1)').matches?'assets/video/hero-mobile.jpg':'assets/video/hero-desktop.jpg'</script>
       <div class="hero__bar" aria-hidden="true"><i id="hero-bar"></i></div>
       <div class="hero__rui">
         <button class="hero__ctrl" type="button" aria-label="영상 일시정지" data-state="playing"><svg><use href="#i-pause"/></svg></button>

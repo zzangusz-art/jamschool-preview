@@ -81,7 +81,8 @@ export function splitFaq(body) {
   const m = body.match(/\n##\s+자주 묻는 질문\s*\n([\s\S]*?)(?=\n##\s|$)/);
   if (!m) return { body, faq: [] };
   const faq = [];
-  for (const part of m[1].split(/\n###\s+/).map(s => s.trim()).filter(Boolean)) {
+  // 첫 질문은 줄바꿈 없이 '### Q.' 로 시작한다 — (?:^|\n) 가 없으면 첫 질문 이름에 '### Q.' 가 남았다(2026-10-30~12-21, 글 139편)
+  for (const part of m[1].split(/(?:^|\n)###\s+/).map(s => s.trim()).filter(Boolean)) {
     const [qLine, ...rest] = part.split('\n');
     const q = qLine.replace(/^Q[.:]\s*/, '').trim();
     const a = rest.join('\n').trim().replace(/^A[.:]\s*/, '');

@@ -189,7 +189,13 @@
       if (!reduce) v.play().catch(() => {});
     } else v.pause();
   }), { rootMargin: '200px 0px' });
-  $$('.dt video').forEach(v => { v.parentElement.classList.add('is-ready'); vio.observe(v); });
+  // 미리보기 그림(data-poster)도 가까워질 때만 받는다 — 상세 영상 9개의 그림이 첫 화면 상품 사진과 같이 받아져 느렸다(2026-12-21 느린 4G 측정)
+  const pio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const v = en.target; pio.unobserve(v);
+    const im = new Image(); im.onload = im.onerror = () => { v.poster = v.dataset.poster; v.parentElement.classList.add('is-ready'); }; im.src = v.dataset.poster;
+  }), { rootMargin: '1500px 0px' });
+  $$('.dt video').forEach(v => { if (v.dataset.poster) pio.observe(v); else v.parentElement.classList.add('is-ready'); vio.observe(v); });
   // 유튜브: 누를 때만 iframe 을 붙인다(미리보기는 로컬 썸네일)
   $$('.dt-yt').forEach(b => b.addEventListener('click', () => {
     b.closest('.dt').insertAdjacentHTML('beforeend', `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0&playsinline=1" title="${esc(b.dataset.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);

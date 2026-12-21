@@ -312,6 +312,8 @@
   // 구매 이유 벤토: 시연 영상은 보일 때만 받아서 재생(동작 줄이기면 포스터만), 비교 7가지 접기
   (function bento() {
     const v = $('.bento video[data-src]');
+    // 미리보기 그림은 가까워질 때 받는다(동작 줄이기여도 그림은 보인다)
+    if (v && v.dataset.poster) { if ('IntersectionObserver' in window) { const pio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { v.poster = v.dataset.poster; pio.disconnect(); } }, { rootMargin: '1200px 0px' }); pio.observe(v); } else v.poster = v.dataset.poster; }
     if (v && !reduce && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
     }, { rootMargin: '120px 0px' }).observe(v);
