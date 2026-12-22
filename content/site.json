@@ -604,7 +604,7 @@
           "id": "gijoeb",
           "name": "사이즈",
           "note": "",
-          "price": false,
+          "price": true,
           "values": [
             {
               "id": "vge2se",
@@ -634,13 +634,22 @@
         }
       ],
       "prices": {
-        "v4d85d": {
+        "vge2se-v4d85d": {
+          "price": 9900,
+          "list": 16900
+        },
+        "vge2se-v2okzo": {
           "price": 9900,
           "list": 15900
         },
-        "v2okzo": {
-          "price": 10900,
-          "list": 16900
+        "v2788l-v4d85d": {
+          "price": 9900,
+          "list": 16900,
+          "off": true
+        },
+        "v2788l-v2okzo": {
+          "price": 9900,
+          "list": 15900
         }
       }
     },
