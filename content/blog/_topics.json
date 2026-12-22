@@ -2125,7 +2125,9 @@
         "angle": "엄마품 메모리폼 토퍼(209,000원, 텐셀, 보관 고리) vs 3단 접이식(바닥에 바로, 접어서 보관). 쓰는 자리 기준 비교. 토퍼 치수는 쓰지 않음.",
         "category": "제품 이야기",
         "product": 40,
-        "status": "todo"
+        "status": "done",
+        "slug": "memory-topper-vs-folding",
+        "date": "2026-12-22"
     },
     {
         "id": "double-side-vs-ddeok",
@@ -2138,7 +2140,9 @@
         "angle": "폭신탄탄 양면(109,000원, 폭신·탄탄 선택, 고정 벨트) vs 떡실신(64,000원, 폭신, 스트랩). 두 제품 모두 8cm 대표 두께. 효능 표현 금지.",
         "category": "제품 이야기",
         "product": 39,
-        "status": "todo"
+        "status": "done",
+        "slug": "double-side-vs-ddeok",
+        "date": "2026-12-22"
     },
     {
         "id": "folded-size",
@@ -2151,7 +2155,9 @@
         "angle": "접은 크기 폭×67cm×21/36cm 6개 옵션 표, 수납장·옷장 칸에 넣을 때 재는 법. how-to-fold·보관 글과 겹치지 않게 치수 비교 중심.",
         "category": "구매 가이드",
         "product": 29,
-        "status": "todo"
+        "status": "done",
+        "slug": "folded-size",
+        "date": "2026-12-22"
     },
     {
         "id": "winter-floor",
