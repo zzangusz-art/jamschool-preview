@@ -342,31 +342,38 @@
           "values": [
             {
               "id": "vs0mnf",
-              "label": "머스터드"
+              "label": "머스터드",
+              "hex": "#E2D222"
             },
             {
               "id": "vzjxlg",
-              "label": "브라운"
+              "label": "브라운",
+              "hex": "#C7A343"
             },
             {
               "id": "vpbyp9",
-              "label": "핫핑크"
+              "label": "핫핑크",
+              "hex": "#F97EFB"
             },
             {
               "id": "vgn5un",
-              "label": "코랄핑크"
+              "label": "코랄핑크",
+              "hex": "#FAADFF"
             },
             {
               "id": "vnmb1e",
-              "label": "퍼플"
+              "label": "퍼플",
+              "hex": "#C37CFE"
             },
             {
               "id": "vaphtu",
-              "label": "스카이블루"
+              "label": "스카이블루",
+              "hex": "#9ECFFF"
             },
             {
               "id": "v0nym0",
-              "label": "오렌지"
+              "label": "오렌지",
+              "hex": "#FFBA6B"
             }
           ]
         },
