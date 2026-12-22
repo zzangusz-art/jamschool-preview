@@ -643,6 +643,47 @@
           "list": 16900
         }
       }
+    },
+    "44": {
+      "groups": [
+        {
+          "id": "g08ane",
+          "name": "잠스쿨 쿨매트(사이즈)",
+          "note": "",
+          "price": true,
+          "values": [
+            {
+              "id": "vy2z8k",
+              "label": "멀티싱글",
+              "sub": "75 X 200"
+            },
+            {
+              "id": "vhuk8l",
+              "label": "슈퍼싱글",
+              "sub": "110 X 200"
+            },
+            {
+              "id": "v9ls0q",
+              "label": "퀸",
+              "sub": "150 X 200"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "vy2z8k": {
+          "price": 39000,
+          "list": 69900
+        },
+        "vhuk8l": {
+          "price": 49000,
+          "list": 79900
+        },
+        "v9ls0q": {
+          "price": 59000,
+          "list": 89900
+        }
+      }
     }
   },
   "blocks": {
