@@ -644,6 +644,44 @@
         }
       }
     },
+    "43": {
+      "groups": [
+        {
+          "id": "gg3vdr",
+          "name": "정착베개(중량)",
+          "note": "",
+          "price": true,
+          "values": [
+            {
+              "id": "vlch0a",
+              "label": "낮은 정착베개(1200g)"
+            },
+            {
+              "id": "veih4h",
+              "label": "보통 정착베개(1400g)"
+            },
+            {
+              "id": "vnivtw",
+              "label": "높은 정착베개(1600g)"
+            }
+          ]
+        }
+      ],
+      "prices": {
+        "vlch0a": {
+          "price": 39900,
+          "list": 69900
+        },
+        "veih4h": {
+          "price": 44900,
+          "list": 74900
+        },
+        "vnivtw": {
+          "price": 49900,
+          "list": 79900
+        }
+      }
+    },
     "44": {
       "groups": [
         {
