@@ -391,7 +391,7 @@ function specBase(p) {
       ['배송 형태', '압축 포장 (원래 크기로 복원까지 약 2일)'], ['세탁', '커버 찬물 단독 세탁 · 중성세제와 세탁망 권장 · 뜨거운 물과 건조기는 수축 원인'],
       ['보증', '2년 안에 폼이 꺼지면 폼 무상 교체'], ['판매원', '잠스쿨'],
     ];
-    return `<table class="info-tbl"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><h3 class="pd-h3">옵션별 크기 · 무게 · 판매가</h3>${R.specTable(O)}<p class="note" style="margin-top:10px">접은 크기는 폭 × 깊이 × 높이입니다. 정가와 할인가는 3단 상세페이지 이벤트 가격표(2026년 10월) 기준입니다.</p>`;
+    return `<table class="info-tbl"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table><h3 class="pd-h3">옵션별 크기 · 무게 · 판매가</h3>${R.specTable(O)}<p class="note" style="margin-top:10px">접은 크기는 폭 × 깊이 × 높이입니다. 정가와 할인가는 공식 홈페이지 판매가 기준입니다.</p>`;
   }
   // 원산지는 근거가 확인된 상품만 '대한민국'(MADE_KR), 나머지는 제공고시·상세 원문을 따른다
   const rows = [['제품명', p.name], ['브랜드', p.brand || '잠스쿨'], ['특징', p.points.length ? p.points.join(' · ') : p.summary],
@@ -740,7 +740,7 @@ wr('llms.txt', `# 잠스쿨 (JAMSCHOOL)
 - 두께: 침대형 7cm(침대 프레임 위), 바닥형 12cm(바닥 또는 침대). 고객의 70% 이상이 바닥형을 선택.
 - 사이즈(펼침): 멀티싱글 75×200cm, 슈퍼싱글 110×200cm, 퀸 150×200cm. 접으면 깊이 67cm, 높이 21cm(7cm형)·36cm(12cm형).
 - 무게: 7cm형 3.5/5/6.5kg, 12cm형 5.5/8/11.5kg (멀티싱글/슈퍼싱글/퀸).
-- 할인가(정가) — 상세페이지 이벤트 가격표 기준, 멀티싱글/슈퍼싱글/퀸: 7cm ${['MS', 'SS', 'Q'].map(z => `${won(O.price['7-' + z])}(${won(O.list['7-' + z])})`).join(' / ')}, 12cm ${['MS', 'SS', 'Q'].map(z => `${won(O.price['12-' + z])}(${won(O.list['12-' + z])})`).join(' / ')}.
+- 할인가(정가) — 공식 홈페이지 판매가 기준, 멀티싱글/슈퍼싱글/퀸: 7cm ${['MS', 'SS', 'Q'].map(z => `${won(O.price['7-' + z])}(${won(O.list['7-' + z])})`).join(' / ')}, 12cm ${['MS', 'SS', 'Q'].map(z => `${won(O.price['12-' + z])}(${won(O.list['12-' + z])})`).join(' / ')}.
 - 폼 밀도 31kg/m³ (KATRI 시험성적서 측정값 31.30kg/m³, KS M 6672). 반복 압축 영구 줄음률 10만 회 시험(KS M 6672:2016).
 - 안전 시험: SGS 6대 유해물질 미검출, KATRI 폼알데하이드 검출 안 됨, 한일원자력 라돈 7.6Bq/m³ 미만(환경부 권고 148Bq/m³), KATRI 진드기 차단(최대 기공 0.02mm).
 - 특허: 제10-2378668호 「다층구조의 침대 매트리스」(2022-03-22 등록).

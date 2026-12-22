@@ -411,6 +411,8 @@
   { const p29 = PRODUCTS.find(p => p.id === 29), o = OPT.of(p29);
     if (o && o.groups[0] && o.groups[0].id === 't' && o.groups[1] && o.groups[1].id === 's')
       for (const k of Object.keys(OPTIONS_29.price)) { const r = (o.prices || {})[k]; if (r && r.price > 0) { OPTIONS_29.price[k] = r.price; OPTIONS_29.list[k] = r.list >= r.price ? r.list : r.price; } } }
+  // 시세 비교의 잠스쿨 값(바닥형 12cm 슈퍼싱글)도 지금 판매가로 — 홈 '하루 약 N원'·시세 막대·llms.txt·글 생성기(2026-12-22: 10월 가격 239,000원이 남아 있었음)
+  if (OPTIONS_29.price['12-SS'] > 0) MARKET.ours.v = OPTIONS_29.price['12-SS'];
   // 어드민 '홈 화면'·'구매평'·'자주 묻는 질문'·'기본 정보' 에서 고친 목록(blocks: 목록은 통째로, 묶음은 바뀐 칸만)·상품정보 제공고시(notice)
   const B = OV.blocks || {};
   const LISTS = { HERO_SLIDES, TRUST, FEATURES, USES, TESTS, REVIEWS, SHORT_REVIEWS, PHOTOS, FAQ, CHECKS, POPUPS, EVENTS };

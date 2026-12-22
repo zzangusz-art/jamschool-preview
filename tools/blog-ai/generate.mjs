@@ -25,21 +25,42 @@ const opt = n => { const i = args.indexOf(n); return i > -1 ? args[i + 1] : null
 
 // ── 사실 목록: 사이트 데이터(data.js)에서만 만든다. 순서를 고정해 프롬프트 캐시가 유지되게 한다
 function loadData() {
-  const ctx = { window: {}, console };
+  // 어드민에서 고친 값(content/site.json: 가격·옵션·상품 정보)을 사이트 빌드와 똑같이 넣는다.
+  // 안 넣으면 data.js 의 옛 가격(2026년 10월 이벤트 가격표)이 사실 목록에 들어가, 글에 사이트와 다른 가격이 적혔다(2026-12-22 고침)
+  const SITE_JSON = path.join(ROOT, 'content/site.json');
+  const ctx = { window: { JAM_OVERRIDES: fs.existsSync(SITE_JSON) ? JSON.parse(fs.readFileSync(SITE_JSON, 'utf8')) : {} }, console };
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/data.js'), 'utf8'), ctx);
   return ctx.window.JAM;
 }
 const won = n => n.toLocaleString('ko-KR') + '원';
+// 가격은 어드민에서 바뀔 수 있다 → 글에는 쓴 달을 함께 적는다(한국 시간 기준 연월)
+const PRICE_BASIS = (d => `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 공식 홈페이지 판매가 기준`)(new Date(Date.now() + 9 * 3600e3));
+// 옵션마다 가격이 다른 상품: 가격이 달라지는 묶음만 이름에 넣어 한 줄씩(색상처럼 가격이 같은 묶음은 이름에서 뺀다)
+function optPrices(J, p) {
+  const o = J.OPT.of(p); if (!o || !o.groups.some(g => g.price)) return [];
+  const pg = o.groups.filter(g => g.price), combos = J.OPT.combos(pg), row = c => (o.prices || {})[c.join('-')];
+  const matters = pg.map((_, gi) => combos.some(c => combos.some(d => d[gi] !== c[gi] && d.every((v, j) => j === gi || v === c[j]) && row(c) && row(d) && row(c).price !== row(d).price)));
+  const name = v => (v.label + (v.sub ? ' ' + v.sub : '')).replace(/_/g, ' ').replace(/\s*[×X]\s*/g, '×').replace(/\(cm\)/g, 'cm');
+  const out = new Map();
+  for (const c of combos) {
+    const r = row(c); if (!r || !(r.price > 0) || r.off) continue;
+    const label = pg.map((g, gi) => (matters[gi] ? name(g.values.find(v => v.id === c[gi])) : null)).filter(Boolean).join(' ');
+    const at = pg.map((g, gi) => (matters[gi] ? g.values.findIndex(v => v.id === c[gi]) : 0));
+    if (!out.has(label)) out.set(label, { label, at, price: r.price, list: r.list >= r.price ? r.list : r.price });
+  }
+  return [...out.values()].sort((a, b) => { for (let i = 0; i < a.at.length; i++) if (a.at[i] !== b.at[i]) return a.at[i] - b.at[i]; return 0; }); // 옵션 화면 순서
+}
 function factSheet(J) {
   const O = J.OPTIONS_29, P = J.PRODUCTS.find(p => p.id === 29);
   const L = [];
+  L.push(`[가격 기준] 할인가·정가는 공식 홈페이지 판매가(어드민에서 바꾼 값 포함)이며 바뀔 수 있다. 글에 가격을 적을 때는 "${PRICE_BASIS}"처럼 연월을 함께 적는다. 할인율은 (1 - 할인가 ÷ 정가)를 내림한 값.`);
   L.push('[브랜드] 잠스쿨(JAMSCHOOL). 상호 잠스쿨, 대표 노치영. 국내 생산 매트리스 브랜드. 고객센터 010-9610-8868(평일 09:00~17:00, 토·일·공휴일 휴무).');
   L.push(`[대표 제품] ${P.name}. 공식몰 주소 product-29.html. 구매평 ${P.reviews.toLocaleString('ko-KR')}건, 평점 ${P.rating.toFixed(2)}(${J.REVIEW_BASIS || '2026년 11월 공식몰 기준'}).`);
   L.push('[두께] 침대형 7cm(침대 프레임 위), 바닥형 12cm(바닥에 바로, 침대 위에서도 가능). 고객의 70% 이상이 바닥형 선택. 성인 1인에게는 바닥형 슈퍼싱글 권장.');
   L.push('[사이즈] 길이 200cm. 폭 멀티싱글 75cm, 슈퍼싱글 110cm, 퀸 150cm. 멀티싱글=체구 작은 분·아이·차박·캠핑·간이침대, 슈퍼싱글=성인 1인, 퀸=2인 또는 성인 1인이 넓게.');
   L.push(`[접은 크기] 폭 × 깊이 ${O.depthFolded}cm × 높이(7cm형 ${O.folded['7']}cm, 12cm형 ${O.folded['12']}cm).`);
-  for (const t of O.thickness) for (const s of O.size) { const k = `${t.id}-${s.id}`; L.push(`[옵션] ${t.label} ${t.sub} ${s.label}: 펼친 ${s.w}×200×${t.id}cm, 접은 ${s.w}×${O.depthFolded}×${O.folded[t.id]}cm, 무게 ${O.weight[k]}kg, 할인가 ${won(O.price[k])}(정가 ${won(O.list[k])}, 2026년 10월 상세페이지 이벤트 가격표 기준).`); }
+  for (const t of O.thickness) for (const s of O.size) { const k = `${t.id}-${s.id}`; L.push(`[옵션] ${t.label} ${t.sub} ${s.label}: 펼친 ${s.w}×200×${t.id}cm, 접은 ${s.w}×${O.depthFolded}×${O.folded[t.id]}cm, 무게 ${O.weight[k]}kg, 할인가 ${won(O.price[k])}(정가 ${won(O.list[k])}, ${PRICE_BASIS}).`); }
   L.push('[색상] 그레이, 아이보리. 색상별 가격 같음.');
   L.push('[폼] 4세대 고밀도 폼, 100% 국산 폼. 밀도 31kg/m³(KATRI 시험성적서 측정값 31.30kg/m³, KS M 6672, 표기 기준 31±2kg/m³). 반복 압축 영구 줄음률 시험 KS M 6672:2016 100,000회. 잠스쿨 연구소 4세대 제품.');
   L.push('[커버] 에어론 솜을 넣은 누빔 커버. 지퍼 3개로 세 칸 분리. 찬물 단독 세탁, 중성세제·세탁망 권장, 뜨거운 물·건조기는 수축 원인. 바닥면 미끄럼 방지 코팅.');
@@ -52,7 +73,9 @@ function factSheet(J) {
   L.push(`[시세] ${M.source} 등록 상품 ${M.basis}, ${M.date} 조회: ${M.bands.map(b => `${b.k}(${b.sub}) ${won(b.lo)}~${won(b.hi)}`).join(', ')}. 잠스쿨 바닥형 12cm 슈퍼싱글 ${won(M.ours.v)} — 폼 매트리스 중 높은 가격대, 스프링 내장·천연라텍스와 비슷한 가격대. 같은 조사에서 다나와 사양란에 밀도를 적은 일반 폼 3단 접이식은 ${M.density.total}개 중 ${M.density.listed}개, 얇은 폼은 5~6cm가 흔했다. 경쟁사 상품명은 쓰지 않는다.`);
   // 다른 상품(상품명 키워드 글용): 이름·요약·특징·가격·구매평 + 공식몰 상품정보 제공고시
   for (const p of J.PRODUCTS.filter(x => x.id !== 29)) {
-    L.push(`[상품 ${p.id}] ${p.name}(줄여서 "${p.short}", 상세 product-${p.id}.html). ${p.summary}.${p.points.length ? ` 특징: ${p.points.join(', ')}.` : ''} 할인가 ${won(p.price)}(정가 ${won(p.list)}), 구매평 ${p.reviews.toLocaleString('ko-KR')}건 평점 ${p.rating.toFixed(2)}(${J.REVIEW_BASIS || '2026년 11월 공식몰 기준'}).`);
+    const op = optPrices(J, p);
+    L.push(`[상품 ${p.id}] ${p.name}(줄여서 "${p.short}", 상세 product-${p.id}.html). ${p.summary}.${p.points.length ? ` 특징: ${p.points.join(', ')}.` : ''} ${op.length > 1 ? `할인가 옵션별 ${won(Math.min(...op.map(x => x.price)))}~${won(Math.max(...op.map(x => x.price)))}(${PRICE_BASIS}, 옵션별 가격은 아래 줄)` : `할인가 ${won(p.price)}(정가 ${won(p.list)}, ${PRICE_BASIS})`}, 구매평 ${p.reviews.toLocaleString('ko-KR')}건 평점 ${p.rating.toFixed(2)}(${J.REVIEW_BASIS || '2026년 11월 공식몰 기준'}).`);
+    if (op.length > 1) L.push(`[상품 ${p.id} 옵션별 가격] ${op.map(x => `${x.label} ${won(x.price)}(정가 ${won(x.list)})`).join(', ')}.`);
     const N = (J.NOTICE || {})[p.id];
     if (N) L.push(`[상품 ${p.id} 제공고시] ${N.map(([k, v]) => `${k}: ${v.join(' / ')}`).join(' | ')}`);
   }
