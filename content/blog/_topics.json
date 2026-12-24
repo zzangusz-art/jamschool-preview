@@ -1,2415 +1,2475 @@
 [
-    {
-        "id": "thickness-7cm-vs-12cm",
-        "keyword": "3단 접이식 매트리스 두께",
-        "title": "7cm와 12cm 두께 고르기",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "thickness-7cm-vs-12cm",
-        "date": "2026-10-19"
-    },
-    {
-        "id": "size-guide-ms-ss-q",
-        "keyword": "접이식 매트리스 사이즈",
-        "title": "사이즈 고르기",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "size-guide-ms-ss-q",
-        "date": "2026-10-18"
-    },
-    {
-        "id": "foam-density-31kg",
-        "keyword": "매트리스 밀도",
-        "title": "폼 밀도 31kg/m³의 뜻",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "foam-density-31kg",
-        "date": "2026-10-17"
-    },
-    {
-        "id": "floor-use-care",
-        "keyword": "바닥 매트리스 관리",
-        "title": "바닥 사용 관리법",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-use-care",
-        "date": "2026-10-16"
-    },
-    {
-        "id": "tri-fold-buying-criteria",
-        "keyword": "3단 접이식 매트리스 추천",
-        "keywords": [
-            "3단 매트리스 추천",
-            "접이식 매트리스 고르는 법"
-        ],
-        "title": "3단 접이식 매트리스 추천 전에 확인할 기준",
-        "angle": "특정 제품 추천이 아니라 고르는 기준(밀도 표기, 두께, 커버 분리, 시험성적서, 체험·보증). 잠스쿨 수치를 예시로. 다나와 사양란 일반 폼 11개 중 밀도 표기 0개.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-buying-criteria",
-        "date": "2026-10-23"
-    },
-    {
-        "id": "folding-mattress-studio",
-        "keyword": "접는 매트리스",
-        "keywords": [
-            "원룸 매트리스",
-            "자취방 매트리스"
-        ],
-        "title": "접는 매트리스, 원룸에서 침대 대신 써도 될까",
-        "angle": "원룸·자취방에서 침대 대신 쓸 때: 낮엔 접어 공간 확보, 접은 크기, 매일 접고 펴는 무게, 바닥형 12cm 권장. 잦은 이사.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-studio",
-        "date": "2026-10-23"
-    },
-    {
-        "id": "topper-vs-mattress",
-        "keyword": "토퍼 매트리스",
-        "keywords": [
-            "토퍼 매트리스 차이",
-            "매트리스 토퍼 차이"
-        ],
-        "title": "토퍼 매트리스 차이, 어디에 까느냐로 나뉩니다",
-        "angle": "토퍼(쓰던 침대 위에 올리는 것)와 매트리스(단독으로 까는 것)의 차이를 쓰임새로. 엄마품 메모리폼 토퍼=침대 위, 3단 침대형 7cm=프레임 위, 바닥형 12cm=바닥 단독. 다나와 유형별 두께 범위.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "done",
-        "slug": "topper-vs-mattress",
-        "date": "2026-10-23"
-    },
-    {
-        "id": "tri-fold-downsides",
-        "keyword": "3단 접이식 매트리스 단점",
-        "keywords": [
-            "접이식 매트리스 단점",
-            "3단 매트리스 단점"
-        ],
-        "title": "3단 접이식 매트리스 단점과 미리 알면 덜 불편한 것",
-        "angle": "솔직한 단점: 접히는 이음매, 압축 포장 복원 2일, 퀸 12cm 무게 11.5kg, 퀸은 접어도 폭 150cm. 각각 대처법. 구매평 속 이음매 반응.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-downsides",
-        "date": "2026-11-02"
-    },
-    {
-        "id": "floor-mattress-pick",
-        "keyword": "바닥 매트리스 추천",
-        "keywords": [
-            "바닥에 까는 매트리스",
-            "바닥용 매트리스"
-        ],
-        "title": "바닥 매트리스 추천 전에 볼 두께와 바닥면",
-        "angle": "바닥에 바로 까는 사람 기준으로 고르는 법: 바닥형 12cm(바닥이 느껴지지 않는 두께), 밀도 31.30kg/m³의 탄탄함, 미끄럼 방지 바닥면, 방수 속커버로 습기 관리, 접어 세워 환기. 폭신한 쪽이 좋으면 떡실신·양면 매트리스 바닥형. 다른 회사 제품을 추천하는 글이 아니라 고르는 기준 글.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-mattress-pick",
-        "date": "2026-11-02"
-    },
-    {
-        "id": "folding-mattress-sofa",
-        "keyword": "접는 매트리스 소파",
-        "keywords": [
-            "매트리스 소파",
-            "접이식 소파 매트리스"
-        ],
-        "title": "접는 매트리스를 소파처럼 쓰는 법",
-        "angle": "두 장 겹쳐 앉고 한 장 세워 등받이. 낮에는 거실 휴식·재택근무, 밤에는 침대. 미끄럼 방지 바닥면.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-sofa",
-        "date": "2026-11-02"
-    },
-    {
-        "id": "ddeoksilsin-mattress",
-        "keyword": "떡실신 매트리스",
-        "keywords": [
-            "폭신한 매트리스",
-            "잠스쿨 떡실신"
-        ],
-        "title": "떡실신 매트리스, 폭신한 쿠션감을 찾는다면",
-        "angle": "잠스쿨 떡실신 매트리스 특징(몸을 감싸는 폭신한 쿠션감, 미끌림 방지, 보관 스트랩), 상품정보 제공고시 소재·구성·치수, 판매가·구매평 수. 3단 접이식(탄탄)과 쿠션감 차이.",
-        "category": "제품 이야기",
-        "product": 30,
-        "status": "done",
-        "slug": "ddeoksilsin-mattress",
-        "date": "2026-11-09"
-    },
-    {
-        "id": "jamschool-reviews",
-        "keyword": "접이식 매트리스 후기",
-        "keywords": [
-            "잠스쿨 매트리스 후기",
-            "3단 접이식 매트리스 후기",
-            "접이식 매트리스 실제 후기"
-        ],
-        "title": "접이식 매트리스 후기, 구매평에서 자주 나온 말과 아쉬운 점",
-        "angle": "구매평 수·평점(공식몰 기준), 실제 구매평 원문을 짧게 인용(맞춤법 그대로, 일부 발췌 표시), 아쉬운 점 후기도 함께. 후기를 지어내지 않음.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-reviews",
-        "date": "2026-11-09"
-    },
-    {
-        "id": "mattress-radon-test",
-        "keyword": "매트리스 라돈 검사",
-        "keywords": [
-            "매트리스 라돈",
-            "라돈 성적서"
-        ],
-        "title": "매트리스 라돈 검사 결과, 이렇게 읽습니다",
-        "angle": "한일원자력 7.6Bq/m³ 미만(검출하한 미만 표시), 환경부 실내 권고 148Bq/m³, 성적서 번호·시험일·시료, 성적서에서 볼 항목.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-radon-test",
-        "date": "2026-11-09"
-    },
-    {
-        "id": "reversible-mattress",
-        "keyword": "양면 매트리스",
-        "keywords": [
-            "폭신탄탄 양면 매트리스",
-            "리버시블 매트리스"
-        ],
-        "title": "양면 매트리스, 한 장으로 두 가지 쿠션감",
-        "angle": "잠스쿨 폭신탄탄 양면 매트리스: 한 면은 폭신, 한 면은 탄탄, 미끌림 방지, 고정 벨트 증정, 판매가·구매평.",
-        "category": "제품 이야기",
-        "product": 39,
-        "status": "done",
-        "slug": "reversible-mattress",
-        "date": "2026-11-10"
-    },
-    {
-        "id": "mattress-harmful-test",
-        "keyword": "매트리스 유해물질 시험",
-        "keywords": [
-            "매트리스 유해물질",
-            "SGS 시험"
-        ],
-        "title": "매트리스 유해물질 시험, 무엇을 확인했나",
-        "angle": "SGS 6대 유해물질 N.D., KATRI 중금속·브롬계 난연제 미검출, 폼알데하이드 검출 안 됨, 아릴아민·알레르기성 염료 통과. 무해 단정 대신 시험 항목·결과로.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-harmful-test",
-        "date": "2026-11-10"
-    },
-    {
-        "id": "folding-mattress-back",
-        "keyword": "허리 불편할 때 접이식 매트리스",
-        "keywords": [
-            "허리 아플 때 매트리스",
-            "허리에 좋은 매트리스 고르는 법"
-        ],
-        "title": "허리 불편할 때 접이식 매트리스, 고르기 전에 볼 기준",
-        "angle": "의료 효과는 말하지 않는다. 증상이 있으면 의료진 상담을 먼저 권한다. 탄탄함은 밀도·경도·두께 숫자로, 바닥/침대 사용, 14일 체험으로 직접 확인.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-back",
-        "date": "2026-11-10"
-    },
-    {
-        "id": "firm-mattress",
-        "keyword": "탄탄한 매트리스",
-        "keywords": [
-            "단단한 매트리스",
-            "탄탄한 바닥 매트리스",
-            "탄탄한 매트리스 추천"
-        ],
-        "title": "탄탄한 매트리스 추천 전에 볼 숫자, 밀도와 경도",
-        "angle": "탄탄함을 숫자로: 밀도 31.30kg/m³, 경도 129.3N, 반복 압축 1%, 두께 선택. 허리 통증 개선 등 의료 효과는 쓰지 않고, 증상이 있으면 의료진 상담 권유.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "firm-mattress",
-        "date": "2026-11-11"
-    },
-    {
-        "id": "memory-foam-topper",
-        "keyword": "메모리폼 토퍼",
-        "keywords": [
-            "엄마품 메모리폼 토퍼",
-            "메모리폼 토퍼 매트리스",
-            "고밀도 토퍼",
-            "침대 토퍼"
-        ],
-        "title": "메모리폼 토퍼, 고밀도 침대 토퍼를 고를 때",
-        "angle": "잠스쿨 엄마품 메모리폼 토퍼: 60kg 고밀도 메모리폼, 천연 텐셀 겉커버, 보관용 고리, 판매가·구매평. 효과 단정 금지.",
-        "category": "제품 이야기",
-        "product": 40,
-        "status": "done",
-        "slug": "memory-foam-topper",
-        "date": "2026-11-11"
-    },
-    {
-        "id": "value-folding-mattress",
-        "keyword": "가성비 접이식 매트리스",
-        "keywords": [
-            "가성비 매트리스",
-            "가성비 접이식 매트리스 추천"
-        ],
-        "title": "가성비 접이식 매트리스, 가격과 함께 볼 조건",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "angle": "잠스쿨 3종 할인가(떡실신 64,000원·폭신탄탄 양면 109,000원·3단 접이식 침대형 멀티싱글 139,000원, 2026년 10월 공식몰·상세페이지 기준)와 다나와 유형별 시세 범위(타사명 금지). 가격만이 아니라 밀도·2년 폼 무상 교체·14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담)을 함께. \"가성비 최고\" 같은 단정 금지.",
-        "slug": "value-folding-mattress",
-        "date": "2026-11-11"
-    },
-    {
-        "id": "waist-comfort-topper",
-        "keyword": "허리 편한 토퍼",
-        "keywords": [
-            "허리에 부담 없는 토퍼",
-            "꺼진 매트리스 토퍼"
-        ],
-        "title": "허리 편한 토퍼 찾을 때, 꺼진 침대 위에 올릴 것",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "angle": "꺼진 매트리스 위에 3단 접이식 침대형 7cm로 탄탄한 층을 한 겹 더하는 방법과 엄마품 메모리폼 토퍼(체압을 받쳐 주는 쿠션감)의 차이. 고르는 기준(밀도·경도·두께·쓰는 자리)만 다루고 통증·교정 등 효능 표현 금지, 증상이 있으면 의료진 상담 권유. 「허리 불편할 때 접이식 매트리스」 글과 겹치지 않게 침대 위 토퍼 관점으로. product-29·product-40 둘 다 링크.",
-        "slug": "waist-comfort-topper",
-        "date": "2026-11-12"
-    },
-    {
-        "id": "studio-room-mattress",
-        "keyword": "자취방 매트리스",
-        "keywords": [
-            "원룸 매트리스",
-            "자취 매트리스",
-            "원룸 자취방 매트리스 추천",
-            "1인용 접이식 매트리스"
-        ],
-        "title": "자취방 매트리스 추천, 원룸에서 1인용 고르는 기준",
-        "angle": "좁은 방일수록: 낮에 접어 공간 확보(접은 깊이 67cm), 멀티싱글·슈퍼싱글 선택, 이사할 때 들기 쉬운 무게, 압축 배송이라 좁은 계단·문도 통과, 겉커버 분리 세탁. 「접는 매트리스 원룸」 글과 겹치지 않게 고르는 기준과 이사 중심.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "studio-room-mattress",
-        "date": "2026-11-12"
-    },
-    {
-        "id": "cover-washable-mattress",
-        "keyword": "커버 분리 세탁 매트리스",
-        "keywords": [
-            "매트리스 커버 세탁",
-            "토퍼 매트리스 세탁",
-            "커버 분리 매트리스"
-        ],
-        "title": "커버 분리 세탁 매트리스, 지퍼 3개 커버 빠는 법",
-        "angle": "3단 접이식 누빔 커버: 지퍼 3개로 세 칸 분리, 찬물 단독·중성세제·세탁망, 뜨거운 물·건조기는 수축 원인, 폼은 물세탁 안 함, 세탁 부주의 시 교환·반품 불가. 출고 전 3단계 탈취 공정은 짧게(진드기 글과 겹치지 않게).",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "cover-washable-mattress",
-        "date": "2026-11-12"
-    },
-    {
-        "id": "hard-mattress",
-        "keyword": "하드 매트리스",
-        "keywords": [
-            "단단한 매트리스",
-            "하드 매트리스 추천"
-        ],
-        "title": "하드 매트리스, 단단함은 경도 숫자로 봅니다",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "angle": "\"하드·단단한\"을 수치로: 경도 129.3N(KS M 6672:2016), 밀도 31.30kg/m³, 10만 회 반복 압축 영구 줄음률 1%. 폭신한 떡실신·양면 폭신면과 비교. 「탄탄한 매트리스」 글과 겹치지 않게 경도 읽는 법 중심. 효능 표현 금지.",
-        "slug": "hard-mattress",
-        "date": "2026-11-13"
-    },
-    {
-        "id": "topper-anti-slip",
-        "keyword": "미끄럼 방지 매트리스",
-        "keywords": [
-            "매트리스 미끄럼 방지",
-            "토퍼 매트리스 미끄럼",
-            "토퍼 밀림"
-        ],
-        "title": "미끄럼 방지 매트리스, 바닥과 침대 위에서 밀리지 않게",
-        "angle": "3단 접이식 커버 바닥면 미끄럼 방지 코팅, 떡실신·폭신탄탄 양면 매트리스의 미끌림 방지 기능, 양면 매트리스 고정 벨트 증정, 침대 위·마룻바닥에서 쓸 때. 구매평은 data.js 원문만.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "anti-slip-mattress",
-        "date": "2026-11-13"
-    },
-    {
-        "id": "single-person-mattress",
-        "keyword": "1인용 매트리스",
-        "keywords": [
-            "1인 매트리스",
-            "혼자 쓰는 매트리스",
-            "1인용 매트리스 추천"
-        ],
-        "title": "1인용 매트리스 추천, 쿠션감으로 고르는 잠스쿨 라인업",
-        "angle": "혼자 쓰는 사람 기준 잠스쿨 매트리스 고르기: 탄탄함은 3단 접이식, 폭신함은 떡실신, 둘 다 원하면 폭신탄탄 양면, 침대 위 보강은 메모리폼 토퍼. 각 제품의 1인 사이즈와 쓰는 자리. 사이즈 안내 글과 겹치지 않게 쿠션감·제품 선택 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "single-person-mattress",
-        "date": "2026-11-13"
-    },
-    {
-        "id": "high-density-mattress",
-        "keyword": "고밀도 매트리스",
-        "keywords": [
-            "HR폼 표기",
-            "고탄성 매트리스",
-            "고밀도 폼 매트리스"
-        ],
-        "title": "고밀도 매트리스, HR폼 표기보다 시험 수치를 봅니다",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "angle": "HR폼·고탄성 같은 표기 단어보다 시험성적서 수치(밀도 측정값 31.30kg/m³·표기 기준 31±2kg/m³, 경도 129.3N, 영구 줄음률 1%)를 확인하자는 글. 잠스쿨 3단은 HR폼·고탄성으로 표기하지 않는다(사실 목록에 없음) — 잠스쿨 제품을 HR폼이라 부르지 않는다. HR폼 기준 수치를 지어내지 않는다. 「매트리스 밀도」 글과 겹치지 않게 표기 읽기 중심. 타사명 금지.",
-        "slug": "high-density-mattress",
-        "date": "2026-11-14"
-    },
-    {
-        "id": "super-single-mattress",
-        "keyword": "슈퍼싱글 매트리스",
-        "keywords": [
-            "슈퍼싱글 접이식 매트리스",
-            "슈퍼싱글 토퍼"
-        ],
-        "title": "슈퍼싱글 매트리스가 성인 1인에게 맞는 이유",
-        "angle": "슈퍼싱글 110×200cm 하나에 집중: 성인 1인 기본 폭, 멀티싱글(75cm)이 성인 남성에게 좁다는 후기, 침대형 7cm·바닥형 12cm 무게 차이, 슈퍼싱글 침대 프레임 위 토퍼로 쓰기, 커버 따로 세탁.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "super-single-mattress",
-        "date": "2026-11-14"
-    },
-    {
-        "id": "floor-mattress-downsides",
-        "keyword": "바닥 매트리스 단점",
-        "keywords": [
-            "바닥에서 자면 단점",
-            "바닥 매트리스 습기"
-        ],
-        "title": "바닥 매트리스 단점과 사기 전에 줄이는 방법",
-        "angle": "바닥감, 습기, 일어나기, 냉기를 사실 목록 범위에서. 두께 12cm, 접어 세워 통풍, 방수 속커버, 미끄럼 방지 바닥면으로 줄이는 법.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-mattress-downsides",
-        "date": "2026-11-14"
-    },
-    {
-        "id": "mattress-dust-mite",
-        "keyword": "매트리스 진드기",
-        "keywords": [
-            "진드기 차단 커버",
-            "매트리스 진드기 관리",
-            "매트리스 위생"
-        ],
-        "title": "매트리스 진드기와 위생, 커버 기공 크기로 보는 차단 시험",
-        "angle": "KATRI 진드기 차단 시험: 커버 최대 기공 0.02mm(20㎛), 진드기 크기 0.2~10mm. 커버 세탁 관리. 알레르기 개선 효과는 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-dust-mite",
-        "date": "2026-11-15"
-    },
-    {
-        "id": "queen-size-mattress",
-        "keyword": "퀸 사이즈 매트리스",
-        "keywords": [
-            "퀸 매트리스",
-            "퀸 접이식 매트리스"
-        ],
-        "title": "퀸 사이즈 매트리스를 접이식으로 고를 때",
-        "angle": "퀸 150×200cm: 2인 또는 성인 1인이 넓게, 접어도 폭 150cm라 보관 자리를 미리 재기, 바닥형 무게, 두 사람이 함께 써도 꺼지지 않는 탄탄함, 아이와 함께 자는 집.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "queen-size-mattress",
-        "date": "2026-11-15"
-    },
-    {
-        "id": "topper-pick",
-        "keyword": "토퍼 추천",
-        "keywords": [
-            "침대 토퍼 추천",
-            "매트리스 토퍼 추천"
-        ],
-        "title": "토퍼 추천을 찾기 전에 정할 세 가지",
-        "angle": "쿠션감(탄탄·폭신·메모리폼)·두께·쓰는 자리(침대 위/바닥)로 잠스쿨 토퍼 고르기: 엄마품 메모리폼 토퍼(60kg 고밀도 메모리폼, 텐셀 겉커버), 3단 접이식 침대형 7cm를 토퍼로, 떡실신 매트리스 침대형. 「토퍼 매트리스 차이」 글과 겹치지 않게 제품 고르기 중심, 타사 추천 목록 아님.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "done",
-        "slug": "topper-pick",
-        "date": "2026-11-15"
-    },
-    {
-        "id": "mattress-feel-compare",
-        "keyword": "매트리스 쿠션감 비교",
-        "keywords": [
-            "탄탄한 매트리스 폭신한 매트리스",
-            "3단 떡실신 양면 비교"
-        ],
-        "title": "매트리스 쿠션감 비교, 탄탄·폭신·양면 중 고르는 법",
-        "angle": "잠스쿨 제품 3종(3단 접이식·떡실신·양면) 비교표: 쿠션감, 두께, 사이즈, 할인가, 구매평 수. 타사명 없이.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-feel-compare",
-        "date": "2026-11-16"
-    },
-    {
-        "id": "korea-made-mattress",
-        "keyword": "국내 생산 매트리스",
-        "keywords": [
-            "국산 매트리스",
-            "국내산 매트리스"
-        ],
-        "title": "국내 생산 매트리스, 무엇을 확인하면 될까",
-        "angle": "폼부터 겉커버까지 국내 생산(상세의 Made in Korea), 상품정보 제공고시의 원산지 확인법, 시험 성적서(KATRI·SGS·한일원자력) 확인, 교환·A/S 응대. 확인된 범위만 쓰고 과장하지 않기.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "korea-made-mattress",
-        "date": "2026-11-16"
-    },
-    {
-        "id": "tri-fold-seam",
-        "keyword": "3단 접이식 매트리스 이음매",
-        "keywords": [
-            "3단 매트리스 이음새",
-            "접히는 부분"
-        ],
-        "title": "3단 접이식 매트리스 이음매, 누우면 느껴질까",
-        "angle": "세 칸 구조, 구매평 속 접히는 부분 반응, 예민하면 얇은 패드. 과장 금지.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-seam",
-        "date": "2026-11-16"
-    },
-    {
-        "id": "tri-fold-price",
-        "keyword": "3단 접이식 매트리스 가격",
-        "keywords": [
-            "3단 매트리스 가격",
-            "접이식 매트리스 가격"
-        ],
-        "title": "3단 접이식 매트리스 가격, 옵션별 할인가와 하루 비용",
-        "angle": "옵션별 정가·할인가 표(상세 이벤트 가격표 기준), 쿠폰가, 2년 보증 기준 하루 비용, 다나와 유형별 시세 범위. 타사명 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-price",
-        "date": "2026-11-17"
-    },
-    {
-        "id": "ddeoksilsin-washing",
-        "keyword": "떡실신 매트리스 세탁",
-        "keywords": [
-            "매트리스 겉커버 세탁",
-            "방수 속커버 세탁"
-        ],
-        "title": "떡실신 매트리스 세탁, 겉커버와 방수 속커버 따로",
-        "angle": "상품정보 제공고시 세탁법: 겉커버 찬물 단독, 중성세제·세탁망, 뜨거운 물 수축, 방수 속커버는 세탁 시 기능 저하 → 물티슈로 닦기, 세탁 부주의 교환·반품 불가.",
-        "category": "사용 팁",
-        "product": 30,
-        "status": "done",
-        "slug": "ddeoksilsin-washing",
-        "date": "2026-11-17"
-    },
-    {
-        "id": "folding-mattress-weight",
-        "keyword": "접는 매트리스 무게",
-        "keywords": [
-            "매트리스 무게",
-            "가벼운 매트리스"
-        ],
-        "title": "매일 접고 펴는 접는 매트리스, 무게부터 보세요",
-        "angle": "옵션별 무게 3.5~11.5kg 표, 매일 접고 펴는 경우 사이즈·두께 선택, 구매평 속 혼자 접고 펴기.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-weight",
-        "date": "2026-11-17"
-    },
-    {
-        "id": "mattress-warranty",
-        "keyword": "매트리스 보증",
-        "keywords": [
-            "폼 교체 보증",
-            "매트리스 AS"
-        ],
-        "title": "매트리스 보증, 2년 폼 교체는 어떻게 이용하나",
-        "angle": "2년 안에 폼이 꺼지면 무상 교체, 고객센터 연락처·운영 시간, 절차는 고객센터 확인 안내. 판정 기준 수치는 만들지 않음.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-warranty",
-        "date": "2026-11-18"
-    },
-    {
-        "id": "tri-fold-waterproof-cover",
-        "keyword": "3단 접이식 매트리스 방수커버",
-        "keywords": [
-            "매트리스 방수커버",
-            "방수 속커버"
-        ],
-        "title": "3단 접이식 매트리스 방수커버, 꼭 씌워야 할까",
-        "angle": "땀 약 250ml 안내(상세페이지 문구), 아이·반려동물, 이벤트 기간 방수 속커버 씌워 발송, 방수 속커버는 세탁 시 기능 저하.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-waterproof-cover",
-        "date": "2026-11-18"
-    },
-    {
-        "id": "folding-mattress-storage",
-        "keyword": "접는 매트리스 보관",
-        "keywords": [
-            "매트리스 보관",
-            "접은 크기"
-        ],
-        "title": "접는 매트리스 보관 자리, 접은 크기로 미리 재기",
-        "angle": "옵션별 접은 크기(폭×67×21/36cm), 세워 보관해 통풍, 원룸 보관 자리 재는 법.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-storage",
-        "date": "2026-11-18"
-    },
-    {
-        "id": "topper-on-bed",
-        "keyword": "토퍼 매트리스 침대 위",
-        "keywords": [
-            "침대 위 토퍼",
-            "침대 매트리스 토퍼"
-        ],
-        "title": "기존 침대 위에 토퍼 매트리스를 올릴 때",
-        "angle": "쓰던 침대 위에 올리는 엄마품 메모리폼 토퍼(60kg 고밀도 메모리폼, 텐셀 겉커버, 보관용 고리)와, 침대 위에서도 쓰는 3단 침대형 7cm·바닥형 12cm. 미끄럼 방지 바닥면, 침대 폭에 맞춘 사이즈.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "done",
-        "slug": "topper-on-bed",
-        "date": "2026-11-19"
-    },
-    {
-        "id": "folding-mattress-guest",
-        "keyword": "접는 매트리스 손님용",
-        "keywords": [
-            "손님용 매트리스",
-            "게스트 매트리스"
-        ],
-        "title": "손님용 접는 매트리스, 평소엔 접어 두기",
-        "angle": "손님용 사이즈 선택, 두 장 나란히, 접어서 보관, 구매평 속 손님용 사용.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-guest",
-        "date": "2026-11-19"
-    },
-    {
-        "id": "tri-fold-smell",
-        "keyword": "3단 접이식 매트리스 냄새",
-        "keywords": [
-            "새 매트리스 냄새",
-            "압축 매트리스 냄새"
-        ],
-        "title": "3단 접이식 매트리스 냄새, 받자마자 써도 될까",
-        "angle": "출고 전 3단계 탈취, 4단계 유해물질 제거 공정, 압축 포장 복원 2일, 환기, 섬유 탈취제 사용 시 반품 어려움.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-smell",
-        "date": "2026-11-19"
-    },
-    {
-        "id": "topper-lifespan",
-        "keyword": "토퍼 매트리스 수명",
-        "keywords": [
-            "매트리스 수명",
-            "폼 꺼짐"
-        ],
-        "title": "토퍼 매트리스 수명, 숫자 대신 확인할 근거",
-        "angle": "수명을 몇 년이라고 단정하지 않는다. 대신 반복 압축 10만 회 영구 줄음률 1% 시험, 밀도 31.30, 2년 폼 교체 보증, 관리법.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "topper-lifespan",
-        "date": "2026-11-20"
-    },
-    {
-        "id": "folding-mattress-compressed",
-        "keyword": "접는 매트리스 압축 배송",
-        "keywords": [
-            "압축 매트리스 복원",
-            "압축 포장"
-        ],
-        "title": "압축 배송된 접는 매트리스, 이렇게 풀고 기다리세요",
-        "angle": "압축 포장 상태 배송, 원래 크기 복원 약 2일, 개봉 전 사이즈 확인, 개봉 후 반품 어려울 수 있음, 14일 체험 조건.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-compressed",
-        "date": "2026-11-20"
-    },
-    {
-        "id": "tri-fold-electric-blanket",
-        "keyword": "3단 접이식 매트리스 전기장판",
-        "keywords": [
-            "전기장판 매트리스",
-            "겨울 매트리스"
-        ],
-        "title": "3단 접이식 매트리스에 전기장판 깔아도 될까",
-        "angle": "열에 강한 소재, 전기장판·돌침대·온열 제품 사용 가능, 커버 관리. 화재·안전 수치는 만들지 않음.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-electric-blanket",
-        "date": "2026-11-20"
-    },
-    {
-        "id": "living-room-mattress",
-        "keyword": "거실 매트리스",
-        "keywords": [
-            "거실용 매트리스",
-            "거실 바닥 매트리스"
-        ],
-        "title": "거실 매트리스, 낮잠과 손님 잠자리를 한 장으로",
-        "angle": "거실에서 낮잠·여름 거실 수면·손님 잠자리: 쓰고 나면 접어 벽에 세우기, 미끄럼 방지 바닥면, 겨울 전기장판과 함께, 아이·반려동물 있는 집은 방수 속커버. 「접는 매트리스 소파」 글과 겹치지 않게 거실 잠자리 중심.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "living-room-mattress",
-        "date": "2026-11-21"
-    },
-    {
-        "id": "tri-fold-disposal",
-        "keyword": "3단 접이식 매트리스 버리기",
-        "keywords": [
-            "접이식 매트리스 버리기",
-            "매트리스 폐기"
-        ],
-        "title": "3단 접이식 매트리스 버리기 전에 확인할 것",
-        "angle": "버리기 전 2년 폼 교체 보증 대상인지 확인, 커버와 폼 분리, 일반적으로 지자체 대형폐기물 신고 후 배출(수수료·방법은 지자체마다 다르니 구청 안내 확인). 수수료 숫자는 쓰지 않는다.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-disposal",
-        "date": "2026-11-21"
-    },
-    {
-        "id": "folding-mattress-kids",
-        "keyword": "접는 매트리스 아이",
-        "keywords": [
-            "아이 매트리스",
-            "가족 바닥 매트리스"
-        ],
-        "title": "아이와 같이 자는 방, 접는 매트리스로 꾸릴 때",
-        "angle": "두 장 나란히, 방수 속커버, 접어서 청소, 유해물질·라돈 시험 결과. 아이 수면 효과는 말하지 않음.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-kids",
-        "date": "2026-11-21"
-    },
-    {
-        "id": "tri-fold-car-camping",
-        "keyword": "3단 접이식 매트리스 차박",
-        "keywords": [
-            "차박 매트리스",
-            "캠핑 매트리스"
-        ],
-        "title": "3단 접이식 매트리스를 차박에 쓴다면",
-        "angle": "멀티싱글 7cm 3.5kg, 접은 크기, 차박용으로 멀티싱글 안내. 차량 실내 치수는 직접 재라고 안내.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "tri-fold-car-camping",
-        "date": "2026-11-22"
-    },
-    {
-        "id": "folding-bed-alternative",
-        "keyword": "접이식 침대",
-        "keywords": [
-            "접이식 침대 대신",
-            "간이침대"
-        ],
-        "title": "접이식 침대 대신 3단 접이식 매트리스를 고르는 경우",
-        "angle": "접이식 침대(프레임)와 접이식 매트리스의 차이: 프레임 없이 바닥에, 보관 부피, 삐걱임 없음, 높이가 필요하면 기존 침대 위에. 높이가 낮다는 단점도 함께 써서 균형 있게.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-bed-alternative",
-        "date": "2026-11-22"
-    },
-    {
-        "id": "folding-mattress-parents",
-        "keyword": "접는 매트리스 부모님",
-        "keywords": [
-            "부모님 매트리스",
-            "바닥 생활 매트리스"
-        ],
-        "title": "부모님 방에 접는 매트리스를 들일 때",
-        "angle": "바닥 생활에 익숙하면 바닥형 12cm, 무게와 접고 펴기, 미끄럼 방지, 전기장판 사용, 구매평 속 부모님 선물.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-parents",
-        "date": "2026-11-22"
-    },
-    {
-        "id": "camping-mattress",
-        "keyword": "캠핑 매트리스",
-        "keywords": [
-            "캠핑용 매트리스",
-            "텐트 매트리스"
-        ],
-        "title": "캠핑 매트리스로 3단 접이식을 쓸 때",
-        "angle": "텐트·글램핑 안에서: 멀티싱글 75cm와 무게, 접은 크기와 트렁크, 보관가방, 바닥 냉기와 12cm 두께, 젖은 바닥엔 방수 속커버, 다녀와서 말리기. 차박 글과 겹치지 않게 텐트 안 사용 중심.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "camping-mattress",
-        "date": "2026-11-23"
-    },
-    {
-        "id": "cervical-pillow",
-        "keyword": "경추 베개",
-        "keywords": [
-            "정착베개",
-            "경추 베개 높이"
-        ],
-        "title": "경추 베개, 높이 세 가지 중 고르는 법",
-        "angle": "잠스쿨 정착베개: 낮은 12cm·보통 13cm·높은 14cm(무게 1,200/1,400/1,600g), 0.7데니아 마이크로화이버 속통, 구성(겉커버·방수 속커버·더스트백). 목 질환·통증 효과는 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 43,
-        "status": "done",
-        "slug": "cervical-pillow",
-        "date": "2026-11-23"
-    },
-    {
-        "id": "leg-pillow-height",
-        "keyword": "다리베개 높이",
-        "keywords": [
-            "다리베개",
-            "다리 쿠션"
-        ],
-        "title": "다리베개 높이, 20·26·33cm 중 무엇을 고를까",
-        "angle": "잠스쿨 다리베개 편안한 20cm·시원한 26cm·강력한 33cm(50×55cm), 겉커버·생활방수 속커버, 소파·침대에서 쓰는 장면. 부종·혈액순환 효과는 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 36,
-        "status": "done",
-        "slug": "leg-pillow-height",
-        "date": "2026-11-23"
-    },
-    {
-        "id": "mattress-replace-timing",
-        "keyword": "매트리스 교체 시기",
-        "keywords": [
-            "매트리스 바꿀 때",
-            "매트리스 꺼짐"
-        ],
-        "title": "매트리스 교체 시기, 바꿔야 한다는 신호",
-        "angle": "꺼짐·눌린 자국, 커버 해짐, 냄새·습기로 판단(건강 효과 단정 금지). 폼 매트리스는 밀도와 반복 압축 시험(영구 줄음률 1%)이 오래 쓰는 데 영향, 잠스쿨 2년 폼 무상 교체 조건. 「토퍼 매트리스 수명」 글과 겹치지 않게 매트리스 교체 판단 중심.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-replace-timing",
-        "date": "2026-11-24"
-    },
-    {
-        "id": "cool-mat",
-        "keyword": "쿨매트",
-        "keywords": [
-            "듀라론 쿨매트",
-            "여름 매트"
-        ],
-        "title": "쿨매트, 듀라론 소재와 사이즈 고르기",
-        "angle": "잠스쿨 듀라론 쿨매트: 윗면 듀라론 100%, 밑면 폴리에스테르, 멀티싱글·슈퍼싱글·퀸, 판매가. 체온·온도 수치는 만들지 않음.",
-        "category": "제품 이야기",
-        "product": 44,
-        "status": "done",
-        "slug": "cool-mat",
-        "date": "2026-11-24"
-    },
-    {
-        "id": "bead-pillow",
-        "keyword": "비즈 베개",
-        "keywords": [
-            "거북목 경추 베개",
-            "높이 조절 베개"
-        ],
-        "title": "비즈 베개, 양을 덜어 높이를 맞추는 법",
-        "angle": "잠스쿨 거북목 경추 베개: 순면 100% 겉커버, 메쉬커버 속통, 비즈 충전제 양 조절로 높이 조절. 거북목 개선 효과는 쓰지 않음.",
-        "category": "사용 팁",
-        "product": 37,
-        "status": "done",
-        "slug": "bead-pillow",
-        "date": "2026-11-24"
-    },
-    {
-        "id": "back-cushion",
-        "keyword": "등받이 쿠션",
-        "keywords": [
-            "삼각 등받이쿠션",
-            "침대 등받이"
-        ],
-        "title": "등받이 쿠션, 소파와 침대에서 기대어 쉬기",
-        "angle": "잠스쿨 삼각 등받이쿠션: 소파·침대에서 기대어 쉬는 용도, 색상 여러 가지(상품 이미지), 폭신한 쿠션감이 필요하면 다리베개로도 쓰는 안내(상세 문구). 허리 효과는 쓰지 않음.",
-        "category": "생활 공간",
-        "product": 38,
-        "status": "done",
-        "slug": "back-cushion",
-        "date": "2026-11-25"
-    },
-    {
-        "id": "cervical-pillow-washing",
-        "keyword": "경추 베개 세탁",
-        "keywords": [
-            "베개 세탁",
-            "마이크로화이버 베개 세탁"
-        ],
-        "title": "경추 베개 세탁, 건조기 없이 말리는 법",
-        "angle": "정착베개 제공고시: 미지근한 물·중성세제 단독, 건조기 금지, 그늘 실내 건조, 구성품(방수 속커버·더스트백).",
-        "category": "사용 팁",
-        "product": 43,
-        "status": "done",
-        "slug": "cervical-pillow-washing",
-        "date": "2026-11-25"
-    },
-    {
-        "id": "leg-pillow-washing",
-        "keyword": "다리베개 세탁",
-        "keywords": [
-            "쿠션 커버 세탁",
-            "폼 쿠션 세탁"
-        ],
-        "title": "다리베개 세탁, 커버만 빼서 울 코스로",
-        "angle": "다리베개 제공고시: 30도 이하 단독 손세탁·울 코스, 지퍼 닫고 세탁망, 삶기·표백 금지, 그늘 건조, 생활방수 속커버·폼은 물세탁 금지.",
-        "category": "사용 팁",
-        "product": 36,
-        "status": "done",
-        "slug": "leg-pillow-washing",
-        "date": "2026-11-25"
-    },
-    {
-        "id": "cool-mat-washing",
-        "keyword": "쿨매트 세탁",
-        "keywords": [
-            "쿨매트 건조기",
-            "듀라론 세탁"
-        ],
-        "title": "쿨매트 세탁, 건조기 대신 자연 건조",
-        "angle": "쿨매트 제공고시: 세탁망·중성세제·울 코스, 30℃ 이하 찬물 손세탁, 표백제 금지, 건조기 수축, 세탁 부주의 교환·반품 불가.",
-        "category": "사용 팁",
-        "product": 44,
-        "status": "done",
-        "slug": "cool-mat-washing",
-        "date": "2026-11-26"
-    },
-    {
-        "id": "mattress-return-policy",
-        "keyword": "매트리스 반품 조건",
-        "keywords": [
-            "매트리스 무료체험",
-            "매트리스 교환"
-        ],
-        "title": "매트리스 반품 조건, 공식몰에서 사기 전에",
-        "angle": "14일 무료체험(기간 한정), 반품·교환 배송비(매트리스 왕복 36,000원 등), 7일 이내 접수, 압축 포장 개봉 주의, 제품 하자 무료, 환불 기간.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-return-policy",
-        "date": "2026-11-26"
-    },
-    {
-        "id": "gray-or-ivory",
-        "keyword": "그레이 아이보리 매트리스",
-        "keywords": [
-            "매트리스 색상",
-            "매트리스 컬러"
-        ],
-        "title": "그레이와 아이보리, 매트리스 색상 고르기",
-        "angle": "색상별 가격 같음, 방 분위기, 관리 측면(일반론 짧게), 아이보리 사진은 상품 이미지 기준.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "gray-or-ivory",
-        "date": "2026-11-26"
-    },
-    {
-        "id": "multi-single-mattress",
-        "keyword": "멀티싱글 매트리스",
-        "keywords": [
-            "75cm 매트리스",
-            "작은 매트리스"
-        ],
-        "title": "멀티싱글 매트리스, 75cm 폭이 맞는 경우",
-        "angle": "3단 접이식 멀티싱글 75×200cm: 체구 작은 분·아이·차박·캠핑·간이침대. 7cm 3.5kg 139,000원, 12cm 5.5kg 179,000원(2026년 10월 상세페이지 할인가 기준). 싱글(100cm)은 3단에 없음을 분명히.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "multi-single-mattress",
-        "date": "2026-11-27"
-    },
-    {
-        "id": "mattress-firmness-newton",
-        "keyword": "매트리스 경도",
-        "keywords": [
-            "매트리스 단단함 수치",
-            "경도 N"
-        ],
-        "title": "매트리스 경도, 129.3 N 숫자 읽는 법",
-        "angle": "KATRI 성적서 경도 129.3 N(KS M 6672:2016)을 단단함의 근거로 읽는 법. 다른 제품 수치는 만들지 않음. 「탄탄한·하드 매트리스」 글과 겹치지 않게 수치 읽기 중심.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-firmness-newton",
-        "date": "2026-11-27"
-    },
-    {
-        "id": "mattress-test-report",
-        "keyword": "매트리스 시험성적서",
-        "keywords": [
-            "시험성적서 보는 법",
-            "KATRI 시험"
-        ],
-        "title": "매트리스 시험성적서, 기관·방법·결과 보는 순서",
-        "angle": "성적서에서 시험기관(KATRI·SGS·한일원자력), 시험 방법(KS M 6672), 결과 칸을 읽는 순서. 개별 시험 글로 내부 링크. 효능 표현 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-test-report",
-        "date": "2026-11-27"
-    },
-    {
-        "id": "multilayer-mattress-patent",
-        "keyword": "다층구조 매트리스",
-        "keywords": [
-            "매트리스 특허",
-            "잠스쿨 특허"
-        ],
-        "title": "다층구조 매트리스, 특허 번호로 확인하는 법",
-        "angle": "특허 제10-2378668호 다층구조의 침대 매트리스(출원 2019. 06. 25, 등록 2022. 03. 22). 특허청 조회로 확인하는 법만, 특허 내용 해석·효과는 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "multilayer-mattress-patent",
-        "date": "2026-11-28"
-    },
-    {
-        "id": "mattress-formaldehyde",
-        "keyword": "매트리스 폼알데하이드",
-        "keywords": [
-            "폼알데하이드 검사",
-            "매트리스 유해물질 검출"
-        ],
-        "title": "매트리스 폼알데하이드, 검출 안 됨 결과 읽기",
-        "angle": "KATRI 한국의류시험연구원 폼알데하이드 검출 안 됨, 아릴아민·알레르기성 염료 통과(5mg 미만). 「유해물질 시험」 글과 겹치지 않게 폼알데하이드 항목 중심.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-formaldehyde",
-        "date": "2026-11-28"
-    },
-    {
-        "id": "mattress-delivery",
-        "keyword": "매트리스 배송 기간",
-        "keywords": [
-            "매트리스 당일 출고",
-            "매트리스 배송"
-        ],
-        "title": "매트리스 배송 기간, 결제 시각과 출고 기준",
-        "angle": "오후 1시 이전 결제 확인 시 당일 출고(주말·공휴일 제외), 평균 1~3일, 로젠택배·대신택배, (기간 한정) 무료 배송, 압축 포장 복원 약 2일.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-delivery",
-        "date": "2026-11-28"
-    },
-    {
-        "id": "wfh-mattress",
-        "keyword": "재택근무 매트리스",
-        "keywords": [
-            "홈오피스 매트리스",
-            "작업실 매트리스"
-        ],
-        "title": "재택근무 매트리스, 낮에는 접고 밤에는 펴기",
-        "angle": "활용: 재택근무, 접어서 보관·소파 등받이·펼치면 침대. 접은 크기 67cm 깊이, 무게표. 생산성 효과 단정 금지.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "wfh-mattress",
-        "date": "2026-11-29"
-    },
-    {
-        "id": "moving-mattress",
-        "keyword": "이사용 매트리스",
-        "keywords": [
-            "잦은 이사 매트리스",
-            "이사 매트리스"
-        ],
-        "title": "이사용 매트리스, 잦은 이사에 맞는 조건",
-        "angle": "잦은 이사·지방 발령: 접은 크기, 무게(3.5~11.5kg), 압축 배송. love***** 구매평(허리 문장 빼고) 인용 가능 부분만.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "moving-mattress",
-        "date": "2026-11-29"
-    },
-    {
-        "id": "single-mattress-100",
-        "keyword": "싱글 매트리스",
-        "keywords": [
-            "싱글 사이즈 매트리스",
-            "100cm 매트리스"
-        ],
-        "title": "싱글 매트리스, 100cm 폭을 찾을 때",
-        "angle": "떡실신 매트리스(상품 30) 제공고시: 싱글 침대용 100×200×8, 바닥용 100×200×12. 3단 접이식에는 싱글이 없고 멀티싱글 75·슈퍼싱글 110임을 비교표로.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "single-mattress-100",
-        "date": "2026-11-29"
-    },
-    {
-        "id": "mattress-strap-belt",
-        "keyword": "매트리스 고정 벨트",
-        "keywords": [
-            "양면 매트리스 벨트",
-            "매트리스 밀림"
-        ],
-        "title": "매트리스 고정 벨트, 양면 매트리스 쓸 때",
-        "angle": "폭신탄탄 양면 매트리스(상품 39): 고정 벨트 증정, 미끌림 방지 기능, 8cm, 109,000원. 「미끄럼 방지 매트리스」 글과 겹치지 않게 양면 제품 사용법 중심.",
-        "category": "사용 팁",
-        "product": 39,
-        "status": "done",
-        "slug": "mattress-strap-belt",
-        "date": "2026-11-30"
-    },
-    {
-        "id": "tencel-topper",
-        "keyword": "텐셀 토퍼",
-        "keywords": [
-            "텐셀 커버",
-            "메모리폼 토퍼 커버"
-        ],
-        "title": "텐셀 토퍼, 겉커버 소재로 고르기",
-        "angle": "엄마품 메모리폼 토퍼(상품 40): 천연 텐셀 겉커버, 60kg 고밀도 메모리폼, 보관용 고리. 텐셀 일반 설명은 짧게, 수치 만들지 않음.",
-        "category": "제품 이야기",
-        "product": 40,
-        "status": "done",
-        "slug": "tencel-topper",
-        "date": "2026-11-30"
-    },
-    {
-        "id": "firm-topper",
-        "keyword": "탄탄한 토퍼",
-        "keywords": [
-            "단단한 토퍼",
-            "토퍼 추천 탄탄한"
-        ],
-        "title": "탄탄한 토퍼, 바닥형 12cm를 토퍼처럼 쓰기",
-        "angle": "3단 12cm를 토퍼로 쓰는 구매평(soka****) 인용, 탄탄한 쪽과 폭신한 쪽(메모리폼 토퍼) 비교. 「탄탄한 매트리스」 글과 각도 다르게 토퍼 용도 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "firm-topper",
-        "date": "2026-11-30"
-    },
-    {
-        "id": "stone-bed-topper",
-        "keyword": "돌침대 토퍼",
-        "keywords": [
-            "돌침대 매트리스",
-            "온열 침대 토퍼"
-        ],
-        "title": "돌침대 토퍼, 열에 강한 소재인지 확인",
-        "angle": "열에 강한 소재 — 전기장판·돌침대·온열 제품과 함께 사용 가능(사실 목록). 온도 수치 만들지 않음. 「전기장판」 글과 겹치지 않게 돌침대 위 사용 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "stone-bed-topper",
-        "date": "2026-12-01"
-    },
-    {
-        "id": "soft-floor-mattress",
-        "keyword": "폭신한 바닥 매트리스",
-        "keywords": [
-            "떡실신 바닥용",
-            "폭신한 매트리스 12cm"
-        ],
-        "title": "폭신한 바닥 매트리스, 떡실신 바닥용 12cm",
-        "angle": "떡실신 매트리스(상품 30) 바닥용 12cm 사이즈표, 스트랩 부착, 64,000원, 세탁 주의. 「떡실신 매트리스」 글과 겹치지 않게 바닥용 옵션 중심.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "soft-floor-mattress",
-        "date": "2026-12-01"
-    },
-    {
-        "id": "two-mattress-together",
-        "keyword": "매트리스 두 개 붙이기",
-        "keywords": [
-            "슈퍼싱글 두 개",
-            "매트리스 나란히"
-        ],
-        "title": "매트리스 두 개 붙이기, 폭 조합 계산",
-        "angle": "폭 조합: 슈퍼싱글 110+멀티싱글 75 등 합계 cm 계산(사실 폭만), wmk0*** 구매평 \"두개 깔고 자니 좋네요\" 인용. 미끄럼 방지 코팅.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "two-mattress-together",
-        "date": "2026-12-01"
-    },
-    {
-        "id": "anti-slip-topper",
-        "keyword": "미끄럼 방지 토퍼",
-        "keywords": [
-            "토퍼 밀림",
-            "침대 위 토퍼 미끄럼"
-        ],
-        "title": "미끄럼 방지 토퍼, 침대 위에서 밀리지 않게",
-        "angle": "3단 12cm를 침대 위 토퍼로 쓸 때 바닥면 미끄럼 방지 코팅. 「미끄럼 방지 매트리스」 글과 겹치지 않게 침대 위 토퍼 용도 중심. 짧은 구매평 '바닥에 미끄럼방지는 좋은데 같은 색상 그레이로 됐으면 좋았을듯요' 원문 인용 가능.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "anti-slip-topper",
-        "date": "2026-12-02"
-    },
-    {
-        "id": "hygiene-mattress",
-        "keyword": "위생 매트리스",
-        "keywords": [
-            "매트리스 위생 관리",
-            "깨끗한 매트리스"
-        ],
-        "title": "위생 매트리스, 출고 전 공정과 커버 세탁으로 보기",
-        "angle": "출고 전 기본 탈취→자연 건조→자외선 살균 소독 3단계, 4단계 유해물질 제거 공정, 지퍼 3개 커버 분리 세탁, 방수 속커버 권장. 세균 수치·효능 단정 금지.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "hygiene-mattress",
-        "date": "2026-12-02"
-    },
-    {
-        "id": "mattress-sweat",
-        "keyword": "매트리스 땀",
-        "keywords": [
-            "매트리스 땀 얼룩",
-            "자는 동안 땀"
-        ],
-        "title": "매트리스 땀, 방수 속커버를 씌우는 이유",
-        "angle": "상세페이지 안내 문구 '성인은 자는 동안 땀을 약 250ml'(브랜드 안내로 표기), 방수 속커버 권장·이벤트 기간 씌워 발송, 겉커버 세탁법. 「방수커버」 글과 겹치지 않게 땀·얼룩 관리 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-sweat",
-        "date": "2026-12-02"
-    },
-    {
-        "id": "mattress-deodorizer",
-        "keyword": "매트리스 탈취제",
-        "keywords": [
-            "매트리스 페브리즈",
-            "매트리스 냄새 제거"
-        ],
-        "title": "매트리스 탈취제, 뿌리기 전에 확인할 반품 조건",
-        "angle": "섬유 탈취제(페브리즈 등) 사용 시 반품 어려움, 출고 전 3단계 탈취, 압축 개봉 후 환기·복원 약 2일. 「3단 접이식 매트리스 냄새」 글과 겹치지 않게 탈취제 사용 전 확인 중심. 제품명은 사실 목록 표기 그대로만.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-deodorizer",
-        "date": "2026-12-03"
-    },
-    {
-        "id": "cover-dryer",
-        "keyword": "매트리스 커버 건조기",
-        "keywords": [
-            "매트리스 커버 수축",
-            "커버 건조"
-        ],
-        "title": "매트리스 커버 건조기, 넣으면 안 되는 이유",
-        "angle": "뜨거운 물·건조기는 수축 원인, 찬물 단독 세탁·중성세제·세탁망, 지퍼 3개로 세 칸 분리. 떡실신·쿨매트 제공고시 세탁 주의도 표로 비교. 「커버 분리 세탁」 글과 겹치지 않게 건조 단계 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "cover-dryer",
-        "date": "2026-12-03"
-    },
-    {
-        "id": "folding-mattress-noise",
-        "keyword": "접이식 매트리스 소리",
-        "keywords": [
-            "매트리스 서걱 소리",
-            "매트리스 소음"
-        ],
-        "title": "접이식 매트리스 소리, 구매평에 나온 서걱거림",
-        "angle": "hsk2*** 구매평 '밟으면 서걱거리는 소리가 처음엔 다소 거슬렸는데 적응되니 괜찮고' 원문 인용(허리 문장 제외), 원인 추정 금지, 단점형으로 솔직하게. 반품 조건 안내.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "folding-mattress-noise",
-        "date": "2026-12-03"
-    },
-    {
-        "id": "quilted-cover",
-        "keyword": "매트리스 누빔 커버",
-        "keywords": [
-            "에어론 솜 커버",
-            "매트리스 실밥"
-        ],
-        "title": "매트리스 누빔 커버, 에어론 솜과 실밥 관리",
-        "angle": "에어론 솜을 넣은 누빔 커버, 지퍼 3개. 짧은 구매평 '다이아몬드 모양의 실밥이 악세사리 등에 걸리거나 해서 잘 튿어 집니다…' 원문 그대로 인용(아쉬운 점). 겉커버 열 압착 변경 시점은 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "quilted-cover",
-        "date": "2026-12-04"
-    },
-    {
-        "id": "floor-7cm",
-        "keyword": "7cm 매트리스 바닥",
-        "keywords": [
-            "7cm 바닥 매트리스",
-            "얇은 매트리스 바닥"
-        ],
-        "title": "7cm 매트리스 바닥에 깔아도 될까",
-        "angle": "공식 안내는 침대형 7cm=침대 프레임 위, 바닥형 12cm=바닥. hsk2*** 구매평 '바닥에서 사용하기에 두께7cm도 저는 충분해요' 인용하되 개인 후기임을 밝힘. 접은 높이 21cm vs 36cm, 무게 비교. 「두께」 글과 각도 다르게 바닥 7cm 질문 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-7cm",
-        "date": "2026-12-04"
-    },
-    {
-        "id": "firm-mattress-reviews",
-        "keyword": "단단한 매트리스 후기",
-        "keywords": [
-            "탄탄한 매트리스 후기",
-            "딱딱한 매트리스 후기"
-        ],
-        "title": "단단한 매트리스 후기, 구매평 속 쿠션감 표현",
-        "angle": "0324*****('완전 단단한 제품은 아니지만 적당하게 단단해서'), 짧은 구매평('생각보다딱딱하지않고 적당히푹신합니다', '충분히 단단해서…', '이 단단함은 침대매트리스 저리가라내요') 원문 인용. 허리 문장 제외. 경도 129.3 N 연결.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "firm-mattress-reviews",
-        "date": "2026-12-04"
-    },
-    {
-        "id": "mattress-sagging",
-        "keyword": "매트리스 꺼짐",
-        "keywords": [
-            "매트리스 주저앉음",
-            "폼 꺼짐"
-        ],
-        "title": "매트리스 꺼짐, 영구 줄음률 1%를 읽는 법",
-        "angle": "10만 회 반복 압축 영구 줄음률 1%(KS M 6672:2016), 2년 폼 무상 교체, 짧은 구매평 '약 4년 정도 된거 같은데, 아직도 매트리스 쿠션감이 그대로' 인용. 반대 후기 '엉덩이 쪽이 꺼지지 않을까 우려' 함께. 「교체 시기」·「보증」 글과 겹치지 않게 수치 읽기 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-sagging",
-        "date": "2026-12-05"
-    },
-    {
-        "id": "triangle-cushion-leg",
-        "keyword": "삼각쿠션 다리베개",
-        "keywords": [
-            "등쿠션 다리베개",
-            "폭신한 다리베개"
-        ],
-        "title": "삼각쿠션 다리베개로 쓰기, 폭신한 쪽을 원할 때",
-        "angle": "상품 36 상세 문구: 탄탄함 대신 폭신한 쿠션감을 찾으면 삼각 등쿠션을 다리베개로 쓰는 것도 권한다. 다리베개 높이 20·26·33cm, 삼각 등받이쿠션 29,900원. 효능 표현 금지.",
-        "category": "사용 팁",
-        "product": 38,
-        "status": "done",
-        "slug": "triangle-cushion-leg",
-        "date": "2026-12-05"
-    },
-    {
-        "id": "topper-storage",
-        "keyword": "토퍼 보관",
-        "keywords": [
-            "토퍼 보관 방법",
-            "메모리폼 토퍼 보관"
-        ],
-        "title": "토퍼 보관, 고리와 스트랩으로 자리 줄이기",
-        "angle": "엄마품 메모리폼 토퍼 보관용 고리, 떡실신 보관 스트랩, 3단 접은 크기 67cm. 「접는 매트리스 보관」 글과 겹치지 않게 토퍼·폭신한 매트리스 보관 중심. 토퍼 접은 크기 수치 만들지 않음.",
-        "category": "사용 팁",
-        "product": 40,
-        "status": "done",
-        "slug": "topper-storage",
-        "date": "2026-12-05"
-    },
-    {
-        "id": "bed-type-mattress",
-        "keyword": "침대형 매트리스",
-        "keywords": [
-            "침대 프레임 매트리스",
-            "7cm 침대 매트리스"
-        ],
-        "title": "침대형 매트리스 7cm, 프레임 위에 올릴 때",
-        "angle": "3단 침대형 7cm 옵션 세 가지(펼친·접은 크기, 무게, 할인가 2026년 10월 기준), 떡실신 침대용 8cm 비교. 「토퍼 매트리스 침대 위」 글과 겹치지 않게 프레임용 옵션 고르기 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "bed-type-mattress",
-        "date": "2026-12-06"
-    },
-    {
-        "id": "pillow-waterproof",
-        "keyword": "베개 방수커버",
-        "keywords": [
-            "베개 방수 속커버",
-            "베개 커버 세탁"
-        ],
-        "title": "베개 방수커버, 정착베개 구성으로 보는 관리법",
-        "angle": "정착베개 제공고시: 속통+겉커버+방수 속커버(PU)+더스트백, 미지근한 물 중성세제 단독 세탁, 건조기 금지, 그늘 실내 건조. 「경추 베개 세탁」 글과 겹치지 않게 방수커버 역할 중심. 목디스크 등 효능 표현 금지(상품 정식명 그대로만).",
-        "category": "사용 팁",
-        "product": 43,
-        "status": "done",
-        "slug": "pillow-waterproof",
-        "date": "2026-12-06"
-    },
-    {
-        "id": "two-person-folding",
-        "keyword": "2인용 접이식 매트리스",
-        "keywords": [
-            "퀸 접이식 매트리스",
-            "부부 접이식 매트리스"
-        ],
-        "title": "2인용 접이식 매트리스, 퀸 150cm와 두 장 깔기",
-        "angle": "퀸 150cm=2인, 7cm 6.5kg·12cm 11.5kg, 짧은 구매평 '충분히 단단해서 옆에서 누가 뒤척거려도 많이 흔들리지 않아서 좋아요' 인용. 「퀸 사이즈」·「두 개 붙이기」 글과 겹치지 않게 2인 사용 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "two-person-folding",
-        "date": "2026-12-06"
-    },
-    {
-        "id": "floor-topper",
-        "keyword": "바닥 토퍼",
-        "keywords": [
-            "바닥에 까는 토퍼",
-            "토퍼 바닥 사용"
-        ],
-        "title": "바닥 토퍼, 바닥에 바로 깔 때 두께 기준",
-        "angle": "토퍼를 바닥에 바로 깔려는 질문에 답. 공식 안내 바닥형 12cm=바닥에 바로, 떡실신 바닥용 12cm(제공고시), 바닥면 미끄럼 방지 코팅. 「탄탄한 토퍼」(12cm를 침대 위 토퍼로) 글과 반대 방향인 바닥 사용 중심. 엄마품 토퍼 바닥 사용 여부는 사실 목록에 없으므로 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-topper",
-        "date": "2026-12-07"
-    },
-    {
-        "id": "mattress-length",
-        "keyword": "매트리스 길이",
-        "keywords": [
-            "키 큰 사람 매트리스",
-            "200cm 매트리스"
-        ],
-        "title": "매트리스 길이, 모든 옵션 200cm로 같습니다",
-        "angle": "3단 접이식 전 옵션 길이 200cm, 폭만 75·110·150cm. 떡실신 제공고시도 길이 200. 접으면 깊이 67cm로 줄어듦. 키 수치 권장은 사실 목록에 없으므로 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-length",
-        "date": "2026-12-07"
-    },
-    {
-        "id": "ttok-thickness",
-        "keyword": "떡실신 매트리스 두께",
-        "keywords": [
-            "떡실신 8cm",
-            "떡실신 12cm"
-        ],
-        "title": "떡실신 매트리스 두께, 침대용 8cm와 바닥용 12cm",
-        "angle": "제공고시 치수: 침대용 8cm(멀티싱글·싱글·슈퍼싱글·퀸), 바닥용 12cm. 할인가 64,000원은 대표가로만 쓰고 옵션별 가격은 쓰지 않음. 「폭신한 바닥 매트리스」 글과 겹치지 않게 8cm/12cm 선택 기준 중심.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "ttok-thickness",
-        "date": "2026-12-07"
-    },
-    {
-        "id": "ttok-storage",
-        "keyword": "떡실신 매트리스 보관",
-        "keywords": [
-            "매트리스 스트랩",
-            "말아서 보관"
-        ],
-        "title": "떡실신 매트리스 보관, 스트랩으로 묶어 두기",
-        "angle": "특징 '편리한 보관을 위한 스트랩 부착', 미끌림 방지 기능, 커버 세탁 주의(찬물 단독, 방수 속커버는 물티슈로 닦기). 3단 접이식 보관 글과 다른 제품 중심. 말아서 보관 가능 여부는 사실 목록에 없으면 '스트랩 부착'까지만 씀.",
-        "category": "사용 팁",
-        "product": 30,
-        "status": "done",
-        "slug": "ttok-storage",
-        "date": "2026-12-08"
-    },
-    {
-        "id": "mattress-warmth",
-        "keyword": "매트리스 보온성",
-        "keywords": [
-            "따뜻한 매트리스",
-            "겨울 바닥 매트리스"
-        ],
-        "title": "매트리스 보온성, 구매평에 적힌 장단점",
-        "angle": "soka**** 구매평 '보온성이 좋습니다 … 여름에 사용하기에는 단점이 될 수 있어도 봄, 가을, 겨울에는 좋을 듯 합니다' 원문 인용. 열에 강한 소재라 전기장판·온열 제품과 함께 사용 가능. 「전기장판」 글과 겹치지 않게 보온 후기 중심. 온도 수치 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-warmth",
-        "date": "2026-12-08"
-    },
-    {
-        "id": "floor-cleaning",
-        "keyword": "바닥 매트리스 청소",
-        "keywords": [
-            "매트리스 밑 청소",
-            "매트리스 접어서 청소"
-        ],
-        "title": "바닥 매트리스 청소, 접어서 바닥까지 닦기",
-        "angle": "0324***** 구매평 '청소 할 때 접어서 어디 올려놓고 청소기를 밀 수 있어 좋은 것 같습니다' 원문 인용. 접은 크기·무게 표, 커버 세탁법, 섬유 탈취제 사용 시 반품 어려움. 「위생 매트리스」 글과 겹치지 않게 방 청소 동선 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-cleaning",
-        "date": "2026-12-08"
-    },
-    {
-        "id": "repurchase-reviews",
-        "keyword": "매트리스 재구매 후기",
-        "keywords": [
-            "매트리스 재구매",
-            "매트리스 선물 후기"
-        ],
-        "title": "매트리스 재구매 후기, 다시 산 이유 네 가지",
-        "angle": "soka****('3달 전에 구입하고 좋아서 다시 1개 더 재구입'), 짧은 구매평 '재구매))좋아서 부모님께 선물했어요. 아주 좋습니다.', '아들이 슈퍼싱글 쓰고 있는데 좋아서 안방용 퀸사이즈를 주문했어요' 원문 인용. 구매평 6,832건·평점 4.87 기준일 표기. 허리 문장 제외.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "repurchase-reviews",
-        "date": "2026-12-09"
-    },
-    {
-        "id": "side-sleeper",
-        "keyword": "옆으로 자는 매트리스",
-        "keywords": [
-            "옆으로 누워 자는 매트리스",
-            "옆잠 매트리스"
-        ],
-        "title": "옆으로 자는 매트리스, 구매평에서 본 쿠션감",
-        "angle": "osy6*** 구매평 중 '너무 푹 꺼지지도 않고 딱 적당한 쿠션감이라 옆으로 누워도 편했고 뒤척여도 불편함이 없었습니다' 부분만, love***** '옆으로 누워도 몸이 한쪽으로 쏠리지 않아 자세가 굉장히 안정적입니다' 부분만 인용. 허리·어깨 통증 문장은 인용하지 않음. 경도 129.3 N 연결, 효능 표현 금지.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "side-sleeper",
-        "date": "2026-12-09"
-    },
-    {
-        "id": "foam-mattress-price",
-        "keyword": "폼 매트리스 가격",
-        "keywords": [
-            "폼 매트리스 시세",
-            "매트리스 종류별 가격"
-        ],
-        "title": "폼 매트리스 가격, 두께와 종류별 시세 비교",
-        "angle": "2026년 10월 19일 가격비교 사이트 조회 시세(얇은 폼·두꺼운 폼·스프링 내장·천연라텍스 범위) 표. 사이트 이름과 경쟁사 상품명은 쓰지 않음. 잠스쿨 바닥형 12cm 슈퍼싱글 239,000원은 폼 중 높은 가격대라고 사실대로. '가성비 최고' 단정 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "foam-mattress-price",
-        "date": "2026-12-09"
-    },
-    {
-        "id": "dorm-mattress",
-        "keyword": "기숙사 매트리스",
-        "keywords": [
-            "기숙사 토퍼",
-            "기숙사 접이식 매트리스"
-        ],
-        "title": "기숙사 매트리스, 접어서 들고 가는 크기",
-        "angle": "멀티싱글 75cm·슈퍼싱글 110cm, 접은 크기와 무게 표, 압축 포장 배송·복원 약 2일, 침대 프레임 위면 침대형 7cm. 기숙사 침대 규격 수치는 사실 목록에 없으므로 쓰지 않고 '실측 후 고르기'로 안내.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "dorm-mattress",
-        "date": "2026-12-10"
-    },
-    {
-        "id": "how-to-fold",
-        "keyword": "매트리스 접는 법",
-        "keywords": [
-            "3단 매트리스 접기",
-            "매트리스 펴는 법"
-        ],
-        "title": "매트리스 접는 법, 3단으로 접고 세워 두기",
-        "angle": "3단 접기 순서, 접은 크기(67cm × 21/36cm)와 무게, 접어서 세워 통풍(hsk2*** 구매평 습기 문장 인용), 두 장 겹쳐 앉고 한 장 세우면 소파 등받이. 「보관」·「소파」 글과 겹치지 않게 매일 접고 펴는 동작 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "how-to-fold",
-        "date": "2026-12-10"
-    },
-    {
-        "id": "value-queen",
-        "keyword": "가성비 퀸 매트리스",
-        "keywords": [
-            "퀸 매트리스 가격",
-            "퀸 접이식 매트리스 가격"
-        ],
-        "title": "가성비 퀸 매트리스, 할인가와 무게로 비교",
-        "angle": "메인 키워드 표 조합(가성비+퀸+매트리스). 퀸 7cm 239,000원·12cm 269,000원(2026년 10월 상세페이지 할인가 기준), 무게 6.5kg·11.5kg, 퀸=2인 또는 성인 1인 넓게. '가성비 최고' 단정 금지. 「퀸 사이즈」·「2인용」 글과 겹치지 않게 가격 비교 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "value-queen",
-        "date": "2026-12-10"
-    },
-    {
-        "id": "mattress-event",
-        "keyword": "매트리스 이벤트 혜택",
-        "keywords": [
-            "매트리스 무료 배송",
-            "방수 속커버 증정"
-        ],
-        "title": "매트리스 이벤트 혜택, 기간 한정 조건 정리",
-        "angle": "기간 한정 무료 배송, 14일 무료체험(반품 왕복 배송비 고객 부담), 이벤트 기간 방수 속커버 씌워 발송, 2026년 10월 상세페이지 할인가. 모두 '기간 한정'과 기준 날짜 표기. 종료일은 사실 목록에 없으므로 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-event",
-        "date": "2026-12-11"
-    },
-    {
-        "id": "bed-frame-7cm-fit",
-        "keyword": "슈퍼싱글 침대 매트리스",
-        "keywords": [
-            "슈퍼싱글 프레임 매트리스",
-            "침대 위 접이식 매트리스"
-        ],
-        "title": "슈퍼싱글 침대 매트리스, 프레임 위 7cm 고르기",
-        "angle": "메인 키워드 표 조합(슈퍼싱글+침대+매트리스). 침대형 7cm 슈퍼싱글 110×200×7cm, 5kg, 할인가 209,000원(2026년 10월 기준). 프레임 내부 치수 실측 권장. 「침대형 매트리스」 todo와 겹치지 않게 슈퍼싱글 프레임에 한정.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "bed-frame-7cm-fit",
-        "date": "2026-12-11"
-    },
-    {
-        "id": "super-single-floor",
-        "keyword": "슈퍼싱글 바닥 매트리스",
-        "keywords": [
-            "슈퍼싱글 12cm",
-            "바닥용 슈퍼싱글"
-        ],
-        "title": "슈퍼싱글 바닥 매트리스, 12cm 성인 1인 기준",
-        "angle": "메인 키워드 표 조합(슈퍼싱글+바닥+매트리스). 바닥형 12cm 슈퍼싱글 110×200×12cm, 접은 110×67×36cm, 8kg, 할인가 239,000원(정가 369,000원, 2026년 10월 상세페이지 기준). 성인 1인 바닥형 슈퍼싱글 권장, 고객 70% 이상 바닥형. 「슈퍼싱글 매트리스」 글과 겹치지 않게 바닥 사용에 한정.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "super-single-floor",
-        "date": "2026-12-11"
-    },
-    {
-        "id": "ss-vs-queen",
-        "keyword": "슈퍼싱글 퀸 차이",
-        "keywords": [
-            "슈퍼싱글 퀸 비교",
-            "퀸 슈퍼싱글 고르기"
-        ],
-        "title": "슈퍼싱글 퀸 차이, 폭 40cm와 무게로 비교",
-        "angle": "110cm와 150cm 폭, 7cm·12cm 무게(5/8kg vs 6.5/11.5kg), 할인가, 접은 폭. 짧은 구매평 \"아들이 슈퍼싱글 쓰고 있는데…퀸사이즈를 주문했어요\" 인용. 「사이즈」「퀸 사이즈」 글과 겹치지 않게 두 사이즈 양자택일 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "ss-vs-queen",
-        "date": "2026-12-12"
-    },
-    {
-        "id": "mattress-mold",
-        "keyword": "매트리스 곰팡이",
-        "keywords": [
-            "매트리스 습기",
-            "바닥 매트리스 눅눅함"
-        ],
-        "title": "매트리스 곰팡이, 습기 막는 접어 세우기",
-        "angle": "바닥 습기 관리 동작: 접어서 세워 통풍(hsk2*** 구매평 습기 문장 인용), 겉커버 찬물 단독 세탁·건조기 금지, 방수 속커버 권장(땀 약 250ml 상세페이지 안내). 곰팡이 제거·살균 효과 주장 금지. 「바닥 매트리스 단점」과 겹치지 않게 관리 동작 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-mold",
-        "date": "2026-12-12"
-    },
-    {
-        "id": "topper-price",
-        "keyword": "토퍼 가격",
-        "keywords": [
-            "메모리폼 토퍼 가격",
-            "토퍼 매트리스 가격"
-        ],
-        "title": "토퍼 가격, 메모리폼과 접이식 할인가 비교",
-        "angle": "엄마품 메모리폼 토퍼 할인가 209,000원(정가 297,000원), 떡실신 64,000원·양면 109,000원은 대표 할인가, 3단 침대형 7cm 139,000~239,000원(2026년 10월 기준). 가격 기준 날짜 표기, 토퍼 사이즈별 가격은 사실 목록에 없으므로 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "done",
-        "slug": "topper-price",
-        "date": "2026-12-12"
-    },
-    {
-        "id": "ttok-size",
-        "keyword": "떡실신 매트리스 사이즈",
-        "keywords": [
-            "떡실신 싱글",
-            "떡실신 퀸"
-        ],
-        "title": "떡실신 매트리스 사이즈, 침대용·바닥용 8가지",
-        "angle": "상품 30 제공고시 치수 8가지(멀티싱글·싱글 100cm·슈퍼싱글·퀸 × 침대용 8cm·바닥용 12cm), 겉커버 차콜·네이비·아이보리, 폼 블랙. 가격은 대표 할인가 64,000원만. 「떡실신 두께」 글과 겹치지 않게 폭 중심.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "ttok-size",
-        "date": "2026-12-13"
-    },
-    {
-        "id": "mattress-durability",
-        "keyword": "매트리스 내구성",
-        "keywords": [
-            "매트리스 내구성 시험",
-            "영구 줄음률"
-        ],
-        "title": "매트리스 내구성, 10만 회 압축 시험 읽기",
-        "angle": "KS M 6672:2016 반복 압축 100,000회, 영구 줄음률 1%, 경도 129.3N, 2년 안 폼 꺼짐 시 폼 무상 교체, 짧은 구매평 \"약 4년 정도…쿠션감이 그대로\" 인용. 「매트리스 꺼짐」「시험성적서」 글과 겹치지 않게 영구 줄음률 뜻 중심.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-durability",
-        "date": "2026-12-14"
-    },
-    {
-        "id": "mattress-rating",
-        "keyword": "매트리스 평점",
-        "keywords": [
-            "매트리스 구매평",
-            "매트리스 리뷰 수"
-        ],
-        "title": "매트리스 평점, 구매평 수와 함께 보는 법",
-        "angle": "제품별 구매평 수·평점(2026년 11월 16일 기준), 평점과 구매평 수·옵션·단점 후기(실밥, 색상)를 함께 보는 법. 단정·최상급 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-rating",
-        "date": "2026-12-14"
-    },
-    {
-        "id": "floor-type-on-bed",
-        "keyword": "바닥형 매트리스 침대 위",
-        "keywords": [
-            "12cm 매트리스 침대 위",
-            "침대 위 바닥형"
-        ],
-        "title": "바닥형 매트리스, 침대 위에 올려도 될까",
-        "angle": "바닥형 12cm는 침대 위에서도 사용 가능(사실 목록), 침대형 7cm는 프레임 위 기본. 무게·접은 높이 차이, 짧은 구매평 12cm 인용. 「침대형 매트리스」 글과 겹치지 않게 12cm를 침대에 올리는 경우만.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-type-on-bed",
-        "date": "2026-12-14"
-    },
-    {
-        "id": "mattress-label",
-        "keyword": "매트리스 제공고시",
-        "keywords": [
-            "매트리스 상품정보 제공고시",
-            "매트리스 소재 표기"
-        ],
-        "title": "매트리스 제공고시, 소재·치수·제조국 읽기",
-        "angle": "상품 30 제공고시(소재 폴리에스터·폴리우레탄, 치수, 구성, 제조자, 제조국 대한민국, 세탁 주의)를 예시로 항목 읽는 법. 다른 회사 이름 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "mattress-label",
-        "date": "2026-12-13"
-    },
-    {
-        "id": "mattress-sway",
-        "keyword": "매트리스 흔들림",
-        "keywords": [
-            "뒤척임 매트리스",
-            "같이 자는 매트리스 흔들림"
-        ],
-        "title": "매트리스 흔들림, 뒤척임이 신경 쓰일 때",
-        "angle": "짧은 구매평 \"옆에서 누가 뒤척거려도 많이 흔들리지 않아서\" 인용, 퀸 한 장 vs 슈퍼싱글 두 장 선택, 폼 경도 129.3N. 진동 차단 수치 주장 금지. 「2인용」「두 개 붙이기」 글과 겹치지 않게 흔들림 질문 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "mattress-sway",
-        "date": "2026-12-15"
-    },
-    {
-        "id": "new-mattress-adjust",
-        "keyword": "새 매트리스 적응",
-        "keywords": [
-            "매트리스 적응 기간",
-            "새 매트리스 불편"
-        ],
-        "title": "새 매트리스 적응, 첫 2주에 확인할 것",
-        "angle": "압축 복원 약 2일, 서걱 소리 적응(hsk2*** 구매평 인용), 14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담), 수령 후 7일 교환·반품 접수. 몸의 적응 기간 수치는 사실 목록에 없으므로 쓰지 않음.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "new-mattress-adjust",
-        "date": "2026-12-13"
-    },
-    {
-        "id": "measure-room",
-        "keyword": "매트리스 사이즈 재는 법",
-        "keywords": [
-            "방 크기 매트리스",
-            "매트리스 실측"
-        ],
-        "title": "매트리스 사이즈 재는 법, 방과 보관 자리 실측",
-        "angle": "펼친 크기(길이 200cm, 폭 75/110/150cm)와 접은 크기(67cm × 21/36cm)를 기준으로 방 바닥·프레임 내부·보관 자리를 재는 순서. 방 규격 수치 지어내지 않음.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "measure-room",
-        "date": "2026-12-15"
-    },
-    {
-        "id": "cover-zipper",
-        "keyword": "매트리스 커버 씌우는 법",
-        "keywords": [
-            "매트리스 커버 분리",
-            "지퍼 커버 매트리스"
-        ],
-        "title": "매트리스 커버 씌우는 법, 지퍼 3개 세 칸",
-        "angle": "지퍼 3개로 세 칸 분리되는 누빔 커버를 벗기고 씌우는 순서, 찬물 단독 세탁, 건조기 금지, 바닥면 미끄럼 방지 코팅 방향. 「커버 분리 세탁」 글과 겹치지 않게 씌우는 동작 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "cover-zipper",
-        "date": "2026-12-15"
-    },
-    {
-        "id": "pet-mattress",
-        "keyword": "반려동물 매트리스",
-        "keywords": [
-            "강아지 있는 집 매트리스",
-            "매트리스 털 관리"
-        ],
-        "title": "반려동물 매트리스, 털과 얼룩 관리 기준",
-        "angle": "반려동물 전용 기능 주장 금지. 겉커버 분리 세탁, 방수 속커버 권장, 누빔 커버 실밥 걸림 단점(짧은 구매평 인용), 접어서 바닥 청소. 생활 공간 각도.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "pet-mattress",
-        "date": "2026-12-16"
-    },
-    {
-        "id": "urethane-mattress",
-        "keyword": "우레탄 매트리스",
-        "keywords": [
-            "폴리우레탄 폼 매트리스",
-            "우레탄 폼"
-        ],
-        "title": "우레탄 매트리스, 폴리우레탄 폼 표기 읽기",
-        "angle": "상품 30 제공고시 소재 폴리우레탄 100%를 예로 폼 매트리스 소재 표기 읽기, 밀도(31.30kg/m³)·경도로 구분하는 법. 3단 접이식 소재를 폴리우레탄이라고 단정하지 않음. HR폼·고탄성 단어 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "urethane-mattress",
-        "date": "2026-12-16"
-    },
-    {
-        "id": "ss-price",
-        "keyword": "슈퍼싱글 매트리스 가격",
-        "keywords": [
-            "슈퍼싱글 접이식 가격",
-            "슈퍼싱글 가격"
-        ],
-        "title": "슈퍼싱글 매트리스 가격, 7cm와 12cm 할인가",
-        "angle": "3단 슈퍼싱글 7cm 209,000원·12cm 239,000원(2026년 10월 상세페이지 할인가 기준)과 다나와 슈퍼싱글 시세(2026-10-19 조회) 표. 「3단 접이식 매트리스 가격」 글과 겹치지 않게 슈퍼싱글 한 사이즈만.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "ss-price",
-        "date": "2026-12-16"
-    },
-    {
-        "id": "queen-floor",
-        "keyword": "퀸 바닥 매트리스",
-        "keywords": [
-            "퀸 12cm 매트리스",
-            "바닥용 퀸"
-        ],
-        "title": "퀸 바닥 매트리스, 12cm 150cm 폭 정리",
-        "angle": "바닥형 12cm 퀸 150×200×12cm, 접은 150×67×36cm, 11.5kg, 269,000원. 2인 또는 성인 1인이 넓게. 「슈퍼싱글 바닥 매트리스」와 같은 구조로 퀸만.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "queen-floor-mattress",
-        "date": "2026-12-17"
-    },
-    {
-        "id": "queen-bed-7cm",
-        "keyword": "퀸 침대 매트리스",
-        "keywords": [
-            "퀸 프레임 매트리스",
-            "퀸 7cm 매트리스"
-        ],
-        "title": "퀸 침대 매트리스, 7cm 침대형을 프레임에 올릴 때",
-        "angle": "침대형 7cm 퀸 150×200×7cm, 6.5kg, 239,000원. 프레임 내부 폭 재기. 「슈퍼싱글 침대 매트리스」와 겹치지 않게 퀸만.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "queen-bed-mattress",
-        "date": "2026-12-17"
-    },
-    {
-        "id": "ss-thickness",
-        "keyword": "슈퍼싱글 매트리스 두께",
-        "keywords": [
-            "슈퍼싱글 7cm",
-            "슈퍼싱글 12cm 차이"
-        ],
-        "title": "슈퍼싱글 매트리스 두께, 7cm와 12cm 고르기",
-        "angle": "슈퍼싱글 두 옵션의 두께·무게(5kg/8kg)·접은 높이(21/36cm)·가격 차이. 성인 1인 바닥형 슈퍼싱글 권장 문구. 일반 두께 글과 겹치지 않게 슈퍼싱글 사용자 질문 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "ss-thickness",
-        "date": "2026-12-17"
-    },
-    {
-        "id": "ms-vs-ss",
-        "keyword": "멀티싱글 슈퍼싱글 차이",
-        "keywords": [
-            "75cm 110cm 매트리스",
-            "멀티싱글 슈퍼싱글 비교"
-        ],
-        "title": "멀티싱글 슈퍼싱글 차이, 폭 35cm로 고르기",
-        "angle": "폭 75 vs 110cm, 용도(체구 작은 분·아이·차박 vs 성인 1인), 무게·가격 표. 「슈퍼싱글 퀸 차이」와 같은 형식.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "ms-vs-ss",
-        "date": "2026-12-18"
-    },
-    {
-        "id": "multi-single-floor",
-        "keyword": "멀티싱글 바닥 매트리스",
-        "keywords": [
-            "75cm 바닥 매트리스",
-            "멀티싱글 12cm"
-        ],
-        "title": "멀티싱글 바닥 매트리스, 12cm 75cm 폭 쓰임새",
-        "angle": "바닥형 12cm 멀티싱글 75×200×12cm, 5.5kg, 179,000원. 아이·차박·간이침대 용도. 「멀티싱글 매트리스」와 겹치지 않게 바닥형 12cm만.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "multi-single-floor",
-        "date": "2026-12-18"
-    },
-    {
-        "id": "floor-bed-price-gap",
-        "keyword": "바닥형 침대형 가격 차이",
-        "keywords": [
-            "12cm 7cm 가격 차이",
-            "매트리스 두께별 가격"
-        ],
-        "title": "바닥형 침대형 가격 차이, 사이즈별로 얼마인가요",
-        "angle": "사이즈별 7cm·12cm 할인가 차액(멀티싱글 40,000원, 슈퍼싱글·퀸 30,000원)과 무게 차이 표. 수치 계산만 사실 목록에서.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "floor-bed-price-gap",
-        "date": "2026-12-18"
-    },
-    {
-        "id": "topper-thickness",
-        "keyword": "토퍼 두께",
-        "keywords": [
-            "토퍼 몇 cm",
-            "두꺼운 토퍼"
-        ],
-        "title": "토퍼 두께, 7cm 8cm 12cm 차이",
-        "angle": "3단 7/12cm, 떡실신 8/12cm, 양면 8cm를 표로. 메모리폼 토퍼 두께는 사실 목록에 없으므로 수치 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "topper-thickness",
-        "date": "2026-12-19"
-    },
-    {
-        "id": "topper-size",
-        "keyword": "토퍼 사이즈",
-        "keywords": [
-            "퀸 토퍼",
-            "1인용 토퍼"
-        ],
-        "title": "토퍼 사이즈, 1인용부터 퀸까지 폭 정리",
-        "angle": "떡실신 제공고시 치수(75/100/110/150cm), 3단 75/110/150cm 비교. 싱글 100cm는 떡실신에만 있음. 메모리폼 토퍼 치수는 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "done",
-        "slug": "topper-size",
-        "date": "2026-12-19"
-    },
-    {
-        "id": "buying-checklist",
-        "keyword": "매트리스 구매 체크리스트",
-        "keywords": [
-            "매트리스 살 때 확인",
-            "매트리스 고르기 전"
-        ],
-        "title": "매트리스 구매 체크리스트, 주문 전에 볼 7가지",
-        "angle": "사이즈·두께·밀도 표기·커버 세탁·반품 조건(7일, 왕복 36,000원)·무료체험 조건·배송(오후 1시)을 체크리스트 표로. 추천 글과 겹치지 않게 확인 순서 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "buying-checklist",
-        "date": "2026-12-19"
-    },
-    {
-        "id": "studio-budget",
-        "keyword": "자취 매트리스 예산",
-        "keywords": [
-            "자취 매트리스 가격",
-            "원룸 매트리스 예산"
-        ],
-        "title": "자취 매트리스 예산, 사이즈별 할인가로 계산",
-        "angle": "멀티싱글·슈퍼싱글 할인가와 떡실신 64,000원 비교, 반품 배송비까지 포함한 예산 표. 날짜 기준 명시, 단정 금지.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "done",
-        "slug": "studio-budget",
-        "date": "2026-12-20"
-    },
-    {
-        "id": "daily-folding",
-        "keyword": "매트리스 매일 접기",
-        "keywords": [
-            "매일 접는 매트리스",
-            "접었다 폈다 매트리스"
-        ],
-        "title": "매트리스 매일 접기, 접었다 펴도 괜찮을까",
-        "angle": "10만 회 반복 압축 시험(영구 줄음률 1%)은 접기 시험이 아니라는 점을 분명히. 접는 순서, 접은 높이, 2년 폼 교체. 「매트리스 접는 법」과 겹치지 않게 매일 쓰는 습관 질문 중심.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "daily-folding",
-        "date": "2026-12-20"
-    },
-    {
-        "id": "cover-material-compare",
-        "keyword": "매트리스 커버 소재",
-        "keywords": [
-            "텐셀 누빔 커버 차이",
-            "매트리스 겉커버 소재"
-        ],
-        "title": "매트리스 커버 소재, 누빔·텐셀·폴리에스터 비교",
-        "angle": "3단 에어론 솜 누빔, 메모리폼 토퍼 천연 텐셀, 떡실신 폴리에스터 100%, 쿨매트 듀라론 윗면을 표로. 세탁법은 제공고시 그대로. 촉감 효과 단정 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "cover-material",
-        "date": "2026-12-20"
-    },
-    {
-        "id": "pillow-size",
-        "keyword": "베개 사이즈",
-        "keywords": [
-            "경추 베개 사이즈",
-            "베개 높이 12cm 13cm 14cm"
-        ],
-        "title": "베개 사이즈, 50×70cm와 높이 3가지",
-        "angle": "정착베개 제공고시 치수 50×70cm, 낮은·보통·높은 12/13/14cm와 1,200/1,400/1,600g. 의료 표현 금지, 경추 효과 주장 금지.",
-        "category": "제품 이야기",
-        "product": 43,
-        "status": "done",
-        "slug": "pillow-size",
-        "date": "2026-12-23"
-    },
-    {
-        "id": "cervical-pillow-compare",
-        "keyword": "경추 베개 비교",
-        "keywords": [
-            "정착베개 비즈 베개 차이",
-            "경추 베개 고르기"
-        ],
-        "title": "경추 베개 비교, 높이 고정형과 비즈 조절형",
-        "angle": "정착베개(39,900원, 높이 3종) vs 거북목 경추 베개(12,900원, 비즈 양 조절, 순면 커버) 표. 효능·통증 표현 금지. 상품명 외 목디스크 단어 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 43,
-        "status": "done",
-        "slug": "cervical-pillow-compare",
-        "date": "2026-12-23"
-    },
-    {
-        "id": "high-density-topper",
-        "keyword": "고밀도 토퍼",
-        "keywords": [
-            "고밀도 메모리폼 토퍼",
-            "토퍼 밀도"
-        ],
-        "title": "고밀도 토퍼, 폼 표기로 고르는 법",
-        "angle": "엄마품 메모리폼 토퍼 \"60kg 고밀도 메모리폼\"은 상품 표기 그대로만 쓰고 단위를 해석하지 않음. 3단 접이식 31.30kg/m³(KATRI)와 표기 방식이 다르다는 점, 텐셀 겉커버·보관 고리. firm-topper·memory-foam-topper와 겹치지 않게 \"표기 읽기\" 중심.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "done",
-        "slug": "high-density-topper",
-        "date": "2026-12-21"
-    },
-    {
-        "id": "spec-reading",
-        "keyword": "매트리스 스펙 보는 법",
-        "keywords": [
-            "HR폼 표기",
-            "매트리스 사양표"
-        ],
-        "title": "매트리스 스펙 보는 법, 밀도·줄음률·경도 읽기",
-        "angle": "밀도(31.30kg/m³, KS M 6672), 영구 줄음률 1%, 경도 129.3N, 두께, 시험 기관 이름을 사양표에서 읽는 순서. HR폼·고탄성은 표기 읽는 법 키워드로만, 잠스쿨 제품을 HR폼이라 부르지 않음. 다나와 사양란 밀도 표기 11개 중 0개.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "spec-reading",
-        "date": "2026-12-21"
-    },
-    {
-        "id": "ddeok-vs-folding",
-        "keyword": "떡실신 접이식 차이",
-        "keywords": [
-            "떡실신 매트리스 3단 접이식 비교",
-            "폭신한 매트리스 탄탄한 매트리스"
-        ],
-        "title": "떡실신 접이식 차이, 쿠션감·두께·가격 비교",
-        "angle": "떡실신(8cm/12cm 제공고시 치수, 64,000원, 폭신) vs 3단 접이식(7/12cm, 139,000~269,000원, 탄탄, 31.30kg/m³) 표. 매트리스 쿠션감 비교 글과 겹치지 않게 사이즈·구성품·세탁 중심.",
-        "category": "제품 이야기",
-        "product": 30,
-        "status": "done",
-        "slug": "ddeok-vs-folding",
-        "date": "2026-12-21"
-    },
-    {
-        "id": "memory-topper-vs-folding",
-        "keyword": "메모리폼 토퍼 접이식 차이",
-        "keywords": [
-            "메모리폼 토퍼 3단 매트리스",
-            "토퍼 매트리스 고르기"
-        ],
-        "title": "메모리폼 토퍼 접이식 차이, 위에 까는지 바로 까는지",
-        "angle": "엄마품 메모리폼 토퍼(209,000원, 텐셀, 보관 고리) vs 3단 접이식(바닥에 바로, 접어서 보관). 쓰는 자리 기준 비교. 토퍼 치수는 쓰지 않음.",
-        "category": "제품 이야기",
-        "product": 40,
-        "status": "done",
-        "slug": "memory-topper-vs-folding",
-        "date": "2026-12-22"
-    },
-    {
-        "id": "double-side-vs-ddeok",
-        "keyword": "양면 매트리스 떡실신 차이",
-        "keywords": [
-            "폭신탄탄 떡실신 비교",
-            "양면 매트리스 비교"
-        ],
-        "title": "양면 매트리스 떡실신 차이, 한 면 vs 두 면",
-        "angle": "폭신탄탄 양면(109,000원, 폭신·탄탄 선택, 고정 벨트) vs 떡실신(64,000원, 폭신, 스트랩). 두 제품 모두 8cm 대표 두께. 효능 표현 금지.",
-        "category": "제품 이야기",
-        "product": 39,
-        "status": "done",
-        "slug": "double-side-vs-ddeok",
-        "date": "2026-12-22"
-    },
-    {
-        "id": "folded-size",
-        "keyword": "접이식 매트리스 접은 크기",
-        "keywords": [
-            "3단 매트리스 접으면",
-            "접은 높이"
-        ],
-        "title": "접이식 매트리스 접은 크기, 옵션별 높이와 깊이",
-        "angle": "접은 크기 폭×67cm×21/36cm 6개 옵션 표, 수납장·옷장 칸에 넣을 때 재는 법. how-to-fold·보관 글과 겹치지 않게 치수 비교 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "done",
-        "slug": "folded-size",
-        "date": "2026-12-22"
-    },
-    {
-        "id": "winter-floor",
-        "keyword": "겨울 바닥 매트리스",
-        "keywords": [
-            "겨울 매트리스",
-            "바닥 매트리스 보온"
-        ],
-        "title": "겨울 바닥 매트리스, 전기장판과 습기 관리",
-        "angle": "열에 강한 소재(전기장판·돌침대·온열 제품 사용 가능), 구매평 보온성 원문, 접어 세워 습기 관리. 온도 수치 쓰지 않음. 12월~2월에 발행.",
-        "category": "사용 팁",
-        "product": 29,
-        "status": "done",
-        "slug": "winter-floor-mattress",
-        "date": "2026-12-23"
-    },
-    {
-        "id": "package-contents",
-        "keyword": "매트리스 구성품",
-        "keywords": [
-            "매트리스 박스 구성",
-            "매트리스 받으면"
-        ],
-        "title": "매트리스 구성품, 받으면 들어 있는 것",
-        "angle": "3단(누빔 커버, 이벤트 기간 방수 속커버), 떡실신 제공고시(본품+겉커버 무료 증정, 완전방수 속커버 추가), 정착베개(속통+겉커버+방수 속커버+더스트백), 다리베개(폼+겉커버+생활방수 속커버). 압축 포장·복원 약 2일.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "cs-inquiry",
-        "keyword": "매트리스 AS 문의",
-        "keywords": [
-            "매트리스 고객센터",
-            "매트리스 폼 교체 신청"
-        ],
-        "title": "매트리스 AS 문의, 접수 순서와 운영 시간",
-        "angle": "고객센터 010-9610-8868 평일 09:00~17:00, 교환·반품 7일 이내 접수, 2년 폼 무상 교체, 하자 무료. 매트리스 보증 글과 겹치지 않게 문의 절차 중심. 네이버 톡톡·카카오 채널은 정착베개 제공고시에만 있으니 그 범위로만.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "list-vs-sale",
-        "keyword": "매트리스 정가 할인가",
-        "keywords": [
-            "매트리스 할인율",
-            "매트리스 이벤트 가격"
-        ],
-        "title": "매트리스 정가 할인가, 제품별 가격표 한 장",
-        "angle": "3단 6개 옵션·떡실신·양면·메모리폼 토퍼의 정가/할인가 표(2026년 10월 상세페이지·11월 16일 기준 명시). 계산한 차액·할인율 숫자는 쓰지 않음(사실 목록 밖 수치).",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "waist-comfort-trifold",
-        "keyword": "허리 편한 3단 접이식 매트리스",
-        "keywords": [
-            "허리에 부담 없는 매트리스",
-            "허리 편한 매트리스"
-        ],
-        "title": "허리 편한 3단 접이식 매트리스, 고를 때 볼 숫자 4가지",
-        "angle": "밀도 31.30kg/m³, 경도 129.3N, 두께 7·12cm, 영구 줄음률 1%를 읽는 법. 효과·통증 표현 금지, 증상 있으면 의료진 상담. 허리 불편할 때 글·허리 편한 토퍼 글과 겹치지 않게 숫자 읽기 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "trifold-queen",
-        "keyword": "접이식 매트리스 퀸",
-        "keywords": [
-            "3단 접이식 퀸",
-            "퀸 접이식 매트리스 무게"
-        ],
-        "title": "접이식 매트리스 퀸, 혼자 접고 옮길 수 있을까",
-        "angle": "퀸 6.5kg·11.5kg, 접은 150×67×21·36cm. 퀸 사이즈·퀸 바닥·퀸 침대 글과 겹치지 않게 접기·옮기기·세울 자리 중심.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "trifold-single",
-        "keyword": "접이식 매트리스 싱글",
-        "keywords": [
-            "3단 접이식 싱글",
-            "싱글 100cm 매트리스"
-        ],
-        "title": "접이식 매트리스 싱글, 75cm와 110cm 사이에서 고르기",
-        "angle": "3단 접이식에는 싱글(100cm)이 없다는 점을 먼저 답하고 멀티싱글 75·슈퍼싱글 110 비교. 100cm가 꼭 필요하면 떡실신·양면 싱글 옵션과 가격.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "studio-layout",
-        "keyword": "원룸 매트리스 배치",
-        "keywords": [
-            "원룸 매트리스",
-            "원룸 접이식 매트리스"
-        ],
-        "title": "원룸 매트리스 배치, 낮과 밤 자리 나누기",
-        "angle": "펼친 크기와 접은 크기(깊이 67cm)로 낮·밤 자리 계산, 소파 활용. 자취방·예산·사이즈 재는 법 글과 겹치지 않게 배치 중심.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "hr-foam-label",
-        "keyword": "HR폼 매트리스",
-        "keywords": [
-            "고탄성 매트리스",
-            "고탄성폼 고밀도폼 차이"
-        ],
-        "title": "HR폼 매트리스 표기, 밀도와 경도로 읽는 법",
-        "angle": "표기 이름보다 밀도·경도·압축 시험 숫자를 보는 법. 잠스쿨 제품을 HR폼·고탄성이라고 부르지 않는다. 다나와 사양란 밀도 표기 11개 중 0개.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "floor-12cm",
-        "keyword": "12cm 매트리스",
-        "keywords": [
-            "바닥형 12cm 매트리스",
-            "12cm 토퍼"
-        ],
-        "title": "12cm 매트리스 3종, 바닥용 쿠션감과 가격 비교",
-        "angle": "3단 접이식·떡실신·양면의 12cm 바닥형 옵션을 쿠션감·보관·가격 표로 비교.",
-        "category": "제품 이야기",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "no-bed-room",
-        "keyword": "침대 없는 방",
-        "keywords": [
-            "침대 없이 자기",
-            "침대 대신 매트리스"
-        ],
-        "title": "침대 없는 방, 바닥 잠자리 갖추는 순서",
-        "angle": "바닥형 두께, 폭, 미끄럼 방지, 습기 관리, 접어 두는 자리 순서로. love***** 구매평 중 허리 언급 없는 부분만 인용.",
-        "category": "생활 공간",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "budget-100k",
-        "keyword": "10만원대 매트리스",
-        "keywords": [
-            "10만원대 접이식 매트리스",
-            "20만원 이하 매트리스"
-        ],
-        "title": "10만원대 매트리스, 예산 안에서 고를 수 있는 옵션",
-        "angle": "발행일의 사실 목록 판매가로 10만원대 옵션만 표로. 다나와 시세(2026-10-19 조회)는 범위만. 가성비 단정 금지.",
-        "category": "구매 가이드",
-        "product": 29,
-        "status": "todo"
-    },
-    {
-        "id": "value-topper",
-        "keyword": "가성비 토퍼",
-        "keywords": [
-            "토퍼 추천 가성비",
-            "저렴한 토퍼"
-        ],
-        "title": "가성비 토퍼, 가격 말고 함께 볼 4가지",
-        "angle": "떡실신·메모리폼 토퍼 옵션별 할인가와 폼·커버·보관·구매평 수를 함께 비교. 가성비 단정 금지, 기준 연월 표기.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "todo"
-    },
-    {
-        "id": "queen-topper",
-        "keyword": "퀸 토퍼",
-        "keywords": [
-            "퀸 사이즈 토퍼",
-            "퀸 메모리폼 토퍼"
-        ],
-        "title": "퀸 토퍼, 150×200cm 침대에 맞추는 법",
-        "angle": "메모리폼 토퍼 퀸 150×200×8cm와 떡실신 퀸 옵션 비교. 토퍼 사이즈 글과 겹치지 않게 퀸 침대 위 사용 중심.",
-        "category": "구매 가이드",
-        "product": 40,
-        "status": "todo"
-    },
-    {
-        "id": "double-side-vs-folding",
-        "keyword": "양면 매트리스 접이식 차이",
-        "keywords": [
-            "폭탄 매트리스 3단 접이식 비교",
-            "양면 매트리스 비교"
-        ],
-        "title": "양면 매트리스 접이식 차이, 뒤집을까 접을까",
-        "angle": "양면(폭신·탄탄 두 면, 고정 벨트) vs 3단 접이식(세 칸 접힘, 접은 깊이 67cm) 표 비교.",
-        "category": "제품 이야기",
-        "product": 39,
-        "status": "todo"
-    },
-    {
-        "id": "memory-topper-vs-ddeok",
-        "keyword": "메모리폼 토퍼 떡실신 차이",
-        "keywords": [
-            "엄마품 떡실신 비교",
-            "푹신한 토퍼 비교"
-        ],
-        "title": "메모리폼 토퍼 떡실신 차이, 소재와 가격 비교",
-        "angle": "60kg 고밀도 메모리폼·텐셀 vs 폴리우레탄 폼·폴리에스터 커버, 옵션별 가격, 보관 고리·스트랩.",
-        "category": "제품 이야기",
-        "product": 40,
-        "status": "todo"
-    },
-    {
-        "id": "ttok-price",
-        "keyword": "떡실신 매트리스 가격",
-        "keywords": [
-            "떡실신 매트리스 할인",
-            "떡실신 퀸 가격"
-        ],
-        "title": "떡실신 매트리스 가격, 8개 옵션 한 표로",
-        "angle": "8cm·12cm × 멀티싱글·싱글·슈퍼싱글·퀸 정가와 할인가 표, 두께·폭을 바꿀 때 무엇이 달라지는지. 계산한 차액 숫자는 사실 목록에 없으면 쓰지 않음.",
-        "category": "구매 가이드",
-        "product": 30,
-        "status": "todo"
-    },
-    {
-        "id": "double-side-price",
-        "keyword": "양면 매트리스 가격",
-        "keywords": [
-            "폭신탄탄 매트리스 가격",
-            "양면 매트리스 퀸"
-        ],
-        "title": "양면 매트리스 가격, 두께와 폭으로 고르기",
-        "angle": "8cm·12cm × 싱글·슈퍼싱글·퀸 정가와 할인가 표, 고정 벨트 구성, 어떤 옵션이 어떤 방에 맞는지.",
-        "category": "구매 가이드",
-        "product": 39,
-        "status": "todo"
-    },
-    {
-        "id": "double-side-thickness",
-        "keyword": "양면 매트리스 두께",
-        "keywords": [
-            "양면 매트리스 8cm 12cm",
-            "폭탄 매트리스 두께"
-        ],
-        "title": "양면 매트리스 두께, 8cm와 12cm 중 고르기",
-        "angle": "침대형 8cm·바닥형 12cm 용도, 뒤집어 쓰기, 싱글이 있다는 점. 가격 글과 겹치지 않게 두께·까는 자리 중심.",
-        "category": "제품 이야기",
-        "product": 39,
-        "status": "todo"
-    },
-    {
-        "id": "cool-mat-size",
-        "keyword": "쿨매트 사이즈",
-        "keywords": [
-            "듀라론 쿨매트 사이즈",
-            "쿨매트 퀸"
-        ],
-        "title": "쿨매트 사이즈, 매트리스 폭에 맞춰 고르기",
-        "angle": "듀라론 쿨매트 제공고시 치수 멀티싱글 75×200, 슈퍼싱글 110×200, 퀸 150×200cm와 3단 접이식 폭이 같다는 점. 할인가 44,900원은 대표가로만. 냉감 수치 쓰지 않음. 계절상 대기열 맨 끝.",
-        "category": "구매 가이드",
-        "product": 44,
-        "status": "todo"
-    }
+ {
+  "id": "thickness-7cm-vs-12cm",
+  "keyword": "3단 접이식 매트리스 두께",
+  "title": "7cm와 12cm 두께 고르기",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "thickness-7cm-vs-12cm",
+  "date": "2026-10-19"
+ },
+ {
+  "id": "size-guide-ms-ss-q",
+  "keyword": "접이식 매트리스 사이즈",
+  "title": "사이즈 고르기",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "size-guide-ms-ss-q",
+  "date": "2026-10-18"
+ },
+ {
+  "id": "foam-density-31kg",
+  "keyword": "매트리스 밀도",
+  "title": "폼 밀도 31kg/m³의 뜻",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "foam-density-31kg",
+  "date": "2026-10-17"
+ },
+ {
+  "id": "floor-use-care",
+  "keyword": "바닥 매트리스 관리",
+  "title": "바닥 사용 관리법",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-use-care",
+  "date": "2026-10-16"
+ },
+ {
+  "id": "tri-fold-buying-criteria",
+  "keyword": "3단 접이식 매트리스 추천",
+  "keywords": [
+   "3단 매트리스 추천",
+   "접이식 매트리스 고르는 법"
+  ],
+  "title": "3단 접이식 매트리스 추천 전에 확인할 기준",
+  "angle": "특정 제품 추천이 아니라 고르는 기준(밀도 표기, 두께, 커버 분리, 시험성적서, 체험·보증). 잠스쿨 수치를 예시로. 다나와 사양란 일반 폼 11개 중 밀도 표기 0개.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-buying-criteria",
+  "date": "2026-10-23"
+ },
+ {
+  "id": "folding-mattress-studio",
+  "keyword": "접는 매트리스",
+  "keywords": [
+   "원룸 매트리스",
+   "자취방 매트리스"
+  ],
+  "title": "접는 매트리스, 원룸에서 침대 대신 써도 될까",
+  "angle": "원룸·자취방에서 침대 대신 쓸 때: 낮엔 접어 공간 확보, 접은 크기, 매일 접고 펴는 무게, 바닥형 12cm 권장. 잦은 이사.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-studio",
+  "date": "2026-10-23"
+ },
+ {
+  "id": "topper-vs-mattress",
+  "keyword": "토퍼 매트리스",
+  "keywords": [
+   "토퍼 매트리스 차이",
+   "매트리스 토퍼 차이"
+  ],
+  "title": "토퍼 매트리스 차이, 어디에 까느냐로 나뉩니다",
+  "angle": "토퍼(쓰던 침대 위에 올리는 것)와 매트리스(단독으로 까는 것)의 차이를 쓰임새로. 엄마품 메모리폼 토퍼=침대 위, 3단 침대형 7cm=프레임 위, 바닥형 12cm=바닥 단독. 다나와 유형별 두께 범위.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "done",
+  "slug": "topper-vs-mattress",
+  "date": "2026-10-23"
+ },
+ {
+  "id": "tri-fold-downsides",
+  "keyword": "3단 접이식 매트리스 단점",
+  "keywords": [
+   "접이식 매트리스 단점",
+   "3단 매트리스 단점"
+  ],
+  "title": "3단 접이식 매트리스 단점과 미리 알면 덜 불편한 것",
+  "angle": "솔직한 단점: 접히는 이음매, 압축 포장 복원 2일, 퀸 12cm 무게 11.5kg, 퀸은 접어도 폭 150cm. 각각 대처법. 구매평 속 이음매 반응.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-downsides",
+  "date": "2026-11-02"
+ },
+ {
+  "id": "floor-mattress-pick",
+  "keyword": "바닥 매트리스 추천",
+  "keywords": [
+   "바닥에 까는 매트리스",
+   "바닥용 매트리스"
+  ],
+  "title": "바닥 매트리스 추천 전에 볼 두께와 바닥면",
+  "angle": "바닥에 바로 까는 사람 기준으로 고르는 법: 바닥형 12cm(바닥이 느껴지지 않는 두께), 밀도 31.30kg/m³의 탄탄함, 미끄럼 방지 바닥면, 방수 속커버로 습기 관리, 접어 세워 환기. 폭신한 쪽이 좋으면 떡실신·양면 매트리스 바닥형. 다른 회사 제품을 추천하는 글이 아니라 고르는 기준 글.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-mattress-pick",
+  "date": "2026-11-02"
+ },
+ {
+  "id": "folding-mattress-sofa",
+  "keyword": "접는 매트리스 소파",
+  "keywords": [
+   "매트리스 소파",
+   "접이식 소파 매트리스"
+  ],
+  "title": "접는 매트리스를 소파처럼 쓰는 법",
+  "angle": "두 장 겹쳐 앉고 한 장 세워 등받이. 낮에는 거실 휴식·재택근무, 밤에는 침대. 미끄럼 방지 바닥면.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-sofa",
+  "date": "2026-11-02"
+ },
+ {
+  "id": "ddeoksilsin-mattress",
+  "keyword": "떡실신 매트리스",
+  "keywords": [
+   "폭신한 매트리스",
+   "잠스쿨 떡실신"
+  ],
+  "title": "떡실신 매트리스, 폭신한 쿠션감을 찾는다면",
+  "angle": "잠스쿨 떡실신 매트리스 특징(몸을 감싸는 폭신한 쿠션감, 미끌림 방지, 보관 스트랩), 상품정보 제공고시 소재·구성·치수, 판매가·구매평 수. 3단 접이식(탄탄)과 쿠션감 차이.",
+  "category": "제품 이야기",
+  "product": 30,
+  "status": "done",
+  "slug": "ddeoksilsin-mattress",
+  "date": "2026-11-09"
+ },
+ {
+  "id": "jamschool-reviews",
+  "keyword": "접이식 매트리스 후기",
+  "keywords": [
+   "잠스쿨 매트리스 후기",
+   "3단 접이식 매트리스 후기",
+   "접이식 매트리스 실제 후기"
+  ],
+  "title": "접이식 매트리스 후기, 구매평에서 자주 나온 말과 아쉬운 점",
+  "angle": "구매평 수·평점(공식몰 기준), 실제 구매평 원문을 짧게 인용(맞춤법 그대로, 일부 발췌 표시), 아쉬운 점 후기도 함께. 후기를 지어내지 않음.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-reviews",
+  "date": "2026-11-09"
+ },
+ {
+  "id": "mattress-radon-test",
+  "keyword": "매트리스 라돈 검사",
+  "keywords": [
+   "매트리스 라돈",
+   "라돈 성적서"
+  ],
+  "title": "매트리스 라돈 검사 결과, 이렇게 읽습니다",
+  "angle": "한일원자력 7.6Bq/m³ 미만(검출하한 미만 표시), 환경부 실내 권고 148Bq/m³, 성적서 번호·시험일·시료, 성적서에서 볼 항목.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-radon-test",
+  "date": "2026-11-09"
+ },
+ {
+  "id": "reversible-mattress",
+  "keyword": "양면 매트리스",
+  "keywords": [
+   "폭신탄탄 양면 매트리스",
+   "리버시블 매트리스"
+  ],
+  "title": "양면 매트리스, 한 장으로 두 가지 쿠션감",
+  "angle": "잠스쿨 폭신탄탄 양면 매트리스: 한 면은 폭신, 한 면은 탄탄, 미끌림 방지, 고정 벨트 증정, 판매가·구매평.",
+  "category": "제품 이야기",
+  "product": 39,
+  "status": "done",
+  "slug": "reversible-mattress",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "mattress-harmful-test",
+  "keyword": "매트리스 유해물질 시험",
+  "keywords": [
+   "매트리스 유해물질",
+   "SGS 시험"
+  ],
+  "title": "매트리스 유해물질 시험, 무엇을 확인했나",
+  "angle": "SGS 6대 유해물질 N.D., KATRI 중금속·브롬계 난연제 미검출, 폼알데하이드 검출 안 됨, 아릴아민·알레르기성 염료 통과. 무해 단정 대신 시험 항목·결과로.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-harmful-test",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "folding-mattress-back",
+  "keyword": "허리 불편할 때 접이식 매트리스",
+  "keywords": [
+   "허리 아플 때 매트리스",
+   "허리에 좋은 매트리스 고르는 법"
+  ],
+  "title": "허리 불편할 때 접이식 매트리스, 고르기 전에 볼 기준",
+  "angle": "의료 효과는 말하지 않는다. 증상이 있으면 의료진 상담을 먼저 권한다. 탄탄함은 밀도·경도·두께 숫자로, 바닥/침대 사용, 14일 체험으로 직접 확인.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-back",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "firm-mattress",
+  "keyword": "탄탄한 매트리스",
+  "keywords": [
+   "단단한 매트리스",
+   "탄탄한 바닥 매트리스",
+   "탄탄한 매트리스 추천"
+  ],
+  "title": "탄탄한 매트리스 추천 전에 볼 숫자, 밀도와 경도",
+  "angle": "탄탄함을 숫자로: 밀도 31.30kg/m³, 경도 129.3N, 반복 압축 1%, 두께 선택. 허리 통증 개선 등 의료 효과는 쓰지 않고, 증상이 있으면 의료진 상담 권유.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "firm-mattress",
+  "date": "2026-11-11"
+ },
+ {
+  "id": "memory-foam-topper",
+  "keyword": "메모리폼 토퍼",
+  "keywords": [
+   "엄마품 메모리폼 토퍼",
+   "메모리폼 토퍼 매트리스",
+   "고밀도 토퍼",
+   "침대 토퍼"
+  ],
+  "title": "메모리폼 토퍼, 고밀도 침대 토퍼를 고를 때",
+  "angle": "잠스쿨 엄마품 메모리폼 토퍼: 60kg 고밀도 메모리폼, 천연 텐셀 겉커버, 보관용 고리, 판매가·구매평. 효과 단정 금지.",
+  "category": "제품 이야기",
+  "product": 40,
+  "status": "done",
+  "slug": "memory-foam-topper",
+  "date": "2026-11-11"
+ },
+ {
+  "id": "value-folding-mattress",
+  "keyword": "가성비 접이식 매트리스",
+  "keywords": [
+   "가성비 매트리스",
+   "가성비 접이식 매트리스 추천"
+  ],
+  "title": "가성비 접이식 매트리스, 가격과 함께 볼 조건",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "angle": "잠스쿨 3종 할인가(떡실신 64,000원·폭신탄탄 양면 109,000원·3단 접이식 침대형 멀티싱글 139,000원, 2026년 10월 공식몰·상세페이지 기준)와 다나와 유형별 시세 범위(타사명 금지). 가격만이 아니라 밀도·2년 폼 무상 교체·14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담)을 함께. \"가성비 최고\" 같은 단정 금지.",
+  "slug": "value-folding-mattress",
+  "date": "2026-11-11"
+ },
+ {
+  "id": "waist-comfort-topper",
+  "keyword": "허리 편한 토퍼",
+  "keywords": [
+   "허리에 부담 없는 토퍼",
+   "꺼진 매트리스 토퍼"
+  ],
+  "title": "허리 편한 토퍼 찾을 때, 꺼진 침대 위에 올릴 것",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "angle": "꺼진 매트리스 위에 3단 접이식 침대형 7cm로 탄탄한 층을 한 겹 더하는 방법과 엄마품 메모리폼 토퍼(체압을 받쳐 주는 쿠션감)의 차이. 고르는 기준(밀도·경도·두께·쓰는 자리)만 다루고 통증·교정 등 효능 표현 금지, 증상이 있으면 의료진 상담 권유. 「허리 불편할 때 접이식 매트리스」 글과 겹치지 않게 침대 위 토퍼 관점으로. product-29·product-40 둘 다 링크.",
+  "slug": "waist-comfort-topper",
+  "date": "2026-11-12"
+ },
+ {
+  "id": "studio-room-mattress",
+  "keyword": "자취방 매트리스",
+  "keywords": [
+   "원룸 매트리스",
+   "자취 매트리스",
+   "원룸 자취방 매트리스 추천",
+   "1인용 접이식 매트리스"
+  ],
+  "title": "자취방 매트리스 추천, 원룸에서 1인용 고르는 기준",
+  "angle": "좁은 방일수록: 낮에 접어 공간 확보(접은 깊이 67cm), 멀티싱글·슈퍼싱글 선택, 이사할 때 들기 쉬운 무게, 압축 배송이라 좁은 계단·문도 통과, 겉커버 분리 세탁. 「접는 매트리스 원룸」 글과 겹치지 않게 고르는 기준과 이사 중심.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "studio-room-mattress",
+  "date": "2026-11-12"
+ },
+ {
+  "id": "cover-washable-mattress",
+  "keyword": "커버 분리 세탁 매트리스",
+  "keywords": [
+   "매트리스 커버 세탁",
+   "토퍼 매트리스 세탁",
+   "커버 분리 매트리스"
+  ],
+  "title": "커버 분리 세탁 매트리스, 지퍼 3개 커버 빠는 법",
+  "angle": "3단 접이식 누빔 커버: 지퍼 3개로 세 칸 분리, 찬물 단독·중성세제·세탁망, 뜨거운 물·건조기는 수축 원인, 폼은 물세탁 안 함, 세탁 부주의 시 교환·반품 불가. 출고 전 3단계 탈취 공정은 짧게(진드기 글과 겹치지 않게).",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "cover-washable-mattress",
+  "date": "2026-11-12"
+ },
+ {
+  "id": "hard-mattress",
+  "keyword": "하드 매트리스",
+  "keywords": [
+   "단단한 매트리스",
+   "하드 매트리스 추천"
+  ],
+  "title": "하드 매트리스, 단단함은 경도 숫자로 봅니다",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "angle": "\"하드·단단한\"을 수치로: 경도 129.3N(KS M 6672:2016), 밀도 31.30kg/m³, 10만 회 반복 압축 영구 줄음률 1%. 폭신한 떡실신·양면 폭신면과 비교. 「탄탄한 매트리스」 글과 겹치지 않게 경도 읽는 법 중심. 효능 표현 금지.",
+  "slug": "hard-mattress",
+  "date": "2026-11-13"
+ },
+ {
+  "id": "topper-anti-slip",
+  "keyword": "미끄럼 방지 매트리스",
+  "keywords": [
+   "매트리스 미끄럼 방지",
+   "토퍼 매트리스 미끄럼",
+   "토퍼 밀림"
+  ],
+  "title": "미끄럼 방지 매트리스, 바닥과 침대 위에서 밀리지 않게",
+  "angle": "3단 접이식 커버 바닥면 미끄럼 방지 코팅, 떡실신·폭신탄탄 양면 매트리스의 미끌림 방지 기능, 양면 매트리스 고정 벨트 증정, 침대 위·마룻바닥에서 쓸 때. 구매평은 data.js 원문만.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "anti-slip-mattress",
+  "date": "2026-11-13"
+ },
+ {
+  "id": "single-person-mattress",
+  "keyword": "1인용 매트리스",
+  "keywords": [
+   "1인 매트리스",
+   "혼자 쓰는 매트리스",
+   "1인용 매트리스 추천"
+  ],
+  "title": "1인용 매트리스 추천, 쿠션감으로 고르는 잠스쿨 라인업",
+  "angle": "혼자 쓰는 사람 기준 잠스쿨 매트리스 고르기: 탄탄함은 3단 접이식, 폭신함은 떡실신, 둘 다 원하면 폭신탄탄 양면, 침대 위 보강은 메모리폼 토퍼. 각 제품의 1인 사이즈와 쓰는 자리. 사이즈 안내 글과 겹치지 않게 쿠션감·제품 선택 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "single-person-mattress",
+  "date": "2026-11-13"
+ },
+ {
+  "id": "high-density-mattress",
+  "keyword": "고밀도 매트리스",
+  "keywords": [
+   "HR폼 표기",
+   "고탄성 매트리스",
+   "고밀도 폼 매트리스"
+  ],
+  "title": "고밀도 매트리스, HR폼 표기보다 시험 수치를 봅니다",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "angle": "HR폼·고탄성 같은 표기 단어보다 시험성적서 수치(밀도 측정값 31.30kg/m³·표기 기준 31±2kg/m³, 경도 129.3N, 영구 줄음률 1%)를 확인하자는 글. 잠스쿨 3단은 HR폼·고탄성으로 표기하지 않는다(사실 목록에 없음) — 잠스쿨 제품을 HR폼이라 부르지 않는다. HR폼 기준 수치를 지어내지 않는다. 「매트리스 밀도」 글과 겹치지 않게 표기 읽기 중심. 타사명 금지.",
+  "slug": "high-density-mattress",
+  "date": "2026-11-14"
+ },
+ {
+  "id": "super-single-mattress",
+  "keyword": "슈퍼싱글 매트리스",
+  "keywords": [
+   "슈퍼싱글 접이식 매트리스",
+   "슈퍼싱글 토퍼"
+  ],
+  "title": "슈퍼싱글 매트리스가 성인 1인에게 맞는 이유",
+  "angle": "슈퍼싱글 110×200cm 하나에 집중: 성인 1인 기본 폭, 멀티싱글(75cm)이 성인 남성에게 좁다는 후기, 침대형 7cm·바닥형 12cm 무게 차이, 슈퍼싱글 침대 프레임 위 토퍼로 쓰기, 커버 따로 세탁.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "super-single-mattress",
+  "date": "2026-11-14"
+ },
+ {
+  "id": "floor-mattress-downsides",
+  "keyword": "바닥 매트리스 단점",
+  "keywords": [
+   "바닥에서 자면 단점",
+   "바닥 매트리스 습기"
+  ],
+  "title": "바닥 매트리스 단점과 사기 전에 줄이는 방법",
+  "angle": "바닥감, 습기, 일어나기, 냉기를 사실 목록 범위에서. 두께 12cm, 접어 세워 통풍, 방수 속커버, 미끄럼 방지 바닥면으로 줄이는 법.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-mattress-downsides",
+  "date": "2026-11-14"
+ },
+ {
+  "id": "mattress-dust-mite",
+  "keyword": "매트리스 진드기",
+  "keywords": [
+   "진드기 차단 커버",
+   "매트리스 진드기 관리",
+   "매트리스 위생"
+  ],
+  "title": "매트리스 진드기와 위생, 커버 기공 크기로 보는 차단 시험",
+  "angle": "KATRI 진드기 차단 시험: 커버 최대 기공 0.02mm(20㎛), 진드기 크기 0.2~10mm. 커버 세탁 관리. 알레르기 개선 효과는 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-dust-mite",
+  "date": "2026-11-15"
+ },
+ {
+  "id": "queen-size-mattress",
+  "keyword": "퀸 사이즈 매트리스",
+  "keywords": [
+   "퀸 매트리스",
+   "퀸 접이식 매트리스"
+  ],
+  "title": "퀸 사이즈 매트리스를 접이식으로 고를 때",
+  "angle": "퀸 150×200cm: 2인 또는 성인 1인이 넓게, 접어도 폭 150cm라 보관 자리를 미리 재기, 바닥형 무게, 두 사람이 함께 써도 꺼지지 않는 탄탄함, 아이와 함께 자는 집.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "queen-size-mattress",
+  "date": "2026-11-15"
+ },
+ {
+  "id": "topper-pick",
+  "keyword": "토퍼 추천",
+  "keywords": [
+   "침대 토퍼 추천",
+   "매트리스 토퍼 추천"
+  ],
+  "title": "토퍼 추천을 찾기 전에 정할 세 가지",
+  "angle": "쿠션감(탄탄·폭신·메모리폼)·두께·쓰는 자리(침대 위/바닥)로 잠스쿨 토퍼 고르기: 엄마품 메모리폼 토퍼(60kg 고밀도 메모리폼, 텐셀 겉커버), 3단 접이식 침대형 7cm를 토퍼로, 떡실신 매트리스 침대형. 「토퍼 매트리스 차이」 글과 겹치지 않게 제품 고르기 중심, 타사 추천 목록 아님.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "done",
+  "slug": "topper-pick",
+  "date": "2026-11-15"
+ },
+ {
+  "id": "mattress-feel-compare",
+  "keyword": "매트리스 쿠션감 비교",
+  "keywords": [
+   "탄탄한 매트리스 폭신한 매트리스",
+   "3단 떡실신 양면 비교"
+  ],
+  "title": "매트리스 쿠션감 비교, 탄탄·폭신·양면 중 고르는 법",
+  "angle": "잠스쿨 제품 3종(3단 접이식·떡실신·양면) 비교표: 쿠션감, 두께, 사이즈, 할인가, 구매평 수. 타사명 없이.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-feel-compare",
+  "date": "2026-11-16"
+ },
+ {
+  "id": "korea-made-mattress",
+  "keyword": "국내 생산 매트리스",
+  "keywords": [
+   "국산 매트리스",
+   "국내산 매트리스"
+  ],
+  "title": "국내 생산 매트리스, 무엇을 확인하면 될까",
+  "angle": "폼부터 겉커버까지 국내 생산(상세의 Made in Korea), 상품정보 제공고시의 원산지 확인법, 시험 성적서(KATRI·SGS·한일원자력) 확인, 교환·A/S 응대. 확인된 범위만 쓰고 과장하지 않기.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "korea-made-mattress",
+  "date": "2026-11-16"
+ },
+ {
+  "id": "tri-fold-seam",
+  "keyword": "3단 접이식 매트리스 이음매",
+  "keywords": [
+   "3단 매트리스 이음새",
+   "접히는 부분"
+  ],
+  "title": "3단 접이식 매트리스 이음매, 누우면 느껴질까",
+  "angle": "세 칸 구조, 구매평 속 접히는 부분 반응, 예민하면 얇은 패드. 과장 금지.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-seam",
+  "date": "2026-11-16"
+ },
+ {
+  "id": "tri-fold-price",
+  "keyword": "3단 접이식 매트리스 가격",
+  "keywords": [
+   "3단 매트리스 가격",
+   "접이식 매트리스 가격"
+  ],
+  "title": "3단 접이식 매트리스 가격, 옵션별 할인가와 하루 비용",
+  "angle": "옵션별 정가·할인가 표(상세 이벤트 가격표 기준), 쿠폰가, 2년 보증 기준 하루 비용, 다나와 유형별 시세 범위. 타사명 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-price",
+  "date": "2026-11-17"
+ },
+ {
+  "id": "ddeoksilsin-washing",
+  "keyword": "떡실신 매트리스 세탁",
+  "keywords": [
+   "매트리스 겉커버 세탁",
+   "방수 속커버 세탁"
+  ],
+  "title": "떡실신 매트리스 세탁, 겉커버와 방수 속커버 따로",
+  "angle": "상품정보 제공고시 세탁법: 겉커버 찬물 단독, 중성세제·세탁망, 뜨거운 물 수축, 방수 속커버는 세탁 시 기능 저하 → 물티슈로 닦기, 세탁 부주의 교환·반품 불가.",
+  "category": "사용 팁",
+  "product": 30,
+  "status": "done",
+  "slug": "ddeoksilsin-washing",
+  "date": "2026-11-17"
+ },
+ {
+  "id": "folding-mattress-weight",
+  "keyword": "접는 매트리스 무게",
+  "keywords": [
+   "매트리스 무게",
+   "가벼운 매트리스"
+  ],
+  "title": "매일 접고 펴는 접는 매트리스, 무게부터 보세요",
+  "angle": "옵션별 무게 3.5~11.5kg 표, 매일 접고 펴는 경우 사이즈·두께 선택, 구매평 속 혼자 접고 펴기.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-weight",
+  "date": "2026-11-17"
+ },
+ {
+  "id": "mattress-warranty",
+  "keyword": "매트리스 보증",
+  "keywords": [
+   "폼 교체 보증",
+   "매트리스 AS"
+  ],
+  "title": "매트리스 보증, 2년 폼 교체는 어떻게 이용하나",
+  "angle": "2년 안에 폼이 꺼지면 무상 교체, 고객센터 연락처·운영 시간, 절차는 고객센터 확인 안내. 판정 기준 수치는 만들지 않음.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-warranty",
+  "date": "2026-11-18"
+ },
+ {
+  "id": "tri-fold-waterproof-cover",
+  "keyword": "3단 접이식 매트리스 방수커버",
+  "keywords": [
+   "매트리스 방수커버",
+   "방수 속커버"
+  ],
+  "title": "3단 접이식 매트리스 방수커버, 꼭 씌워야 할까",
+  "angle": "땀 약 250ml 안내(상세페이지 문구), 아이·반려동물, 이벤트 기간 방수 속커버 씌워 발송, 방수 속커버는 세탁 시 기능 저하.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-waterproof-cover",
+  "date": "2026-11-18"
+ },
+ {
+  "id": "folding-mattress-storage",
+  "keyword": "접는 매트리스 보관",
+  "keywords": [
+   "매트리스 보관",
+   "접은 크기"
+  ],
+  "title": "접는 매트리스 보관 자리, 접은 크기로 미리 재기",
+  "angle": "옵션별 접은 크기(폭×67×21/36cm), 세워 보관해 통풍, 원룸 보관 자리 재는 법.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-storage",
+  "date": "2026-11-18"
+ },
+ {
+  "id": "topper-on-bed",
+  "keyword": "토퍼 매트리스 침대 위",
+  "keywords": [
+   "침대 위 토퍼",
+   "침대 매트리스 토퍼"
+  ],
+  "title": "기존 침대 위에 토퍼 매트리스를 올릴 때",
+  "angle": "쓰던 침대 위에 올리는 엄마품 메모리폼 토퍼(60kg 고밀도 메모리폼, 텐셀 겉커버, 보관용 고리)와, 침대 위에서도 쓰는 3단 침대형 7cm·바닥형 12cm. 미끄럼 방지 바닥면, 침대 폭에 맞춘 사이즈.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "done",
+  "slug": "topper-on-bed",
+  "date": "2026-11-19"
+ },
+ {
+  "id": "folding-mattress-guest",
+  "keyword": "접는 매트리스 손님용",
+  "keywords": [
+   "손님용 매트리스",
+   "게스트 매트리스"
+  ],
+  "title": "손님용 접는 매트리스, 평소엔 접어 두기",
+  "angle": "손님용 사이즈 선택, 두 장 나란히, 접어서 보관, 구매평 속 손님용 사용.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-guest",
+  "date": "2026-11-19"
+ },
+ {
+  "id": "tri-fold-smell",
+  "keyword": "3단 접이식 매트리스 냄새",
+  "keywords": [
+   "새 매트리스 냄새",
+   "압축 매트리스 냄새"
+  ],
+  "title": "3단 접이식 매트리스 냄새, 받자마자 써도 될까",
+  "angle": "출고 전 3단계 탈취, 4단계 유해물질 제거 공정, 압축 포장 복원 2일, 환기, 섬유 탈취제 사용 시 반품 어려움.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-smell",
+  "date": "2026-11-19"
+ },
+ {
+  "id": "topper-lifespan",
+  "keyword": "토퍼 매트리스 수명",
+  "keywords": [
+   "매트리스 수명",
+   "폼 꺼짐"
+  ],
+  "title": "토퍼 매트리스 수명, 숫자 대신 확인할 근거",
+  "angle": "수명을 몇 년이라고 단정하지 않는다. 대신 반복 압축 10만 회 영구 줄음률 1% 시험, 밀도 31.30, 2년 폼 교체 보증, 관리법.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "topper-lifespan",
+  "date": "2026-11-20"
+ },
+ {
+  "id": "folding-mattress-compressed",
+  "keyword": "접는 매트리스 압축 배송",
+  "keywords": [
+   "압축 매트리스 복원",
+   "압축 포장"
+  ],
+  "title": "압축 배송된 접는 매트리스, 이렇게 풀고 기다리세요",
+  "angle": "압축 포장 상태 배송, 원래 크기 복원 약 2일, 개봉 전 사이즈 확인, 개봉 후 반품 어려울 수 있음, 14일 체험 조건.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-compressed",
+  "date": "2026-11-20"
+ },
+ {
+  "id": "tri-fold-electric-blanket",
+  "keyword": "3단 접이식 매트리스 전기장판",
+  "keywords": [
+   "전기장판 매트리스",
+   "겨울 매트리스"
+  ],
+  "title": "3단 접이식 매트리스에 전기장판 깔아도 될까",
+  "angle": "열에 강한 소재, 전기장판·돌침대·온열 제품 사용 가능, 커버 관리. 화재·안전 수치는 만들지 않음.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-electric-blanket",
+  "date": "2026-11-20"
+ },
+ {
+  "id": "living-room-mattress",
+  "keyword": "거실 매트리스",
+  "keywords": [
+   "거실용 매트리스",
+   "거실 바닥 매트리스"
+  ],
+  "title": "거실 매트리스, 낮잠과 손님 잠자리를 한 장으로",
+  "angle": "거실에서 낮잠·여름 거실 수면·손님 잠자리: 쓰고 나면 접어 벽에 세우기, 미끄럼 방지 바닥면, 겨울 전기장판과 함께, 아이·반려동물 있는 집은 방수 속커버. 「접는 매트리스 소파」 글과 겹치지 않게 거실 잠자리 중심.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "living-room-mattress",
+  "date": "2026-11-21"
+ },
+ {
+  "id": "tri-fold-disposal",
+  "keyword": "3단 접이식 매트리스 버리기",
+  "keywords": [
+   "접이식 매트리스 버리기",
+   "매트리스 폐기"
+  ],
+  "title": "3단 접이식 매트리스 버리기 전에 확인할 것",
+  "angle": "버리기 전 2년 폼 교체 보증 대상인지 확인, 커버와 폼 분리, 일반적으로 지자체 대형폐기물 신고 후 배출(수수료·방법은 지자체마다 다르니 구청 안내 확인). 수수료 숫자는 쓰지 않는다.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-disposal",
+  "date": "2026-11-21"
+ },
+ {
+  "id": "folding-mattress-kids",
+  "keyword": "접는 매트리스 아이",
+  "keywords": [
+   "아이 매트리스",
+   "가족 바닥 매트리스"
+  ],
+  "title": "아이와 같이 자는 방, 접는 매트리스로 꾸릴 때",
+  "angle": "두 장 나란히, 방수 속커버, 접어서 청소, 유해물질·라돈 시험 결과. 아이 수면 효과는 말하지 않음.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-kids",
+  "date": "2026-11-21"
+ },
+ {
+  "id": "tri-fold-car-camping",
+  "keyword": "3단 접이식 매트리스 차박",
+  "keywords": [
+   "차박 매트리스",
+   "캠핑 매트리스"
+  ],
+  "title": "3단 접이식 매트리스를 차박에 쓴다면",
+  "angle": "멀티싱글 7cm 3.5kg, 접은 크기, 차박용으로 멀티싱글 안내. 차량 실내 치수는 직접 재라고 안내.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "tri-fold-car-camping",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "folding-bed-alternative",
+  "keyword": "접이식 침대",
+  "keywords": [
+   "접이식 침대 대신",
+   "간이침대"
+  ],
+  "title": "접이식 침대 대신 3단 접이식 매트리스를 고르는 경우",
+  "angle": "접이식 침대(프레임)와 접이식 매트리스의 차이: 프레임 없이 바닥에, 보관 부피, 삐걱임 없음, 높이가 필요하면 기존 침대 위에. 높이가 낮다는 단점도 함께 써서 균형 있게.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-bed-alternative",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "folding-mattress-parents",
+  "keyword": "접는 매트리스 부모님",
+  "keywords": [
+   "부모님 매트리스",
+   "바닥 생활 매트리스"
+  ],
+  "title": "부모님 방에 접는 매트리스를 들일 때",
+  "angle": "바닥 생활에 익숙하면 바닥형 12cm, 무게와 접고 펴기, 미끄럼 방지, 전기장판 사용, 구매평 속 부모님 선물.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-parents",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "camping-mattress",
+  "keyword": "캠핑 매트리스",
+  "keywords": [
+   "캠핑용 매트리스",
+   "텐트 매트리스"
+  ],
+  "title": "캠핑 매트리스로 3단 접이식을 쓸 때",
+  "angle": "텐트·글램핑 안에서: 멀티싱글 75cm와 무게, 접은 크기와 트렁크, 보관가방, 바닥 냉기와 12cm 두께, 젖은 바닥엔 방수 속커버, 다녀와서 말리기. 차박 글과 겹치지 않게 텐트 안 사용 중심.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "camping-mattress",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "cervical-pillow",
+  "keyword": "경추 베개",
+  "keywords": [
+   "정착베개",
+   "경추 베개 높이"
+  ],
+  "title": "경추 베개, 높이 세 가지 중 고르는 법",
+  "angle": "잠스쿨 정착베개: 낮은 12cm·보통 13cm·높은 14cm(무게 1,200/1,400/1,600g), 0.7데니아 마이크로화이버 속통, 구성(겉커버·방수 속커버·더스트백). 목 질환·통증 효과는 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 43,
+  "status": "done",
+  "slug": "cervical-pillow",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "leg-pillow-height",
+  "keyword": "다리베개 높이",
+  "keywords": [
+   "다리베개",
+   "다리 쿠션"
+  ],
+  "title": "다리베개 높이, 20·26·33cm 중 무엇을 고를까",
+  "angle": "잠스쿨 다리베개 편안한 20cm·시원한 26cm·강력한 33cm(50×55cm), 겉커버·생활방수 속커버, 소파·침대에서 쓰는 장면. 부종·혈액순환 효과는 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 36,
+  "status": "done",
+  "slug": "leg-pillow-height",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "mattress-replace-timing",
+  "keyword": "매트리스 교체 시기",
+  "keywords": [
+   "매트리스 바꿀 때",
+   "매트리스 꺼짐"
+  ],
+  "title": "매트리스 교체 시기, 바꿔야 한다는 신호",
+  "angle": "꺼짐·눌린 자국, 커버 해짐, 냄새·습기로 판단(건강 효과 단정 금지). 폼 매트리스는 밀도와 반복 압축 시험(영구 줄음률 1%)이 오래 쓰는 데 영향, 잠스쿨 2년 폼 무상 교체 조건. 「토퍼 매트리스 수명」 글과 겹치지 않게 매트리스 교체 판단 중심.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-replace-timing",
+  "date": "2026-11-24"
+ },
+ {
+  "id": "cool-mat",
+  "keyword": "쿨매트",
+  "keywords": [
+   "듀라론 쿨매트",
+   "여름 매트"
+  ],
+  "title": "쿨매트, 듀라론 소재와 사이즈 고르기",
+  "angle": "잠스쿨 듀라론 쿨매트: 윗면 듀라론 100%, 밑면 폴리에스테르, 멀티싱글·슈퍼싱글·퀸, 판매가. 체온·온도 수치는 만들지 않음.",
+  "category": "제품 이야기",
+  "product": 44,
+  "status": "done",
+  "slug": "cool-mat",
+  "date": "2026-11-24"
+ },
+ {
+  "id": "bead-pillow",
+  "keyword": "비즈 베개",
+  "keywords": [
+   "거북목 경추 베개",
+   "높이 조절 베개"
+  ],
+  "title": "비즈 베개, 양을 덜어 높이를 맞추는 법",
+  "angle": "잠스쿨 거북목 경추 베개: 순면 100% 겉커버, 메쉬커버 속통, 비즈 충전제 양 조절로 높이 조절. 거북목 개선 효과는 쓰지 않음.",
+  "category": "사용 팁",
+  "product": 37,
+  "status": "done",
+  "slug": "bead-pillow",
+  "date": "2026-11-24"
+ },
+ {
+  "id": "back-cushion",
+  "keyword": "등받이 쿠션",
+  "keywords": [
+   "삼각 등받이쿠션",
+   "침대 등받이"
+  ],
+  "title": "등받이 쿠션, 소파와 침대에서 기대어 쉬기",
+  "angle": "잠스쿨 삼각 등받이쿠션: 소파·침대에서 기대어 쉬는 용도, 색상 여러 가지(상품 이미지), 폭신한 쿠션감이 필요하면 다리베개로도 쓰는 안내(상세 문구). 허리 효과는 쓰지 않음.",
+  "category": "생활 공간",
+  "product": 38,
+  "status": "done",
+  "slug": "back-cushion",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "cervical-pillow-washing",
+  "keyword": "경추 베개 세탁",
+  "keywords": [
+   "베개 세탁",
+   "마이크로화이버 베개 세탁"
+  ],
+  "title": "경추 베개 세탁, 건조기 없이 말리는 법",
+  "angle": "정착베개 제공고시: 미지근한 물·중성세제 단독, 건조기 금지, 그늘 실내 건조, 구성품(방수 속커버·더스트백).",
+  "category": "사용 팁",
+  "product": 43,
+  "status": "done",
+  "slug": "cervical-pillow-washing",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "leg-pillow-washing",
+  "keyword": "다리베개 세탁",
+  "keywords": [
+   "쿠션 커버 세탁",
+   "폼 쿠션 세탁"
+  ],
+  "title": "다리베개 세탁, 커버만 빼서 울 코스로",
+  "angle": "다리베개 제공고시: 30도 이하 단독 손세탁·울 코스, 지퍼 닫고 세탁망, 삶기·표백 금지, 그늘 건조, 생활방수 속커버·폼은 물세탁 금지.",
+  "category": "사용 팁",
+  "product": 36,
+  "status": "done",
+  "slug": "leg-pillow-washing",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "cool-mat-washing",
+  "keyword": "쿨매트 세탁",
+  "keywords": [
+   "쿨매트 건조기",
+   "듀라론 세탁"
+  ],
+  "title": "쿨매트 세탁, 건조기 대신 자연 건조",
+  "angle": "쿨매트 제공고시: 세탁망·중성세제·울 코스, 30℃ 이하 찬물 손세탁, 표백제 금지, 건조기 수축, 세탁 부주의 교환·반품 불가.",
+  "category": "사용 팁",
+  "product": 44,
+  "status": "done",
+  "slug": "cool-mat-washing",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "mattress-return-policy",
+  "keyword": "매트리스 반품 조건",
+  "keywords": [
+   "매트리스 무료체험",
+   "매트리스 교환"
+  ],
+  "title": "매트리스 반품 조건, 공식몰에서 사기 전에",
+  "angle": "14일 무료체험(기간 한정), 반품·교환 배송비(매트리스 왕복 36,000원 등), 7일 이내 접수, 압축 포장 개봉 주의, 제품 하자 무료, 환불 기간.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-return-policy",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "gray-or-ivory",
+  "keyword": "그레이 아이보리 매트리스",
+  "keywords": [
+   "매트리스 색상",
+   "매트리스 컬러"
+  ],
+  "title": "그레이와 아이보리, 매트리스 색상 고르기",
+  "angle": "색상별 가격 같음, 방 분위기, 관리 측면(일반론 짧게), 아이보리 사진은 상품 이미지 기준.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "gray-or-ivory",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "multi-single-mattress",
+  "keyword": "멀티싱글 매트리스",
+  "keywords": [
+   "75cm 매트리스",
+   "작은 매트리스"
+  ],
+  "title": "멀티싱글 매트리스, 75cm 폭이 맞는 경우",
+  "angle": "3단 접이식 멀티싱글 75×200cm: 체구 작은 분·아이·차박·캠핑·간이침대. 7cm 3.5kg 139,000원, 12cm 5.5kg 179,000원(2026년 10월 상세페이지 할인가 기준). 싱글(100cm)은 3단에 없음을 분명히.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "multi-single-mattress",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "mattress-firmness-newton",
+  "keyword": "매트리스 경도",
+  "keywords": [
+   "매트리스 단단함 수치",
+   "경도 N"
+  ],
+  "title": "매트리스 경도, 129.3 N 숫자 읽는 법",
+  "angle": "KATRI 성적서 경도 129.3 N(KS M 6672:2016)을 단단함의 근거로 읽는 법. 다른 제품 수치는 만들지 않음. 「탄탄한·하드 매트리스」 글과 겹치지 않게 수치 읽기 중심.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-firmness-newton",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "mattress-test-report",
+  "keyword": "매트리스 시험성적서",
+  "keywords": [
+   "시험성적서 보는 법",
+   "KATRI 시험"
+  ],
+  "title": "매트리스 시험성적서, 기관·방법·결과 보는 순서",
+  "angle": "성적서에서 시험기관(KATRI·SGS·한일원자력), 시험 방법(KS M 6672), 결과 칸을 읽는 순서. 개별 시험 글로 내부 링크. 효능 표현 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-test-report",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "multilayer-mattress-patent",
+  "keyword": "다층구조 매트리스",
+  "keywords": [
+   "매트리스 특허",
+   "잠스쿨 특허"
+  ],
+  "title": "다층구조 매트리스, 특허 번호로 확인하는 법",
+  "angle": "특허 제10-2378668호 다층구조의 침대 매트리스(출원 2019. 06. 25, 등록 2022. 03. 22). 특허청 조회로 확인하는 법만, 특허 내용 해석·효과는 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "multilayer-mattress-patent",
+  "date": "2026-11-28"
+ },
+ {
+  "id": "mattress-formaldehyde",
+  "keyword": "매트리스 폼알데하이드",
+  "keywords": [
+   "폼알데하이드 검사",
+   "매트리스 유해물질 검출"
+  ],
+  "title": "매트리스 폼알데하이드, 검출 안 됨 결과 읽기",
+  "angle": "KATRI 한국의류시험연구원 폼알데하이드 검출 안 됨, 아릴아민·알레르기성 염료 통과(5mg 미만). 「유해물질 시험」 글과 겹치지 않게 폼알데하이드 항목 중심.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-formaldehyde",
+  "date": "2026-11-28"
+ },
+ {
+  "id": "mattress-delivery",
+  "keyword": "매트리스 배송 기간",
+  "keywords": [
+   "매트리스 당일 출고",
+   "매트리스 배송"
+  ],
+  "title": "매트리스 배송 기간, 결제 시각과 출고 기준",
+  "angle": "오후 1시 이전 결제 확인 시 당일 출고(주말·공휴일 제외), 평균 1~3일, 로젠택배·대신택배, (기간 한정) 무료 배송, 압축 포장 복원 약 2일.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-delivery",
+  "date": "2026-11-28"
+ },
+ {
+  "id": "wfh-mattress",
+  "keyword": "재택근무 매트리스",
+  "keywords": [
+   "홈오피스 매트리스",
+   "작업실 매트리스"
+  ],
+  "title": "재택근무 매트리스, 낮에는 접고 밤에는 펴기",
+  "angle": "활용: 재택근무, 접어서 보관·소파 등받이·펼치면 침대. 접은 크기 67cm 깊이, 무게표. 생산성 효과 단정 금지.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "wfh-mattress",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "moving-mattress",
+  "keyword": "이사용 매트리스",
+  "keywords": [
+   "잦은 이사 매트리스",
+   "이사 매트리스"
+  ],
+  "title": "이사용 매트리스, 잦은 이사에 맞는 조건",
+  "angle": "잦은 이사·지방 발령: 접은 크기, 무게(3.5~11.5kg), 압축 배송. love***** 구매평(허리 문장 빼고) 인용 가능 부분만.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "moving-mattress",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "single-mattress-100",
+  "keyword": "싱글 매트리스",
+  "keywords": [
+   "싱글 사이즈 매트리스",
+   "100cm 매트리스"
+  ],
+  "title": "싱글 매트리스, 100cm 폭을 찾을 때",
+  "angle": "떡실신 매트리스(상품 30) 제공고시: 싱글 침대용 100×200×8, 바닥용 100×200×12. 3단 접이식에는 싱글이 없고 멀티싱글 75·슈퍼싱글 110임을 비교표로.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "single-mattress-100",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "mattress-strap-belt",
+  "keyword": "매트리스 고정 벨트",
+  "keywords": [
+   "양면 매트리스 벨트",
+   "매트리스 밀림"
+  ],
+  "title": "매트리스 고정 벨트, 양면 매트리스 쓸 때",
+  "angle": "폭신탄탄 양면 매트리스(상품 39): 고정 벨트 증정, 미끌림 방지 기능, 8cm, 109,000원. 「미끄럼 방지 매트리스」 글과 겹치지 않게 양면 제품 사용법 중심.",
+  "category": "사용 팁",
+  "product": 39,
+  "status": "done",
+  "slug": "mattress-strap-belt",
+  "date": "2026-11-30"
+ },
+ {
+  "id": "tencel-topper",
+  "keyword": "텐셀 토퍼",
+  "keywords": [
+   "텐셀 커버",
+   "메모리폼 토퍼 커버"
+  ],
+  "title": "텐셀 토퍼, 겉커버 소재로 고르기",
+  "angle": "엄마품 메모리폼 토퍼(상품 40): 천연 텐셀 겉커버, 60kg 고밀도 메모리폼, 보관용 고리. 텐셀 일반 설명은 짧게, 수치 만들지 않음.",
+  "category": "제품 이야기",
+  "product": 40,
+  "status": "done",
+  "slug": "tencel-topper",
+  "date": "2026-11-30"
+ },
+ {
+  "id": "firm-topper",
+  "keyword": "탄탄한 토퍼",
+  "keywords": [
+   "단단한 토퍼",
+   "토퍼 추천 탄탄한"
+  ],
+  "title": "탄탄한 토퍼, 바닥형 12cm를 토퍼처럼 쓰기",
+  "angle": "3단 12cm를 토퍼로 쓰는 구매평(soka****) 인용, 탄탄한 쪽과 폭신한 쪽(메모리폼 토퍼) 비교. 「탄탄한 매트리스」 글과 각도 다르게 토퍼 용도 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "firm-topper",
+  "date": "2026-11-30"
+ },
+ {
+  "id": "stone-bed-topper",
+  "keyword": "돌침대 토퍼",
+  "keywords": [
+   "돌침대 매트리스",
+   "온열 침대 토퍼"
+  ],
+  "title": "돌침대 토퍼, 열에 강한 소재인지 확인",
+  "angle": "열에 강한 소재 — 전기장판·돌침대·온열 제품과 함께 사용 가능(사실 목록). 온도 수치 만들지 않음. 「전기장판」 글과 겹치지 않게 돌침대 위 사용 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "stone-bed-topper",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "soft-floor-mattress",
+  "keyword": "폭신한 바닥 매트리스",
+  "keywords": [
+   "떡실신 바닥용",
+   "폭신한 매트리스 12cm"
+  ],
+  "title": "폭신한 바닥 매트리스, 떡실신 바닥용 12cm",
+  "angle": "떡실신 매트리스(상품 30) 바닥용 12cm 사이즈표, 스트랩 부착, 64,000원, 세탁 주의. 「떡실신 매트리스」 글과 겹치지 않게 바닥용 옵션 중심.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "soft-floor-mattress",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "two-mattress-together",
+  "keyword": "매트리스 두 개 붙이기",
+  "keywords": [
+   "슈퍼싱글 두 개",
+   "매트리스 나란히"
+  ],
+  "title": "매트리스 두 개 붙이기, 폭 조합 계산",
+  "angle": "폭 조합: 슈퍼싱글 110+멀티싱글 75 등 합계 cm 계산(사실 폭만), wmk0*** 구매평 \"두개 깔고 자니 좋네요\" 인용. 미끄럼 방지 코팅.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "two-mattress-together",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "anti-slip-topper",
+  "keyword": "미끄럼 방지 토퍼",
+  "keywords": [
+   "토퍼 밀림",
+   "침대 위 토퍼 미끄럼"
+  ],
+  "title": "미끄럼 방지 토퍼, 침대 위에서 밀리지 않게",
+  "angle": "3단 12cm를 침대 위 토퍼로 쓸 때 바닥면 미끄럼 방지 코팅. 「미끄럼 방지 매트리스」 글과 겹치지 않게 침대 위 토퍼 용도 중심. 짧은 구매평 '바닥에 미끄럼방지는 좋은데 같은 색상 그레이로 됐으면 좋았을듯요' 원문 인용 가능.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "anti-slip-topper",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "hygiene-mattress",
+  "keyword": "위생 매트리스",
+  "keywords": [
+   "매트리스 위생 관리",
+   "깨끗한 매트리스"
+  ],
+  "title": "위생 매트리스, 출고 전 공정과 커버 세탁으로 보기",
+  "angle": "출고 전 기본 탈취→자연 건조→자외선 살균 소독 3단계, 4단계 유해물질 제거 공정, 지퍼 3개 커버 분리 세탁, 방수 속커버 권장. 세균 수치·효능 단정 금지.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "hygiene-mattress",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "mattress-sweat",
+  "keyword": "매트리스 땀",
+  "keywords": [
+   "매트리스 땀 얼룩",
+   "자는 동안 땀"
+  ],
+  "title": "매트리스 땀, 방수 속커버를 씌우는 이유",
+  "angle": "상세페이지 안내 문구 '성인은 자는 동안 땀을 약 250ml'(브랜드 안내로 표기), 방수 속커버 권장·이벤트 기간 씌워 발송, 겉커버 세탁법. 「방수커버」 글과 겹치지 않게 땀·얼룩 관리 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-sweat",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "mattress-deodorizer",
+  "keyword": "매트리스 탈취제",
+  "keywords": [
+   "매트리스 페브리즈",
+   "매트리스 냄새 제거"
+  ],
+  "title": "매트리스 탈취제, 뿌리기 전에 확인할 반품 조건",
+  "angle": "섬유 탈취제(페브리즈 등) 사용 시 반품 어려움, 출고 전 3단계 탈취, 압축 개봉 후 환기·복원 약 2일. 「3단 접이식 매트리스 냄새」 글과 겹치지 않게 탈취제 사용 전 확인 중심. 제품명은 사실 목록 표기 그대로만.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-deodorizer",
+  "date": "2026-12-03"
+ },
+ {
+  "id": "cover-dryer",
+  "keyword": "매트리스 커버 건조기",
+  "keywords": [
+   "매트리스 커버 수축",
+   "커버 건조"
+  ],
+  "title": "매트리스 커버 건조기, 넣으면 안 되는 이유",
+  "angle": "뜨거운 물·건조기는 수축 원인, 찬물 단독 세탁·중성세제·세탁망, 지퍼 3개로 세 칸 분리. 떡실신·쿨매트 제공고시 세탁 주의도 표로 비교. 「커버 분리 세탁」 글과 겹치지 않게 건조 단계 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "cover-dryer",
+  "date": "2026-12-03"
+ },
+ {
+  "id": "folding-mattress-noise",
+  "keyword": "접이식 매트리스 소리",
+  "keywords": [
+   "매트리스 서걱 소리",
+   "매트리스 소음"
+  ],
+  "title": "접이식 매트리스 소리, 구매평에 나온 서걱거림",
+  "angle": "hsk2*** 구매평 '밟으면 서걱거리는 소리가 처음엔 다소 거슬렸는데 적응되니 괜찮고' 원문 인용(허리 문장 제외), 원인 추정 금지, 단점형으로 솔직하게. 반품 조건 안내.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "folding-mattress-noise",
+  "date": "2026-12-03"
+ },
+ {
+  "id": "quilted-cover",
+  "keyword": "매트리스 누빔 커버",
+  "keywords": [
+   "에어론 솜 커버",
+   "매트리스 실밥"
+  ],
+  "title": "매트리스 누빔 커버, 에어론 솜과 실밥 관리",
+  "angle": "에어론 솜을 넣은 누빔 커버, 지퍼 3개. 짧은 구매평 '다이아몬드 모양의 실밥이 악세사리 등에 걸리거나 해서 잘 튿어 집니다…' 원문 그대로 인용(아쉬운 점). 겉커버 열 압착 변경 시점은 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "quilted-cover",
+  "date": "2026-12-04"
+ },
+ {
+  "id": "floor-7cm",
+  "keyword": "7cm 매트리스 바닥",
+  "keywords": [
+   "7cm 바닥 매트리스",
+   "얇은 매트리스 바닥"
+  ],
+  "title": "7cm 매트리스 바닥에 깔아도 될까",
+  "angle": "공식 안내는 침대형 7cm=침대 프레임 위, 바닥형 12cm=바닥. hsk2*** 구매평 '바닥에서 사용하기에 두께7cm도 저는 충분해요' 인용하되 개인 후기임을 밝힘. 접은 높이 21cm vs 36cm, 무게 비교. 「두께」 글과 각도 다르게 바닥 7cm 질문 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-7cm",
+  "date": "2026-12-04"
+ },
+ {
+  "id": "firm-mattress-reviews",
+  "keyword": "단단한 매트리스 후기",
+  "keywords": [
+   "탄탄한 매트리스 후기",
+   "딱딱한 매트리스 후기"
+  ],
+  "title": "단단한 매트리스 후기, 구매평 속 쿠션감 표현",
+  "angle": "0324*****('완전 단단한 제품은 아니지만 적당하게 단단해서'), 짧은 구매평('생각보다딱딱하지않고 적당히푹신합니다', '충분히 단단해서…', '이 단단함은 침대매트리스 저리가라내요') 원문 인용. 허리 문장 제외. 경도 129.3 N 연결.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "firm-mattress-reviews",
+  "date": "2026-12-04"
+ },
+ {
+  "id": "mattress-sagging",
+  "keyword": "매트리스 꺼짐",
+  "keywords": [
+   "매트리스 주저앉음",
+   "폼 꺼짐"
+  ],
+  "title": "매트리스 꺼짐, 영구 줄음률 1%를 읽는 법",
+  "angle": "10만 회 반복 압축 영구 줄음률 1%(KS M 6672:2016), 2년 폼 무상 교체, 짧은 구매평 '약 4년 정도 된거 같은데, 아직도 매트리스 쿠션감이 그대로' 인용. 반대 후기 '엉덩이 쪽이 꺼지지 않을까 우려' 함께. 「교체 시기」·「보증」 글과 겹치지 않게 수치 읽기 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-sagging",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "triangle-cushion-leg",
+  "keyword": "삼각쿠션 다리베개",
+  "keywords": [
+   "등쿠션 다리베개",
+   "폭신한 다리베개"
+  ],
+  "title": "삼각쿠션 다리베개로 쓰기, 폭신한 쪽을 원할 때",
+  "angle": "상품 36 상세 문구: 탄탄함 대신 폭신한 쿠션감을 찾으면 삼각 등쿠션을 다리베개로 쓰는 것도 권한다. 다리베개 높이 20·26·33cm, 삼각 등받이쿠션 29,900원. 효능 표현 금지.",
+  "category": "사용 팁",
+  "product": 38,
+  "status": "done",
+  "slug": "triangle-cushion-leg",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "topper-storage",
+  "keyword": "토퍼 보관",
+  "keywords": [
+   "토퍼 보관 방법",
+   "메모리폼 토퍼 보관"
+  ],
+  "title": "토퍼 보관, 고리와 스트랩으로 자리 줄이기",
+  "angle": "엄마품 메모리폼 토퍼 보관용 고리, 떡실신 보관 스트랩, 3단 접은 크기 67cm. 「접는 매트리스 보관」 글과 겹치지 않게 토퍼·폭신한 매트리스 보관 중심. 토퍼 접은 크기 수치 만들지 않음.",
+  "category": "사용 팁",
+  "product": 40,
+  "status": "done",
+  "slug": "topper-storage",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "bed-type-mattress",
+  "keyword": "침대형 매트리스",
+  "keywords": [
+   "침대 프레임 매트리스",
+   "7cm 침대 매트리스"
+  ],
+  "title": "침대형 매트리스 7cm, 프레임 위에 올릴 때",
+  "angle": "3단 침대형 7cm 옵션 세 가지(펼친·접은 크기, 무게, 할인가 2026년 10월 기준), 떡실신 침대용 8cm 비교. 「토퍼 매트리스 침대 위」 글과 겹치지 않게 프레임용 옵션 고르기 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "bed-type-mattress",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "pillow-waterproof",
+  "keyword": "베개 방수커버",
+  "keywords": [
+   "베개 방수 속커버",
+   "베개 커버 세탁"
+  ],
+  "title": "베개 방수커버, 정착베개 구성으로 보는 관리법",
+  "angle": "정착베개 제공고시: 속통+겉커버+방수 속커버(PU)+더스트백, 미지근한 물 중성세제 단독 세탁, 건조기 금지, 그늘 실내 건조. 「경추 베개 세탁」 글과 겹치지 않게 방수커버 역할 중심. 목디스크 등 효능 표현 금지(상품 정식명 그대로만).",
+  "category": "사용 팁",
+  "product": 43,
+  "status": "done",
+  "slug": "pillow-waterproof",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "two-person-folding",
+  "keyword": "2인용 접이식 매트리스",
+  "keywords": [
+   "퀸 접이식 매트리스",
+   "부부 접이식 매트리스"
+  ],
+  "title": "2인용 접이식 매트리스, 퀸 150cm와 두 장 깔기",
+  "angle": "퀸 150cm=2인, 7cm 6.5kg·12cm 11.5kg, 짧은 구매평 '충분히 단단해서 옆에서 누가 뒤척거려도 많이 흔들리지 않아서 좋아요' 인용. 「퀸 사이즈」·「두 개 붙이기」 글과 겹치지 않게 2인 사용 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "two-person-folding",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "floor-topper",
+  "keyword": "바닥 토퍼",
+  "keywords": [
+   "바닥에 까는 토퍼",
+   "토퍼 바닥 사용"
+  ],
+  "title": "바닥 토퍼, 바닥에 바로 깔 때 두께 기준",
+  "angle": "토퍼를 바닥에 바로 깔려는 질문에 답. 공식 안내 바닥형 12cm=바닥에 바로, 떡실신 바닥용 12cm(제공고시), 바닥면 미끄럼 방지 코팅. 「탄탄한 토퍼」(12cm를 침대 위 토퍼로) 글과 반대 방향인 바닥 사용 중심. 엄마품 토퍼 바닥 사용 여부는 사실 목록에 없으므로 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-topper",
+  "date": "2026-12-07"
+ },
+ {
+  "id": "mattress-length",
+  "keyword": "매트리스 길이",
+  "keywords": [
+   "키 큰 사람 매트리스",
+   "200cm 매트리스"
+  ],
+  "title": "매트리스 길이, 모든 옵션 200cm로 같습니다",
+  "angle": "3단 접이식 전 옵션 길이 200cm, 폭만 75·110·150cm. 떡실신 제공고시도 길이 200. 접으면 깊이 67cm로 줄어듦. 키 수치 권장은 사실 목록에 없으므로 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-length",
+  "date": "2026-12-07"
+ },
+ {
+  "id": "ttok-thickness",
+  "keyword": "떡실신 매트리스 두께",
+  "keywords": [
+   "떡실신 8cm",
+   "떡실신 12cm"
+  ],
+  "title": "떡실신 매트리스 두께, 침대용 8cm와 바닥용 12cm",
+  "angle": "제공고시 치수: 침대용 8cm(멀티싱글·싱글·슈퍼싱글·퀸), 바닥용 12cm. 할인가 64,000원은 대표가로만 쓰고 옵션별 가격은 쓰지 않음. 「폭신한 바닥 매트리스」 글과 겹치지 않게 8cm/12cm 선택 기준 중심.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "ttok-thickness",
+  "date": "2026-12-07"
+ },
+ {
+  "id": "ttok-storage",
+  "keyword": "떡실신 매트리스 보관",
+  "keywords": [
+   "매트리스 스트랩",
+   "말아서 보관"
+  ],
+  "title": "떡실신 매트리스 보관, 스트랩으로 묶어 두기",
+  "angle": "특징 '편리한 보관을 위한 스트랩 부착', 미끌림 방지 기능, 커버 세탁 주의(찬물 단독, 방수 속커버는 물티슈로 닦기). 3단 접이식 보관 글과 다른 제품 중심. 말아서 보관 가능 여부는 사실 목록에 없으면 '스트랩 부착'까지만 씀.",
+  "category": "사용 팁",
+  "product": 30,
+  "status": "done",
+  "slug": "ttok-storage",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "mattress-warmth",
+  "keyword": "매트리스 보온성",
+  "keywords": [
+   "따뜻한 매트리스",
+   "겨울 바닥 매트리스"
+  ],
+  "title": "매트리스 보온성, 구매평에 적힌 장단점",
+  "angle": "soka**** 구매평 '보온성이 좋습니다 … 여름에 사용하기에는 단점이 될 수 있어도 봄, 가을, 겨울에는 좋을 듯 합니다' 원문 인용. 열에 강한 소재라 전기장판·온열 제품과 함께 사용 가능. 「전기장판」 글과 겹치지 않게 보온 후기 중심. 온도 수치 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-warmth",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "floor-cleaning",
+  "keyword": "바닥 매트리스 청소",
+  "keywords": [
+   "매트리스 밑 청소",
+   "매트리스 접어서 청소"
+  ],
+  "title": "바닥 매트리스 청소, 접어서 바닥까지 닦기",
+  "angle": "0324***** 구매평 '청소 할 때 접어서 어디 올려놓고 청소기를 밀 수 있어 좋은 것 같습니다' 원문 인용. 접은 크기·무게 표, 커버 세탁법, 섬유 탈취제 사용 시 반품 어려움. 「위생 매트리스」 글과 겹치지 않게 방 청소 동선 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-cleaning",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "repurchase-reviews",
+  "keyword": "매트리스 재구매 후기",
+  "keywords": [
+   "매트리스 재구매",
+   "매트리스 선물 후기"
+  ],
+  "title": "매트리스 재구매 후기, 다시 산 이유 네 가지",
+  "angle": "soka****('3달 전에 구입하고 좋아서 다시 1개 더 재구입'), 짧은 구매평 '재구매))좋아서 부모님께 선물했어요. 아주 좋습니다.', '아들이 슈퍼싱글 쓰고 있는데 좋아서 안방용 퀸사이즈를 주문했어요' 원문 인용. 구매평 6,832건·평점 4.87 기준일 표기. 허리 문장 제외.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "repurchase-reviews",
+  "date": "2026-12-09"
+ },
+ {
+  "id": "side-sleeper",
+  "keyword": "옆으로 자는 매트리스",
+  "keywords": [
+   "옆으로 누워 자는 매트리스",
+   "옆잠 매트리스"
+  ],
+  "title": "옆으로 자는 매트리스, 구매평에서 본 쿠션감",
+  "angle": "osy6*** 구매평 중 '너무 푹 꺼지지도 않고 딱 적당한 쿠션감이라 옆으로 누워도 편했고 뒤척여도 불편함이 없었습니다' 부분만, love***** '옆으로 누워도 몸이 한쪽으로 쏠리지 않아 자세가 굉장히 안정적입니다' 부분만 인용. 허리·어깨 통증 문장은 인용하지 않음. 경도 129.3 N 연결, 효능 표현 금지.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "side-sleeper",
+  "date": "2026-12-09"
+ },
+ {
+  "id": "foam-mattress-price",
+  "keyword": "폼 매트리스 가격",
+  "keywords": [
+   "폼 매트리스 시세",
+   "매트리스 종류별 가격"
+  ],
+  "title": "폼 매트리스 가격, 두께와 종류별 시세 비교",
+  "angle": "2026년 10월 19일 가격비교 사이트 조회 시세(얇은 폼·두꺼운 폼·스프링 내장·천연라텍스 범위) 표. 사이트 이름과 경쟁사 상품명은 쓰지 않음. 잠스쿨 바닥형 12cm 슈퍼싱글 239,000원은 폼 중 높은 가격대라고 사실대로. '가성비 최고' 단정 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "foam-mattress-price",
+  "date": "2026-12-09"
+ },
+ {
+  "id": "dorm-mattress",
+  "keyword": "기숙사 매트리스",
+  "keywords": [
+   "기숙사 토퍼",
+   "기숙사 접이식 매트리스"
+  ],
+  "title": "기숙사 매트리스, 접어서 들고 가는 크기",
+  "angle": "멀티싱글 75cm·슈퍼싱글 110cm, 접은 크기와 무게 표, 압축 포장 배송·복원 약 2일, 침대 프레임 위면 침대형 7cm. 기숙사 침대 규격 수치는 사실 목록에 없으므로 쓰지 않고 '실측 후 고르기'로 안내.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "dorm-mattress",
+  "date": "2026-12-10"
+ },
+ {
+  "id": "how-to-fold",
+  "keyword": "매트리스 접는 법",
+  "keywords": [
+   "3단 매트리스 접기",
+   "매트리스 펴는 법"
+  ],
+  "title": "매트리스 접는 법, 3단으로 접고 세워 두기",
+  "angle": "3단 접기 순서, 접은 크기(67cm × 21/36cm)와 무게, 접어서 세워 통풍(hsk2*** 구매평 습기 문장 인용), 두 장 겹쳐 앉고 한 장 세우면 소파 등받이. 「보관」·「소파」 글과 겹치지 않게 매일 접고 펴는 동작 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "how-to-fold",
+  "date": "2026-12-10"
+ },
+ {
+  "id": "value-queen",
+  "keyword": "가성비 퀸 매트리스",
+  "keywords": [
+   "퀸 매트리스 가격",
+   "퀸 접이식 매트리스 가격"
+  ],
+  "title": "가성비 퀸 매트리스, 할인가와 무게로 비교",
+  "angle": "메인 키워드 표 조합(가성비+퀸+매트리스). 퀸 7cm 239,000원·12cm 269,000원(2026년 10월 상세페이지 할인가 기준), 무게 6.5kg·11.5kg, 퀸=2인 또는 성인 1인 넓게. '가성비 최고' 단정 금지. 「퀸 사이즈」·「2인용」 글과 겹치지 않게 가격 비교 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "value-queen",
+  "date": "2026-12-10"
+ },
+ {
+  "id": "mattress-event",
+  "keyword": "매트리스 이벤트 혜택",
+  "keywords": [
+   "매트리스 무료 배송",
+   "방수 속커버 증정"
+  ],
+  "title": "매트리스 이벤트 혜택, 기간 한정 조건 정리",
+  "angle": "기간 한정 무료 배송, 14일 무료체험(반품 왕복 배송비 고객 부담), 이벤트 기간 방수 속커버 씌워 발송, 2026년 10월 상세페이지 할인가. 모두 '기간 한정'과 기준 날짜 표기. 종료일은 사실 목록에 없으므로 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-event",
+  "date": "2026-12-11"
+ },
+ {
+  "id": "bed-frame-7cm-fit",
+  "keyword": "슈퍼싱글 침대 매트리스",
+  "keywords": [
+   "슈퍼싱글 프레임 매트리스",
+   "침대 위 접이식 매트리스"
+  ],
+  "title": "슈퍼싱글 침대 매트리스, 프레임 위 7cm 고르기",
+  "angle": "메인 키워드 표 조합(슈퍼싱글+침대+매트리스). 침대형 7cm 슈퍼싱글 110×200×7cm, 5kg, 할인가 209,000원(2026년 10월 기준). 프레임 내부 치수 실측 권장. 「침대형 매트리스」 todo와 겹치지 않게 슈퍼싱글 프레임에 한정.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "bed-frame-7cm-fit",
+  "date": "2026-12-11"
+ },
+ {
+  "id": "super-single-floor",
+  "keyword": "슈퍼싱글 바닥 매트리스",
+  "keywords": [
+   "슈퍼싱글 12cm",
+   "바닥용 슈퍼싱글"
+  ],
+  "title": "슈퍼싱글 바닥 매트리스, 12cm 성인 1인 기준",
+  "angle": "메인 키워드 표 조합(슈퍼싱글+바닥+매트리스). 바닥형 12cm 슈퍼싱글 110×200×12cm, 접은 110×67×36cm, 8kg, 할인가 239,000원(정가 369,000원, 2026년 10월 상세페이지 기준). 성인 1인 바닥형 슈퍼싱글 권장, 고객 70% 이상 바닥형. 「슈퍼싱글 매트리스」 글과 겹치지 않게 바닥 사용에 한정.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "super-single-floor",
+  "date": "2026-12-11"
+ },
+ {
+  "id": "ss-vs-queen",
+  "keyword": "슈퍼싱글 퀸 차이",
+  "keywords": [
+   "슈퍼싱글 퀸 비교",
+   "퀸 슈퍼싱글 고르기"
+  ],
+  "title": "슈퍼싱글 퀸 차이, 폭 40cm와 무게로 비교",
+  "angle": "110cm와 150cm 폭, 7cm·12cm 무게(5/8kg vs 6.5/11.5kg), 할인가, 접은 폭. 짧은 구매평 \"아들이 슈퍼싱글 쓰고 있는데…퀸사이즈를 주문했어요\" 인용. 「사이즈」「퀸 사이즈」 글과 겹치지 않게 두 사이즈 양자택일 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "ss-vs-queen",
+  "date": "2026-12-12"
+ },
+ {
+  "id": "mattress-mold",
+  "keyword": "매트리스 곰팡이",
+  "keywords": [
+   "매트리스 습기",
+   "바닥 매트리스 눅눅함"
+  ],
+  "title": "매트리스 곰팡이, 습기 막는 접어 세우기",
+  "angle": "바닥 습기 관리 동작: 접어서 세워 통풍(hsk2*** 구매평 습기 문장 인용), 겉커버 찬물 단독 세탁·건조기 금지, 방수 속커버 권장(땀 약 250ml 상세페이지 안내). 곰팡이 제거·살균 효과 주장 금지. 「바닥 매트리스 단점」과 겹치지 않게 관리 동작 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-mold",
+  "date": "2026-12-12"
+ },
+ {
+  "id": "topper-price",
+  "keyword": "토퍼 가격",
+  "keywords": [
+   "메모리폼 토퍼 가격",
+   "토퍼 매트리스 가격"
+  ],
+  "title": "토퍼 가격, 메모리폼과 접이식 할인가 비교",
+  "angle": "엄마품 메모리폼 토퍼 할인가 209,000원(정가 297,000원), 떡실신 64,000원·양면 109,000원은 대표 할인가, 3단 침대형 7cm 139,000~239,000원(2026년 10월 기준). 가격 기준 날짜 표기, 토퍼 사이즈별 가격은 사실 목록에 없으므로 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "done",
+  "slug": "topper-price",
+  "date": "2026-12-12"
+ },
+ {
+  "id": "ttok-size",
+  "keyword": "떡실신 매트리스 사이즈",
+  "keywords": [
+   "떡실신 싱글",
+   "떡실신 퀸"
+  ],
+  "title": "떡실신 매트리스 사이즈, 침대용·바닥용 8가지",
+  "angle": "상품 30 제공고시 치수 8가지(멀티싱글·싱글 100cm·슈퍼싱글·퀸 × 침대용 8cm·바닥용 12cm), 겉커버 차콜·네이비·아이보리, 폼 블랙. 가격은 대표 할인가 64,000원만. 「떡실신 두께」 글과 겹치지 않게 폭 중심.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "ttok-size",
+  "date": "2026-12-13"
+ },
+ {
+  "id": "mattress-durability",
+  "keyword": "매트리스 내구성",
+  "keywords": [
+   "매트리스 내구성 시험",
+   "영구 줄음률"
+  ],
+  "title": "매트리스 내구성, 10만 회 압축 시험 읽기",
+  "angle": "KS M 6672:2016 반복 압축 100,000회, 영구 줄음률 1%, 경도 129.3N, 2년 안 폼 꺼짐 시 폼 무상 교체, 짧은 구매평 \"약 4년 정도…쿠션감이 그대로\" 인용. 「매트리스 꺼짐」「시험성적서」 글과 겹치지 않게 영구 줄음률 뜻 중심.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-durability",
+  "date": "2026-12-14"
+ },
+ {
+  "id": "mattress-rating",
+  "keyword": "매트리스 평점",
+  "keywords": [
+   "매트리스 구매평",
+   "매트리스 리뷰 수"
+  ],
+  "title": "매트리스 평점, 구매평 수와 함께 보는 법",
+  "angle": "제품별 구매평 수·평점(2026년 11월 16일 기준), 평점과 구매평 수·옵션·단점 후기(실밥, 색상)를 함께 보는 법. 단정·최상급 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-rating",
+  "date": "2026-12-14"
+ },
+ {
+  "id": "floor-type-on-bed",
+  "keyword": "바닥형 매트리스 침대 위",
+  "keywords": [
+   "12cm 매트리스 침대 위",
+   "침대 위 바닥형"
+  ],
+  "title": "바닥형 매트리스, 침대 위에 올려도 될까",
+  "angle": "바닥형 12cm는 침대 위에서도 사용 가능(사실 목록), 침대형 7cm는 프레임 위 기본. 무게·접은 높이 차이, 짧은 구매평 12cm 인용. 「침대형 매트리스」 글과 겹치지 않게 12cm를 침대에 올리는 경우만.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-type-on-bed",
+  "date": "2026-12-14"
+ },
+ {
+  "id": "mattress-label",
+  "keyword": "매트리스 제공고시",
+  "keywords": [
+   "매트리스 상품정보 제공고시",
+   "매트리스 소재 표기"
+  ],
+  "title": "매트리스 제공고시, 소재·치수·제조국 읽기",
+  "angle": "상품 30 제공고시(소재 폴리에스터·폴리우레탄, 치수, 구성, 제조자, 제조국 대한민국, 세탁 주의)를 예시로 항목 읽는 법. 다른 회사 이름 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "mattress-label",
+  "date": "2026-12-13"
+ },
+ {
+  "id": "mattress-sway",
+  "keyword": "매트리스 흔들림",
+  "keywords": [
+   "뒤척임 매트리스",
+   "같이 자는 매트리스 흔들림"
+  ],
+  "title": "매트리스 흔들림, 뒤척임이 신경 쓰일 때",
+  "angle": "짧은 구매평 \"옆에서 누가 뒤척거려도 많이 흔들리지 않아서\" 인용, 퀸 한 장 vs 슈퍼싱글 두 장 선택, 폼 경도 129.3N. 진동 차단 수치 주장 금지. 「2인용」「두 개 붙이기」 글과 겹치지 않게 흔들림 질문 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "mattress-sway",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "new-mattress-adjust",
+  "keyword": "새 매트리스 적응",
+  "keywords": [
+   "매트리스 적응 기간",
+   "새 매트리스 불편"
+  ],
+  "title": "새 매트리스 적응, 첫 2주에 확인할 것",
+  "angle": "압축 복원 약 2일, 서걱 소리 적응(hsk2*** 구매평 인용), 14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담), 수령 후 7일 교환·반품 접수. 몸의 적응 기간 수치는 사실 목록에 없으므로 쓰지 않음.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "new-mattress-adjust",
+  "date": "2026-12-13"
+ },
+ {
+  "id": "measure-room",
+  "keyword": "매트리스 사이즈 재는 법",
+  "keywords": [
+   "방 크기 매트리스",
+   "매트리스 실측"
+  ],
+  "title": "매트리스 사이즈 재는 법, 방과 보관 자리 실측",
+  "angle": "펼친 크기(길이 200cm, 폭 75/110/150cm)와 접은 크기(67cm × 21/36cm)를 기준으로 방 바닥·프레임 내부·보관 자리를 재는 순서. 방 규격 수치 지어내지 않음.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "measure-room",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "cover-zipper",
+  "keyword": "매트리스 커버 씌우는 법",
+  "keywords": [
+   "매트리스 커버 분리",
+   "지퍼 커버 매트리스"
+  ],
+  "title": "매트리스 커버 씌우는 법, 지퍼 3개 세 칸",
+  "angle": "지퍼 3개로 세 칸 분리되는 누빔 커버를 벗기고 씌우는 순서, 찬물 단독 세탁, 건조기 금지, 바닥면 미끄럼 방지 코팅 방향. 「커버 분리 세탁」 글과 겹치지 않게 씌우는 동작 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "cover-zipper",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "pet-mattress",
+  "keyword": "반려동물 매트리스",
+  "keywords": [
+   "강아지 있는 집 매트리스",
+   "매트리스 털 관리"
+  ],
+  "title": "반려동물 매트리스, 털과 얼룩 관리 기준",
+  "angle": "반려동물 전용 기능 주장 금지. 겉커버 분리 세탁, 방수 속커버 권장, 누빔 커버 실밥 걸림 단점(짧은 구매평 인용), 접어서 바닥 청소. 생활 공간 각도.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "pet-mattress",
+  "date": "2026-12-16"
+ },
+ {
+  "id": "urethane-mattress",
+  "keyword": "우레탄 매트리스",
+  "keywords": [
+   "폴리우레탄 폼 매트리스",
+   "우레탄 폼"
+  ],
+  "title": "우레탄 매트리스, 폴리우레탄 폼 표기 읽기",
+  "angle": "상품 30 제공고시 소재 폴리우레탄 100%를 예로 폼 매트리스 소재 표기 읽기, 밀도(31.30kg/m³)·경도로 구분하는 법. 3단 접이식 소재를 폴리우레탄이라고 단정하지 않음. HR폼·고탄성 단어 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "urethane-mattress",
+  "date": "2026-12-16"
+ },
+ {
+  "id": "ss-price",
+  "keyword": "슈퍼싱글 매트리스 가격",
+  "keywords": [
+   "슈퍼싱글 접이식 가격",
+   "슈퍼싱글 가격"
+  ],
+  "title": "슈퍼싱글 매트리스 가격, 7cm와 12cm 할인가",
+  "angle": "3단 슈퍼싱글 7cm 209,000원·12cm 239,000원(2026년 10월 상세페이지 할인가 기준)과 다나와 슈퍼싱글 시세(2026-10-19 조회) 표. 「3단 접이식 매트리스 가격」 글과 겹치지 않게 슈퍼싱글 한 사이즈만.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "ss-price",
+  "date": "2026-12-16"
+ },
+ {
+  "id": "queen-floor",
+  "keyword": "퀸 바닥 매트리스",
+  "keywords": [
+   "퀸 12cm 매트리스",
+   "바닥용 퀸"
+  ],
+  "title": "퀸 바닥 매트리스, 12cm 150cm 폭 정리",
+  "angle": "바닥형 12cm 퀸 150×200×12cm, 접은 150×67×36cm, 11.5kg, 269,000원. 2인 또는 성인 1인이 넓게. 「슈퍼싱글 바닥 매트리스」와 같은 구조로 퀸만.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "queen-floor-mattress",
+  "date": "2026-12-17"
+ },
+ {
+  "id": "queen-bed-7cm",
+  "keyword": "퀸 침대 매트리스",
+  "keywords": [
+   "퀸 프레임 매트리스",
+   "퀸 7cm 매트리스"
+  ],
+  "title": "퀸 침대 매트리스, 7cm 침대형을 프레임에 올릴 때",
+  "angle": "침대형 7cm 퀸 150×200×7cm, 6.5kg, 239,000원. 프레임 내부 폭 재기. 「슈퍼싱글 침대 매트리스」와 겹치지 않게 퀸만.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "queen-bed-mattress",
+  "date": "2026-12-17"
+ },
+ {
+  "id": "ss-thickness",
+  "keyword": "슈퍼싱글 매트리스 두께",
+  "keywords": [
+   "슈퍼싱글 7cm",
+   "슈퍼싱글 12cm 차이"
+  ],
+  "title": "슈퍼싱글 매트리스 두께, 7cm와 12cm 고르기",
+  "angle": "슈퍼싱글 두 옵션의 두께·무게(5kg/8kg)·접은 높이(21/36cm)·가격 차이. 성인 1인 바닥형 슈퍼싱글 권장 문구. 일반 두께 글과 겹치지 않게 슈퍼싱글 사용자 질문 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "ss-thickness",
+  "date": "2026-12-17"
+ },
+ {
+  "id": "ms-vs-ss",
+  "keyword": "멀티싱글 슈퍼싱글 차이",
+  "keywords": [
+   "75cm 110cm 매트리스",
+   "멀티싱글 슈퍼싱글 비교"
+  ],
+  "title": "멀티싱글 슈퍼싱글 차이, 폭 35cm로 고르기",
+  "angle": "폭 75 vs 110cm, 용도(체구 작은 분·아이·차박 vs 성인 1인), 무게·가격 표. 「슈퍼싱글 퀸 차이」와 같은 형식.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "ms-vs-ss",
+  "date": "2026-12-18"
+ },
+ {
+  "id": "multi-single-floor",
+  "keyword": "멀티싱글 바닥 매트리스",
+  "keywords": [
+   "75cm 바닥 매트리스",
+   "멀티싱글 12cm"
+  ],
+  "title": "멀티싱글 바닥 매트리스, 12cm 75cm 폭 쓰임새",
+  "angle": "바닥형 12cm 멀티싱글 75×200×12cm, 5.5kg, 179,000원. 아이·차박·간이침대 용도. 「멀티싱글 매트리스」와 겹치지 않게 바닥형 12cm만.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "multi-single-floor",
+  "date": "2026-12-18"
+ },
+ {
+  "id": "floor-bed-price-gap",
+  "keyword": "바닥형 침대형 가격 차이",
+  "keywords": [
+   "12cm 7cm 가격 차이",
+   "매트리스 두께별 가격"
+  ],
+  "title": "바닥형 침대형 가격 차이, 사이즈별로 얼마인가요",
+  "angle": "사이즈별 7cm·12cm 할인가 차액(멀티싱글 40,000원, 슈퍼싱글·퀸 30,000원)과 무게 차이 표. 수치 계산만 사실 목록에서.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "floor-bed-price-gap",
+  "date": "2026-12-18"
+ },
+ {
+  "id": "topper-thickness",
+  "keyword": "토퍼 두께",
+  "keywords": [
+   "토퍼 몇 cm",
+   "두꺼운 토퍼"
+  ],
+  "title": "토퍼 두께, 7cm 8cm 12cm 차이",
+  "angle": "3단 7/12cm, 떡실신 8/12cm, 양면 8cm를 표로. 메모리폼 토퍼 두께는 사실 목록에 없으므로 수치 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "topper-thickness",
+  "date": "2026-12-19"
+ },
+ {
+  "id": "topper-size",
+  "keyword": "토퍼 사이즈",
+  "keywords": [
+   "퀸 토퍼",
+   "1인용 토퍼"
+  ],
+  "title": "토퍼 사이즈, 1인용부터 퀸까지 폭 정리",
+  "angle": "떡실신 제공고시 치수(75/100/110/150cm), 3단 75/110/150cm 비교. 싱글 100cm는 떡실신에만 있음. 메모리폼 토퍼 치수는 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "topper-size",
+  "date": "2026-12-19"
+ },
+ {
+  "id": "buying-checklist",
+  "keyword": "매트리스 구매 체크리스트",
+  "keywords": [
+   "매트리스 살 때 확인",
+   "매트리스 고르기 전"
+  ],
+  "title": "매트리스 구매 체크리스트, 주문 전에 볼 7가지",
+  "angle": "사이즈·두께·밀도 표기·커버 세탁·반품 조건(7일, 왕복 36,000원)·무료체험 조건·배송(오후 1시)을 체크리스트 표로. 추천 글과 겹치지 않게 확인 순서 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "buying-checklist",
+  "date": "2026-12-19"
+ },
+ {
+  "id": "studio-budget",
+  "keyword": "자취 매트리스 예산",
+  "keywords": [
+   "자취 매트리스 가격",
+   "원룸 매트리스 예산"
+  ],
+  "title": "자취 매트리스 예산, 사이즈별 할인가로 계산",
+  "angle": "멀티싱글·슈퍼싱글 할인가와 떡실신 64,000원 비교, 반품 배송비까지 포함한 예산 표. 날짜 기준 명시, 단정 금지.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "done",
+  "slug": "studio-budget",
+  "date": "2026-12-20"
+ },
+ {
+  "id": "daily-folding",
+  "keyword": "매트리스 매일 접기",
+  "keywords": [
+   "매일 접는 매트리스",
+   "접었다 폈다 매트리스"
+  ],
+  "title": "매트리스 매일 접기, 접었다 펴도 괜찮을까",
+  "angle": "10만 회 반복 압축 시험(영구 줄음률 1%)은 접기 시험이 아니라는 점을 분명히. 접는 순서, 접은 높이, 2년 폼 교체. 「매트리스 접는 법」과 겹치지 않게 매일 쓰는 습관 질문 중심.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "daily-folding",
+  "date": "2026-12-20"
+ },
+ {
+  "id": "cover-material-compare",
+  "keyword": "매트리스 커버 소재",
+  "keywords": [
+   "텐셀 누빔 커버 차이",
+   "매트리스 겉커버 소재"
+  ],
+  "title": "매트리스 커버 소재, 누빔·텐셀·폴리에스터 비교",
+  "angle": "3단 에어론 솜 누빔, 메모리폼 토퍼 천연 텐셀, 떡실신 폴리에스터 100%, 쿨매트 듀라론 윗면을 표로. 세탁법은 제공고시 그대로. 촉감 효과 단정 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "cover-material",
+  "date": "2026-12-20"
+ },
+ {
+  "id": "pillow-size",
+  "keyword": "베개 사이즈",
+  "keywords": [
+   "경추 베개 사이즈",
+   "베개 높이 12cm 13cm 14cm"
+  ],
+  "title": "베개 사이즈, 50×70cm와 높이 3가지",
+  "angle": "정착베개 제공고시 치수 50×70cm, 낮은·보통·높은 12/13/14cm와 1,200/1,400/1,600g. 의료 표현 금지, 경추 효과 주장 금지.",
+  "category": "제품 이야기",
+  "product": 43,
+  "status": "done",
+  "slug": "pillow-size",
+  "date": "2026-12-23"
+ },
+ {
+  "id": "cervical-pillow-compare",
+  "keyword": "경추 베개 비교",
+  "keywords": [
+   "정착베개 비즈 베개 차이",
+   "경추 베개 고르기"
+  ],
+  "title": "경추 베개 비교, 높이 고정형과 비즈 조절형",
+  "angle": "정착베개(39,900원, 높이 3종) vs 거북목 경추 베개(12,900원, 비즈 양 조절, 순면 커버) 표. 효능·통증 표현 금지. 상품명 외 목디스크 단어 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 43,
+  "status": "done",
+  "slug": "cervical-pillow-compare",
+  "date": "2026-12-23"
+ },
+ {
+  "id": "high-density-topper",
+  "keyword": "고밀도 토퍼",
+  "keywords": [
+   "고밀도 메모리폼 토퍼",
+   "토퍼 밀도"
+  ],
+  "title": "고밀도 토퍼, 폼 표기로 고르는 법",
+  "angle": "엄마품 메모리폼 토퍼 \"60kg 고밀도 메모리폼\"은 상품 표기 그대로만 쓰고 단위를 해석하지 않음. 3단 접이식 31.30kg/m³(KATRI)와 표기 방식이 다르다는 점, 텐셀 겉커버·보관 고리. firm-topper·memory-foam-topper와 겹치지 않게 \"표기 읽기\" 중심.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "done",
+  "slug": "high-density-topper",
+  "date": "2026-12-21"
+ },
+ {
+  "id": "spec-reading",
+  "keyword": "매트리스 스펙 보는 법",
+  "keywords": [
+   "HR폼 표기",
+   "매트리스 사양표"
+  ],
+  "title": "매트리스 스펙 보는 법, 밀도·줄음률·경도 읽기",
+  "angle": "밀도(31.30kg/m³, KS M 6672), 영구 줄음률 1%, 경도 129.3N, 두께, 시험 기관 이름을 사양표에서 읽는 순서. HR폼·고탄성은 표기 읽는 법 키워드로만, 잠스쿨 제품을 HR폼이라 부르지 않음. 다나와 사양란 밀도 표기 11개 중 0개.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "spec-reading",
+  "date": "2026-12-21"
+ },
+ {
+  "id": "ddeok-vs-folding",
+  "keyword": "떡실신 접이식 차이",
+  "keywords": [
+   "떡실신 매트리스 3단 접이식 비교",
+   "폭신한 매트리스 탄탄한 매트리스"
+  ],
+  "title": "떡실신 접이식 차이, 쿠션감·두께·가격 비교",
+  "angle": "떡실신(8cm/12cm 제공고시 치수, 64,000원, 폭신) vs 3단 접이식(7/12cm, 139,000~269,000원, 탄탄, 31.30kg/m³) 표. 매트리스 쿠션감 비교 글과 겹치지 않게 사이즈·구성품·세탁 중심.",
+  "category": "제품 이야기",
+  "product": 30,
+  "status": "done",
+  "slug": "ddeok-vs-folding",
+  "date": "2026-12-21"
+ },
+ {
+  "id": "memory-topper-vs-folding",
+  "keyword": "메모리폼 토퍼 접이식 차이",
+  "keywords": [
+   "메모리폼 토퍼 3단 매트리스",
+   "토퍼 매트리스 고르기"
+  ],
+  "title": "메모리폼 토퍼 접이식 차이, 위에 까는지 바로 까는지",
+  "angle": "엄마품 메모리폼 토퍼(209,000원, 텐셀, 보관 고리) vs 3단 접이식(바닥에 바로, 접어서 보관). 쓰는 자리 기준 비교. 토퍼 치수는 쓰지 않음.",
+  "category": "제품 이야기",
+  "product": 40,
+  "status": "done",
+  "slug": "memory-topper-vs-folding",
+  "date": "2026-12-22"
+ },
+ {
+  "id": "double-side-vs-ddeok",
+  "keyword": "양면 매트리스 떡실신 차이",
+  "keywords": [
+   "폭신탄탄 떡실신 비교",
+   "양면 매트리스 비교"
+  ],
+  "title": "양면 매트리스 떡실신 차이, 한 면 vs 두 면",
+  "angle": "폭신탄탄 양면(109,000원, 폭신·탄탄 선택, 고정 벨트) vs 떡실신(64,000원, 폭신, 스트랩). 두 제품 모두 8cm 대표 두께. 효능 표현 금지.",
+  "category": "제품 이야기",
+  "product": 39,
+  "status": "done",
+  "slug": "double-side-vs-ddeok",
+  "date": "2026-12-22"
+ },
+ {
+  "id": "folded-size",
+  "keyword": "접이식 매트리스 접은 크기",
+  "keywords": [
+   "3단 매트리스 접으면",
+   "접은 높이"
+  ],
+  "title": "접이식 매트리스 접은 크기, 옵션별 높이와 깊이",
+  "angle": "접은 크기 폭×67cm×21/36cm 6개 옵션 표, 수납장·옷장 칸에 넣을 때 재는 법. how-to-fold·보관 글과 겹치지 않게 치수 비교 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "done",
+  "slug": "folded-size",
+  "date": "2026-12-22"
+ },
+ {
+  "id": "winter-floor",
+  "keyword": "겨울 바닥 매트리스",
+  "keywords": [
+   "겨울 매트리스",
+   "바닥 매트리스 보온"
+  ],
+  "title": "겨울 바닥 매트리스, 전기장판과 습기 관리",
+  "angle": "열에 강한 소재(전기장판·돌침대·온열 제품 사용 가능), 구매평 보온성 원문, 접어 세워 습기 관리. 온도 수치 쓰지 않음. 12월~2월에 발행.",
+  "category": "사용 팁",
+  "product": 29,
+  "status": "done",
+  "slug": "winter-floor-mattress",
+  "date": "2026-12-23"
+ },
+ {
+  "id": "single-vs-ss",
+  "keyword": "싱글 슈퍼싱글 차이",
+  "keywords": [
+   "슈퍼싱글 싱글 차이",
+   "싱글과 슈퍼싱글 차이",
+   "침대 싱글 슈퍼싱글 차이"
+  ],
+  "title": "싱글 슈퍼싱글 차이, 프레임이 100cm면 싱글",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 45회·평균 6.9위, 글에는 쓰지 않음] 싱글 100cm·슈퍼싱글 110cm, 길이는 둘 다 200cm. 3단 접이식에는 싱글이 없고 떡실신·양면에 싱글이 있다는 점, 같은 제품에서 싱글과 슈퍼싱글의 가격 표. 멀티싱글 슈퍼싱글 차이 글·싱글 매트리스 글과 겹치지 않게 100 대 110 비교만.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "done",
+  "slug": "single-vs-ss",
+  "date": "2026-12-24"
+ },
+ {
+  "id": "trifold-queen",
+  "keyword": "접이식 매트리스 퀸",
+  "keywords": [
+   "3단 접이식 퀸",
+   "퀸 접이식 매트리스 무게",
+   "퀸 매트리스 무게",
+   "매트리스 혼자 옮기기"
+  ],
+  "title": "접이식 매트리스 퀸, 혼자 접고 옮길 수 있을까",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 47회·평균 5.6위, 글에는 쓰지 않음] 퀸 6.5kg·11.5kg, 접은 150×67×21·36cm. 퀸 사이즈·퀸 바닥·퀸 침대 글과 겹치지 않게 접기·옮기기·세울 자리 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "folding-topper",
+  "keyword": "접이식 토퍼",
+  "keywords": [
+   "접이식 토퍼 매트리스",
+   "접히는 토퍼",
+   "3단 토퍼"
+  ],
+  "title": "접이식 토퍼, 매트리스 위와 바닥 중 어디에 쓰나",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 14회·평균 10.3위, 글에는 쓰지 않음] 실제 질문 「접이식 토퍼 매트리스는 어떤 용도로 쓰는 제품인가요?」에 답한다. 7cm 침대형은 침대 위, 12cm 바닥형은 바닥. 메모리폼 토퍼 접이식 차이 글과 겹치지 않게 용도 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "no-bed-room",
+  "keyword": "침대 없는 방",
+  "keywords": [
+   "원룸 침대 vs 매트리스",
+   "침대 대신 매트리스",
+   "침대 없이 자기"
+  ],
+  "title": "침대 없는 방, 바닥 잠자리 갖추는 순서",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 13회·평균 8.2위, 글에는 쓰지 않음] 바닥형 두께, 폭, 미끄럼 방지, 습기 관리, 접어 두는 자리 순서로. love***** 구매평 중 허리 언급 없는 부분만 인용.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "waist-comfort-trifold",
+  "keyword": "허리 편한 3단 접이식 매트리스",
+  "keywords": [
+   "허리에 부담 없는 매트리스",
+   "허리 편한 매트리스",
+   "허리 지지력 접이식 매트리스"
+  ],
+  "title": "허리 편한 3단 접이식 매트리스, 고를 때 볼 숫자 4가지",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 7회·평균 3.4위, 글에는 쓰지 않음] 밀도 31.30kg/m³, 경도 129.3N, 두께 7·12cm, 영구 줄음률 1%를 읽는 법. 효과·통증 표현 금지, 증상 있으면 의료진 상담. 허리 불편할 때 글·허리 편한 토퍼 글과 겹치지 않게 숫자 읽기 중심.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "trifold-structure",
+  "keyword": "접이식 매트리스 소재",
+  "keywords": [
+   "접이식 매트리스 구조",
+   "3단 매트리스 소재"
+  ],
+  "title": "접이식 매트리스 소재와 구조, 폼·커버·바닥면",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 9회·평균 1.9위, 글에는 쓰지 않음] 실제 질문 「접이식 매트리스는 어떤 구조와 소재로 만들어지나요?」에 답한다. 고밀도 폼 31.30kg/m³, 에어론 솜 누빔 커버, 지퍼 3개 세 칸 분리, 바닥면 미끄럼 방지 코팅. 커버 소재·특허 글과 겹치지 않게 한 장의 전체 구성 중심.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "single-price",
+  "keyword": "싱글 매트리스 가격",
+  "keywords": [
+   "싱글 사이즈 매트리스 가격",
+   "싱글 매트리스 추천"
+  ],
+  "title": "싱글 매트리스 가격, 100cm 옵션 4가지 비교",
+  "angle": "[수요: 서치콘솔 11/23~12/20 노출 11회·평균 6.6위, 글에는 쓰지 않음] 떡실신·양면의 싱글 8cm·12cm 옵션 가격 표. 3단 접이식은 싱글이 없어 멀티싱글·슈퍼싱글로 대신 비교. 싱글 매트리스 글과 겹치지 않게 가격 중심.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "todo"
+ },
+ {
+  "id": "value-topper",
+  "keyword": "가성비 토퍼",
+  "keywords": [
+   "토퍼 추천 가성비",
+   "저렴한 토퍼"
+  ],
+  "title": "가성비 토퍼, 가격 말고 함께 볼 4가지",
+  "angle": "떡실신·메모리폼 토퍼 옵션별 할인가와 폼·커버·보관·구매평 수를 함께 비교. 가성비 단정 금지, 기준 연월 표기.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "todo"
+ },
+ {
+  "id": "queen-topper",
+  "keyword": "퀸 토퍼",
+  "keywords": [
+   "퀸 사이즈 토퍼",
+   "퀸 메모리폼 토퍼"
+  ],
+  "title": "퀸 토퍼, 150×200cm 침대에 맞추는 법",
+  "angle": "메모리폼 토퍼 퀸 150×200×8cm와 떡실신 퀸 옵션 비교. 토퍼 사이즈 글과 겹치지 않게 퀸 침대 위 사용 중심.",
+  "category": "구매 가이드",
+  "product": 40,
+  "status": "todo"
+ },
+ {
+  "id": "floor-12cm",
+  "keyword": "12cm 매트리스",
+  "keywords": [
+   "바닥형 12cm 매트리스",
+   "12cm 토퍼"
+  ],
+  "title": "12cm 매트리스 3종, 바닥용 쿠션감과 가격 비교",
+  "angle": "3단 접이식·떡실신·양면의 12cm 바닥형 옵션을 쿠션감·보관·가격 표로 비교.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "budget-100k",
+  "keyword": "10만원대 매트리스",
+  "keywords": [
+   "10만원대 접이식 매트리스",
+   "20만원 이하 매트리스"
+  ],
+  "title": "10만원대 매트리스, 예산 안에서 고를 수 있는 옵션",
+  "angle": "발행일의 사실 목록 판매가로 10만원대 옵션만 표로. 다나와 시세(2026-10-19 조회)는 범위만. 가성비 단정 금지.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "hr-foam-label",
+  "keyword": "HR폼 매트리스",
+  "keywords": [
+   "고탄성 매트리스",
+   "고탄성폼 고밀도폼 차이"
+  ],
+  "title": "HR폼 매트리스 표기, 밀도와 경도로 읽는 법",
+  "angle": "표기 이름보다 밀도·경도·압축 시험 숫자를 보는 법. 잠스쿨 제품을 HR폼·고탄성이라고 부르지 않는다. 다나와 사양란 밀도 표기 11개 중 0개.",
+  "category": "제품 이야기",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "trifold-single",
+  "keyword": "접이식 매트리스 싱글",
+  "keywords": [
+   "3단 접이식 싱글",
+   "싱글 100cm 매트리스"
+  ],
+  "title": "접이식 매트리스 싱글, 75cm와 110cm 사이에서 고르기",
+  "angle": "3단 접이식에는 싱글(100cm)이 없다는 점을 먼저 답하고 멀티싱글 75·슈퍼싱글 110 비교. 100cm가 꼭 필요하면 떡실신·양면 싱글 옵션과 가격.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "studio-layout",
+  "keyword": "원룸 매트리스 배치",
+  "keywords": [
+   "원룸 매트리스",
+   "원룸 접이식 매트리스"
+  ],
+  "title": "원룸 매트리스 배치, 낮과 밤 자리 나누기",
+  "angle": "펼친 크기와 접은 크기(깊이 67cm)로 낮·밤 자리 계산, 소파 활용. 자취방·예산·사이즈 재는 법 글과 겹치지 않게 배치 중심.",
+  "category": "생활 공간",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "ttok-price",
+  "keyword": "떡실신 매트리스 가격",
+  "keywords": [
+   "떡실신 매트리스 할인",
+   "떡실신 퀸 가격"
+  ],
+  "title": "떡실신 매트리스 가격, 8개 옵션 한 표로",
+  "angle": "8cm·12cm × 멀티싱글·싱글·슈퍼싱글·퀸 정가와 할인가 표, 두께·폭을 바꿀 때 무엇이 달라지는지. 계산한 차액 숫자는 사실 목록에 없으면 쓰지 않음.",
+  "category": "구매 가이드",
+  "product": 30,
+  "status": "todo"
+ },
+ {
+  "id": "double-side-price",
+  "keyword": "양면 매트리스 가격",
+  "keywords": [
+   "폭신탄탄 매트리스 가격",
+   "양면 매트리스 퀸"
+  ],
+  "title": "양면 매트리스 가격, 두께와 폭으로 고르기",
+  "angle": "8cm·12cm × 싱글·슈퍼싱글·퀸 정가와 할인가 표, 고정 벨트 구성, 어떤 옵션이 어떤 방에 맞는지.",
+  "category": "구매 가이드",
+  "product": 39,
+  "status": "todo"
+ },
+ {
+  "id": "double-side-thickness",
+  "keyword": "양면 매트리스 두께",
+  "keywords": [
+   "양면 매트리스 8cm 12cm",
+   "폭탄 매트리스 두께"
+  ],
+  "title": "양면 매트리스 두께, 8cm와 12cm 중 고르기",
+  "angle": "침대형 8cm·바닥형 12cm 용도, 뒤집어 쓰기, 싱글이 있다는 점. 가격 글과 겹치지 않게 두께·까는 자리 중심.",
+  "category": "제품 이야기",
+  "product": 39,
+  "status": "todo"
+ },
+ {
+  "id": "double-side-vs-folding",
+  "keyword": "양면 매트리스 접이식 차이",
+  "keywords": [
+   "폭탄 매트리스 3단 접이식 비교",
+   "양면 매트리스 비교"
+  ],
+  "title": "양면 매트리스 접이식 차이, 뒤집을까 접을까",
+  "angle": "양면(폭신·탄탄 두 면, 고정 벨트) vs 3단 접이식(세 칸 접힘, 접은 깊이 67cm) 표 비교.",
+  "category": "제품 이야기",
+  "product": 39,
+  "status": "todo"
+ },
+ {
+  "id": "memory-topper-vs-ddeok",
+  "keyword": "메모리폼 토퍼 떡실신 차이",
+  "keywords": [
+   "엄마품 떡실신 비교",
+   "푹신한 토퍼 비교"
+  ],
+  "title": "메모리폼 토퍼 떡실신 차이, 소재와 가격 비교",
+  "angle": "60kg 고밀도 메모리폼·텐셀 vs 폴리우레탄 폼·폴리에스터 커버, 옵션별 가격, 보관 고리·스트랩.",
+  "category": "제품 이야기",
+  "product": 40,
+  "status": "todo"
+ },
+ {
+  "id": "package-contents",
+  "keyword": "매트리스 구성품",
+  "keywords": [
+   "매트리스 박스 구성",
+   "매트리스 받으면"
+  ],
+  "title": "매트리스 구성품, 받으면 들어 있는 것",
+  "angle": "3단(누빔 커버, 이벤트 기간 방수 속커버), 떡실신 제공고시(본품+겉커버 무료 증정, 완전방수 속커버 추가), 정착베개(속통+겉커버+방수 속커버+더스트백), 다리베개(폼+겉커버+생활방수 속커버). 압축 포장·복원 약 2일.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "list-vs-sale",
+  "keyword": "매트리스 정가 할인가",
+  "keywords": [
+   "매트리스 할인율",
+   "매트리스 이벤트 가격"
+  ],
+  "title": "매트리스 정가 할인가, 제품별 가격표 한 장",
+  "angle": "3단 6개 옵션·떡실신·양면·메모리폼 토퍼의 정가/할인가 표(발행일의 사실 목록 판매가, 기준 연월 명시). 계산한 차액·할인율 숫자는 쓰지 않음(사실 목록 밖 수치).",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "cs-inquiry",
+  "keyword": "매트리스 AS 문의",
+  "keywords": [
+   "매트리스 고객센터",
+   "매트리스 폼 교체 신청"
+  ],
+  "title": "매트리스 AS 문의, 접수 순서와 운영 시간",
+  "angle": "고객센터 010-9610-8868 평일 09:00~17:00, 교환·반품 7일 이내 접수, 2년 폼 무상 교체, 하자 무료. 매트리스 보증 글과 겹치지 않게 문의 절차 중심. 네이버 톡톡·카카오 채널은 정착베개 제공고시에만 있으니 그 범위로만.",
+  "category": "구매 가이드",
+  "product": 29,
+  "status": "todo"
+ },
+ {
+  "id": "cool-mat-size",
+  "keyword": "쿨매트 사이즈",
+  "keywords": [
+   "듀라론 쿨매트 사이즈",
+   "쿨매트 퀸"
+  ],
+  "title": "쿨매트 사이즈, 매트리스 폭에 맞춰 고르기",
+  "angle": "듀라론 쿨매트 제공고시 치수 멀티싱글 75×200, 슈퍼싱글 110×200, 퀸 150×200cm와 3단 접이식 폭이 같다는 점. 가격은 발행일 사실 목록의 옵션별 판매가로. 냉감 수치 쓰지 않음. 계절상 대기열 맨 끝.",
+  "category": "구매 가이드",
+  "product": 44,
+  "status": "todo"
+ }
 ]

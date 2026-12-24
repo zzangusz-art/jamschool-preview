@@ -57,7 +57,7 @@ for (const p of posts) {
   if (prod && !new RegExp(`product-${prod.id}\\.html`).test(p.body)) info.push(`「${p.title}」이 상품 「${prod.short}」과 같은 검색어 → 본문에 product-${prod.id}.html 링크를 넣으면 상품 페이지와 서로 밀어 줌`);
 }
 // ⑥ 대기열 소진
-const perDay = 3, daysLeft = Math.floor(todo.length / perDay);
+const perDay = 2, daysLeft = Math.floor(todo.length / perDay);
 const runOut = addDays(date, daysLeft);
 (daysLeft <= 7 ? warn : info).push(`대기열 남은 주제 ${todo.length}편 — 하루 ${perDay}편이면 ${runOut} 무렵 소진${daysLeft <= 7 ? '. 새 주제를 _topics.json 에 추가해야 자동 발행이 이어짐' : ''}`);
 // ⑧ 썸네일 사진 겹침·남은 사진
