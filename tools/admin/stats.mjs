@@ -116,12 +116,12 @@ function howOf(q, p, ua, sf) {
   const pc = device(ua) === 'PC';
   if (sf === 'none') return p === '/' ? (pc ? 'PC 주소 입력·즐겨찾기(첫 화면)' : '휴대폰 주소 입력·즐겨찾기(첫 화면)')
     : (pc ? 'PC 주소창·저장한 링크(상품·글 페이지)' : '휴대폰 앱·문자에서 연 링크(상품·글 페이지)');
-  if (sf === 'cross-site') return '출처를 숨긴 다른 사이트';
+  if (sf === 'cross-site') return HIDDEN;
   if (sf === 'same-origin' || sf === 'same-site') return '사이트 안 이동(주소 없음)';
   if (sf === null) return pc ? '주소 입력·즐겨찾기 등' : '주소 입력·즐겨찾기·문자 등';
   return sendsFetchMeta(ua) ? AUTO : '구형 브라우저(표시 없음)';
 }
-const AUTO = '자동 접속 의심(브라우저 표시 없음)';
+const AUTO = '자동 접속 의심(브라우저 표시 없음)', HIDDEN = '출처를 숨긴 다른 사이트';
 // 예전 기록의 '알 수 없음'(2026-11-20~12-18)은 표시가 없던 요청 — 읽을 때 이름만 바꿔 보여 준다(파일은 그대로)
 const OLD_UNKNOWN = '브라우저 표시 없음(자동 접속 의심·구형 브라우저)';
 
@@ -158,6 +158,14 @@ export function orderSource(src, ua = '', selfHost = 'jamschool.kr') {
 // 한 줄 설명(엑셀·알림·처리 기록): 네이버 검색 · 검색어 '접이식 매트리스' · 네이버 광고·쇼핑
 export const srcText = t => !t ? '' : [t.group, t.kw ? `검색어 '${t.kw}'` : '', t.host && !/검색$/.test(t.group) ? t.host : '', t.camp, t.ad && !t.group.includes(t.ad) ? t.ad : '', t.how].filter(Boolean).join(' · ');
 
+// Gemini 추정(2026-12-28): Gemini 웹은 이전 주소를 숨겨 '출처를 숨긴 다른 사이트'로 들어오지만, 답변의 출처 링크에 인용한 문장 표시(#:~:text=…)가 붙어 있다.
+//   주소의 # 뒤는 서버로 오지 않으므로 페이지 스크립트(build.mjs TRACK_JS)가 '표시 있음'만 /api/t {e:'ai_cite'} 로 알린다(인용 문장은 보내지 않음).
+//   방금 '출처를 숨긴 다른 사이트'로 센 그 방문일 때만 1번 센다 → 숨긴 방문 수를 넘지 않고, 메신저로 공유된 '강조 표시 링크'(주소 입력으로 들어옴)는 빠진다
+//   'AI 답변' 합계에는 넣지 않는다(다른 서비스도 같은 표시를 쓸 수 있어 추정). Claude 웹은 표시가 없어 나눌 수 없다
+export const GUESS_FROM = '2026-12-28';
+const hiddenNow = new Map();   // 방문자 해시 → 숨긴 방문으로 센 시각(메모리에만, 5분)
+const GUESS_MS = 5 * 60e3;
+
 // 페이지 보기 1건(serve.mjs 가 html 200 응답 때 부른다)
 export function countPage(req, pathname, selfHost) {
   try {
@@ -172,13 +180,15 @@ export function countPage(req, pathname, selfHost) {
     const m = p.match(/^\/product-(\d+)$/); if (m) { d.products[m[1]] = d.products[m[1]] || { views: 0, buy: 0 }; d.products[m[1]].views++; }
     const id = crypto.createHash('sha256').update(d._salt + clientIp(req) + ua).digest('base64url').slice(0, 16);
     const utm = (() => { try { return new URL(req.url, 'http://x').searchParams.get('utm_source') || ''; } catch { return ''; } })();
-    const s = source(String(req.headers.referer || ''), selfHost, utm);
+    const s = source(String(req.headers.referer || ''), selfHost, utm); let hid = false;
     // 자동 접속 의심(요즘 브라우저 이름표인데 Sec-Fetch-Site 가 없음): 방문자 숫자는 지금처럼 세고, 몇 명·어느 기기인지 따로 남긴다(2026-12-18)
     const auto = !req.headers['sec-fetch-site'] && sendsFetchMeta(ua) && !IN_APP.some(([re]) => re.test(ua));   // 앱 안 브라우저는 빼고(보수적으로)
     if (auto) { const a = d.auto || (d.auto = { pv: 0, uv: 0, devices: {} }); a.pv++; if (!d._set.has(id)) { a.uv++; inc(a.devices, device(ua)); } }
     if (!d._set.has(id)) { d._set.add(id); d.uv++; inc(d.devices, device(ua)); }
     if (s) { d.entries++; inc(d.sources, s.group); if (s.host) inc(s.group === 'AI 답변' ? d.ai : d.refs, s.host); }
-    if (s && s.group === '직접 방문') { const x = d.direct || (d.direct = { how: {}, land: {} }); inc(x.how, directHow(req, ua, p)); inc(x.land, p); }
+    if (s && s.group === '직접 방문') { const x = d.direct || (d.direct = { how: {}, land: {} }); const how = directHow(req, ua, p); inc(x.how, how); inc(x.land, p); if (how === HIDDEN) hid = true; }
+    hiddenNow.delete(id);   // 마지막으로 연 페이지 기준
+    if (hid) { const now = Date.now(); hiddenNow.set(id, now); if (hiddenNow.size > 500) for (const [k, t] of hiddenNow) if (now - t > GUESS_MS) hiddenNow.delete(k); }
     touch();
   } catch { /* 집계 실패가 페이지를 막지 않게 */ }
 }
@@ -191,7 +201,14 @@ export function countEvent(req, body) {
   if (!ua || BOT_RE.test(ua)) return;
   const ip = clientIp(req), now = Date.now(), r = rate.get(ip) || { n: 0, t: now };
   if (now - r.t > 60e3) { r.n = 0; r.t = now; } if (++r.n > 60) return; rate.set(ip, r);   // 1분 60건 넘으면 무시
-  const e = String(body.e || ''); if (!EVENTS.has(e)) return;
+  const e = String(body.e || '');
+  if (e === 'ai_cite') {   // 인용 문장 표시가 붙은 링크로 들어옴 → 방금 센 숨긴 방문이면 Gemini 추정 1번
+    const d = day(), id = crypto.createHash('sha256').update(d._salt + ip + ua).digest('base64url').slice(0, 16), t = hiddenNow.get(id);
+    hiddenNow.delete(id);
+    if (t && now - t < GUESS_MS) { inc(d.aiGuess || (d.aiGuess = {}), 'Gemini'); touch(); }
+    return;
+  }
+  if (!EVENTS.has(e)) return;
   const d = day(); inc(d.events, e);
   const pid = /^\d{1,4}$/.test(String(body.id || '')) ? String(body.id) : '';
   if (pid && (e === 'buy_click' || e === 'cart_click')) { d.products[pid] = d.products[pid] || { views: 0, buy: 0 }; d.products[pid].buy++; }
@@ -246,17 +263,17 @@ export function summary(n = 7, offset = 0) {
     list.push(d || { date, pv: 0, uv: 0, entries: 0, pages: {}, sources: {}, refs: {}, ai: {}, devices: {}, bots: {}, events: {}, products: {}, orders: { n: 0, sum: 0, items: {}, pay: {} } });
   }
   const add = (a, b) => { for (const [k, v] of Object.entries(b || {})) a[k] = (a[k] || 0) + v; return a; };
-  const tot = { pv: 0, uv: 0, entries: 0, pages: {}, sources: {}, refs: {}, ai: {}, devices: {}, bots: {}, events: {}, products: {}, orders: { n: 0, sum: 0, items: {}, pay: {} }, direct: { how: {}, land: {} }, auto: { pv: 0, uv: 0, devices: {} } };
+  const tot = { pv: 0, uv: 0, entries: 0, pages: {}, sources: {}, refs: {}, ai: {}, devices: {}, bots: {}, events: {}, products: {}, orders: { n: 0, sum: 0, items: {}, pay: {} }, direct: { how: {}, land: {} }, auto: { pv: 0, uv: 0, devices: {} }, aiGuess: {} };
   for (const d of list) {
     tot.pv += d.pv; tot.uv += d.uv; tot.entries += d.entries;
     if (d.direct) { add(tot.direct.how, d.direct.how); add(tot.direct.land, d.direct.land); }
     if (d.auto) { tot.auto.pv += d.auto.pv; tot.auto.uv += d.auto.uv; add(tot.auto.devices, d.auto.devices); }
-    for (const k of ['pages', 'sources', 'refs', 'ai', 'devices', 'bots', 'events']) add(tot[k], d[k]);
+    for (const k of ['pages', 'sources', 'refs', 'ai', 'aiGuess', 'devices', 'bots', 'events']) add(tot[k], d[k]);
     for (const [id, p] of Object.entries(d.products || {})) { tot.products[id] = tot.products[id] || { views: 0, buy: 0 }; tot.products[id].views += p.views; tot.products[id].buy += p.buy; }
     tot.orders.n += d.orders.n; tot.orders.sum += d.orders.sum; add(tot.orders.items, d.orders.items); add(tot.orders.pay, d.orders.pay);
   }
   // directFrom: 직접 방문 자세히를 모으기 시작한 날(이 기간 안에서 처음 기록이 있는 날)
   //   autoFrom: 자동 접속 의심을 따로 세기 시작한 날
   const df = list.find(d => d.direct), af = list.find(d => d.auto);
-  return { days: list.map(d => ({ date: d.date, pv: d.pv, uv: d.uv, entries: d.entries, ai: Object.values(d.ai || {}).reduce((a, b) => a + b, 0), aiBy: d.ai || {}, orders: d.orders.n, events: d.events, sources: d.sources || {}, devices: d.devices || {}, direct: d.direct || null, auto: d.auto || null })), total: tot, persistent: persistent(), ordersSince: since, directFrom: df ? df.date : '', autoFrom: af ? af.date : '' };
+  return { days: list.map(d => ({ date: d.date, pv: d.pv, uv: d.uv, entries: d.entries, ai: Object.values(d.ai || {}).reduce((a, b) => a + b, 0), aiBy: d.ai || {}, aiGuess: d.aiGuess || {}, orders: d.orders.n, events: d.events, sources: d.sources || {}, devices: d.devices || {}, direct: d.direct || null, auto: d.auto || null })), total: tot, persistent: persistent(), ordersSince: since, directFrom: df ? df.date : '', autoFrom: af ? af.date : '', guessFrom: GUESS_FROM };
 }

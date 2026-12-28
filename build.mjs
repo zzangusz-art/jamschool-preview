@@ -40,6 +40,10 @@ const SRC_JS = `try{var P=location.pathname;if(!/checkout|order-complete/.test(P
 var Q=location.search||'',T=/[?&](utm_|gclid|gbraid|wbraid|fbclid|NaPm|n_media|n_query|ttclid)/i.test(Q),N=!sessionStorage.getItem('jam_s');sessionStorage.setItem('jam_s','1');
 if(N||X||T){var S={};try{S=JSON.parse(localStorage.getItem('jam_src')||'{}')||{}}catch(x){}var now=Date.now(),old=function(t,d){return!t||!(now-t.at<d*864e5)},E={ref:X?R.slice(0,300):'',q:Q.slice(0,300),land:P.slice(0,120),at:now};
 if(old(S.first,90))S.first=E;if(X||T||old(S.last,30))S.last=E;S.sess=E;if(N)S.n=(S.n||0)+1;localStorage.setItem('jam_src',JSON.stringify(S))}}}catch(x){}`;
+// 인용 표시 알림(2026-12-28): 이전 주소도 꼬리표도 없는데 주소 끝에 인용한 문장 표시(#:~:text=)가 있으면 '있음'만 /api/t 로(문장은 안 보냄).
+//   브라우저가 location.hash 에서는 이 표시를 지우므로 performance 의 처음 연 주소에서 본다. 세는 규칙은 tools/admin/stats.mjs(Gemini 추정)
+const CITE_JS = `try{if(own&&navigator.sendBeacon&&!document.referrer&&!/[?&](utm_|gclid|gbraid|wbraid|fbclid|NaPm|n_media|n_query|ttclid)/i.test(location.search)){var nv=performance.getEntriesByType('navigation')[0];
+if(nv&&nv.type==='navigate'&&nv.name.indexOf(':~:text=')>0)navigator.sendBeacon('/api/t',new Blob([JSON.stringify({e:'ai_cite'})],{type:'application/json'}))}}catch(x){}`;
 const TRACK_JS = `<script>(function(){var w=window,own=!/github\\.io$/.test(location.hostname);w.dataLayer=w.dataLayer||[];var pid=(location.pathname.match(/product-(\\d+)/)||[])[1];
 function send(n,p){w.dataLayer.push(Object.assign({event:'jam_'+n},p));if(typeof w.gtag==='function')w.gtag('event','jam_'+n,p);if(own&&navigator.sendBeacon)try{navigator.sendBeacon('/api/t',new Blob([JSON.stringify({e:n,id:pid})],{type:'application/json'}))}catch(x){}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a)return;var h=a.getAttribute('href')||'',id=a.id||'',t=(a.textContent||'').replace(/\\s+/g,' ').trim().slice(0,40);
@@ -47,6 +51,7 @@ if(/smartstore\\.naver\\.com/.test(h))send('store_click',{link_url:h,label:t});e
 else if(/kakao/.test(h))send('kakao_click',{link_url:h});else if(/jamschool\\.co\\.kr/.test(h))send('mall_click',{link_url:h,label:t});
 else if(/^(pd-buy|pd-npay|pd-kpay|bb-buy|sh-buy)$/.test(id))send('buy_click',{label:t});else if(id==='sh-cart')send('cart_click',{label:t});
 else if(a.closest('.post-midcta'))send('blog_mid_click',{link_url:h});else if(a.closest('.post-cta'))send('blog_end_click',{link_url:h});},true);
+${CITE_JS}
 ${SRC_JS}})();</script>`;
 // 광고 픽셀(메타·카카오·구글 광고 전환·네이버 전환): 운영 주소(jamschool.kr)에서만 켠다. 페이지 보기는 자동, 상품 보기·장바구니·주문서·구매는 window.jamAd(종류, 값)로
 //   종류: view(상품 상세) · cart(장바구니 담기, ui.js) · checkout(주문서 제출, checkout.js) · purchase(결제 완료, complete.js — 주문번호당 한 번)

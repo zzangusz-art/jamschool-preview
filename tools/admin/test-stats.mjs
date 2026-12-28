@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-stats-'));
 delete process.env.DATA_DIR; process.env.STATS_DIR = TMP;
-const { countPage, summary, directHow, sendsFetchMeta } = await import('./stats.mjs');
+const { countPage, countEvent, summary, directHow, sendsFetchMeta } = await import('./stats.mjs');
 let n = 0; const ok = s => console.log('ok', ++n, s);
 const UA = {
   pc: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36',
@@ -93,6 +93,20 @@ try {
   assert.deepEqual(o.direct.how, { 'PC 주소 입력·즐겨찾기': 1, '브라우저 표시 없음(자동 접속 의심·구형 브라우저)': 3 });
   assert.equal(JSON.parse(fs.readFileSync(path.join(TMP, y + '.json'), 'utf8')).sources['캠페인(perplexity)'], 3);
   ok('지난 기록: 캠페인(perplexity) 3·OpenAI 주소 2 → AI 답변, 알 수 없음 → 브라우저 표시 없음(파일은 그대로)');
+
+  // 6) Gemini 추정(12-28): 방금 '출처를 숨긴 다른 사이트'로 센 방문 + 인용 표시 알림일 때만 1번. AI 답변 합계는 그대로
+  const g0 = summary(1).total, G = () => summary(1).total.aiGuess.Gemini || 0, HID = '출처를 숨긴 다른 사이트';
+  const visit = (ipn, h, url = '/product-29.html') => { const r = { url, headers: { 'user-agent': UA.pc, ...h }, socket: { remoteAddress: ipn } }; countPage(r, url.split('?')[0], 'jamschool.kr'); return () => countEvent({ headers: { 'user-agent': UA.pc, 'sec-fetch-site': 'same-origin' }, socket: { remoteAddress: ipn } }, { e: 'ai_cite' }); };
+  const c1 = visit('10.8.0.1', { 'sec-fetch-site': 'cross-site' }); assert.equal(G(), 0); c1(); assert.equal(G(), 1);
+  c1(); assert.equal(G(), 1);                                                                    // 같은 방문을 두 번 알려도 1번
+  visit('10.8.0.2', { 'sec-fetch-site': 'none' })(); assert.equal(G(), 1);                        // 메신저로 공유된 강조 표시 링크(주소 입력)는 아님
+  visit('10.8.0.3', { 'sec-fetch-site': 'cross-site', referer: 'https://www.google.com/' })(); assert.equal(G(), 1);   // 구글 검색·AI 개요는 구글로
+  visit('10.8.0.4', { 'sec-fetch-site': 'cross-site' });                                          // Claude 웹: 숨긴 방문만 늘고 알림 없음
+  visit('10.8.0.5', { 'sec-fetch-site': 'cross-site' }); visit('10.8.0.5', { 'sec-fetch-site': 'same-origin', referer: 'https://jamschool.kr/product-29' })(); assert.equal(G(), 1);   // 다른 페이지로 옮긴 뒤의 알림은 버림
+  const g1 = summary(1).total;
+  assert.equal(g1.direct.how[HID] - (g0.direct.how[HID] || 0), 3); assert.deepEqual(g1.ai, g0.ai); assert.equal(g1.sources['AI 답변'], g0.sources['AI 답변']); assert.deepEqual(g1.events, g0.events);
+  assert.deepEqual(summary(1).days[0].aiGuess, { Gemini: 1 }); assert.deepEqual(summary(2).days[0].aiGuess, {}); assert.equal(summary(1).guessFrom, '2026-12-28');
+  ok('Gemini 추정: 숨긴 방문 3번 중 인용 표시 1번만, 두 번 알림·주소 입력·구글·옮긴 뒤 알림은 안 셈, AI 답변·클릭 집계는 그대로');
 } finally { fs.rmSync(TMP, { recursive: true, force: true }); }
 console.log(`\n방문 집계 시험 ${n}개 통과`);
 process.exit(0);
