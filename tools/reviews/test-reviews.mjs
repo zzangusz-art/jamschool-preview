@@ -2,6 +2,7 @@
 //   저장된 데이터(content/reviews)에 개인정보·주문번호가 없는지, 요약과 개수가 맞는지, API 거르기·정렬·찾기·쪽 나누기가 맞는지
 //   한 목록(잠스쿨이 고른 BEST → 홈페이지 손님 → 스마트스토어, 겹치는 글 한 번만), 숨긴 스마트스토어 글, 손님 구매평 쓰기(구매 확인·승인 대기·사진)
 //   시험은 임시 폴더(구매평 복사본·DATA_DIR)에서 돌린다 — 실제 데이터는 건드리지 않는다
+//   BEST 구매평은 어드민이 바꾸는 content/site.json 대신 고정 자료(tools/fixed-site.mjs)를 쓴다
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +13,7 @@ import { query, one, handleReviews, connect, ssUpload, ssInfo, countsOf, topicsO
 import * as SITE from './site.mjs';
 import { parseSs, recCmp } from './ss-rows.mjs';
 import { xlsx, zip, readXlsx } from '../admin/xlsx.mjs';
+import { fixSite } from '../fixed-site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), SRC = path.join(ROOT, 'content', 'reviews');
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-rv-')), DIR = path.join(TMP, 'reviews-src');
@@ -19,7 +21,12 @@ fs.cpSync(SRC, DIR, { recursive: true }); fs.rmSync(path.join(DIR, 'hidden.json'
 process.env.REVIEWS_DIR = DIR; process.env.DATA_DIR = path.join(TMP, 'data');
 let n = 0; const ok = s => console.log('ok', ++n, s);
 const S = JSON.parse(fs.readFileSync(path.join(DIR, 'summary.json'), 'utf8')), T = JSON.parse(fs.readFileSync(path.join(DIR, 'topics.json'), 'utf8'));
-global.window = {}; await import(pathToUrl(path.join(ROOT, 'assets/js/data.js')));
+// 어드민에서 고른 것처럼 BEST 를 꾸민다: data.js 처음 값과 다른 목록·순서(서버가 어드민 값을 쓰는지 보려고), 3단은 스마트스토어와 겹치는 글 2개 + 안 겹치는 글 1개
+const SS29 = JSON.parse(fs.readFileSync(path.join(DIR, '29.json'), 'utf8')).filter(x => x.s === 5 && x.t.length > 40);
+const FIX = { blocks: { REVIEWS: [{ pid: 29, id: 'best****', text: SS29[7].t }, { pid: 30, id: 'soft****', text: '시험용 떡실신 BEST 구매평입니다. 폭신해서 좋아요.' },
+  { pid: 29, id: 'test****', opt: '퀸 · 12cm', text: '시험용 3단 BEST 구매평입니다. 스마트스토어에는 없는 글이에요.' }, { pid: 29, id: 'pick****', text: SS29[2].t }] } };
+const FIXED = fixSite(FIX);
+global.window = { JAM_OVERRIDES: FIX }; await import(pathToUrl(path.join(ROOT, 'assets/js/data.js')));
 function pathToUrl(p) { return 'file:///' + p.replace(/\\/g, '/'); }
 const ids = window.JAM.PRODUCTS.map(p => String(p.id));
 const ssOf = pid => JSON.parse(fs.readFileSync(path.join(DIR, `${pid}.json`), 'utf8'));
@@ -63,7 +70,7 @@ try {
 
   // 3) 한 목록: 잠스쿨이 고른 BEST 가 맨 앞(어드민 순서 그대로), 스마트스토어에 같은 글이 있으면 한 번만
   const P29 = PICKS(29), m = Q('pid=29&n=30').body;
-  assert.ok(P29.length > 0, '3단 BEST 구매평이 있어야 시험이 뜻이 있다');
+  assert.equal(P29.length, 3, '3단 BEST 구매평이 있어야 시험이 뜻이 있다'); assert.ok(FIXED.used() > 0, '고정 자료(fixed-site.mjs)를 읽지 않음');
   assert.deepEqual(m.items.slice(0, P29.length).map(x => x.t), P29.map(r => r.text));
   assert.ok(m.items.slice(0, P29.length).every(x => x.pk && x.b && x.s === 5));
   assert.equal(m.total, expTotal(29));

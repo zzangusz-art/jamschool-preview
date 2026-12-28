@@ -1,12 +1,14 @@
 // 홈페이지 결제 서버(tools/pay/seedpay.mjs) 시험 — 씨드페이먼츠 응답을 흉내 내 실제 결제 없이 흐름을 확인한다
 //   node tools/pay/test-pay.mjs
 // 가짜 가맹점 키·가짜 텔레그램 토큰·임시 폴더만 쓰고, 씨드페이먼츠·텔레그램으로는 아무 요청도 보내지 않는다(fetch 를 바꿔 끼움).
+// 상품 값은 어드민이 바꾸는 content/site.json 대신 고정 자료(tools/fixed-site.mjs)를 쓴다.
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
+import { fixSite, ORDER_SITE } from '../fixed-site.mjs';
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-pay-'));
 process.env.DATA_DIR = TMP;
@@ -17,6 +19,7 @@ process.env.CANONICAL_HOST = 'jamschool.kr';
 process.env.NOTIFY_TELEGRAM_TOKEN = '123456789:TEST-ONLY-' + crypto.randomBytes(8).toString('hex');
 process.env.NOTIFY_TELEGRAM_CHAT_ID = '-1001234567890';
 const KEY = process.env.SEEDPAY_MERCHANT_KEY, MID = process.env.SEEDPAY_MID, TG = process.env.NOTIFY_TELEGRAM_TOKEN, CHAT = process.env.NOTIFY_TELEGRAM_CHAT_ID;
+const FIXED = fixSite(ORDER_SITE);
 const PAY = await import('./seedpay.mjs');
 const NOTIFY = await import('./notify.mjs');
 // 알림 로그는 화면에 찍지 않고 모아서 확인한다
@@ -92,7 +95,7 @@ const won = v => `${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}원`;
 // 2. 준비: 금액은 서버 계산(3단 바닥형 슈퍼싱글 239,000 + 정착베개 39,900×2), hashString = mid + ediDate + goodsAmt + 가맹점 키
 let f;
 {
-  const r = await readyOrder(); f = r.fields;
+  const r = await readyOrder(); f = r.fields; assert.ok(FIXED.used() > 0, '고정 자료(fixed-site.mjs)를 읽지 않음');
   const J = PAY._test.siteData(), expect = J.OPTIONS_29.price['12-SS'] + J.PRODUCTS.find(p => p.id === 43).price * 2;
   assert.equal(f.goodsAmt, String(expect)); assert.equal(f.mid, MID); assert.equal(f.method, 'CARD'); assert.equal(f.ordNo, r.moid); assert.equal(f.mbsReserved, r.moid);
   assert.equal(f.hashString, sha(MID + f.ediDate + f.goodsAmt + KEY)); assert.match(f.ediDate, /^\d{14}$/);
