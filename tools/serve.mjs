@@ -25,13 +25,13 @@ const INDEX = process.env.SITE_NOINDEX !== '1';
 const HOST = (process.env.CANONICAL_HOST || '').trim().toLowerCase();
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.tsv': 'text/tab-separated-values; charset=utf-8', '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
   '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff2': 'font/woff2', '.woff': 'font/woff', '.pdf': 'application/pdf',
 };
 const TEXT = /^(text\/|application\/(json|xml)|image\/svg)/;
-// 캐시: 페이지·사이트맵·RSS·robots 는 매번 확인(Cloudflare 가 오래 들고 있지 않게), js·css 1시간, 사진·영상·글꼴 7일
-const cacheFor = type => /^text\/(html|plain)|application\/(xml|json)/.test(type) ? 'no-cache' : /javascript|text\/css/.test(type) ? 'public, max-age=3600' : 'public, max-age=604800';
+// 캐시: 페이지·사이트맵·RSS·robots·상품 피드(feed/google.tsv)는 매번 확인(Cloudflare 가 오래 들고 있지 않게), js·css 1시간, 사진·영상·글꼴 7일
+const cacheFor = type => /^text\/(html|plain|tab-separated-values)|application\/(xml|json)/.test(type) ? 'no-cache' : /javascript|text\/css/.test(type) ? 'public, max-age=3600' : 'public, max-age=604800';
 if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error(`${ROOT}/index.html 없음 — 먼저 npm run build`); process.exit(1); }
 
 // URL → 파일(폴더면 index.html, 확장자 없으면 .html). ROOT 밖은 거절
@@ -100,7 +100,7 @@ http.createServer(async (req, res) => {
   const type = TYPES[path.extname(f.abs).toLowerCase()] || 'application/octet-stream';
   if (req.method === 'GET' && type.startsWith('text/html')) countPage(req, url.split('?')[0], HOST || 'jamschool.kr');
   const headers = { 'Content-Type': type, 'Last-Modified': f.st.mtime.toUTCString(), 'Accept-Ranges': 'bytes',
-    'Cache-Control': cacheFor(type) };
+    'Cache-Control': cacheFor(type), ...(type.startsWith('text/tab-separated-values') ? { 'X-Robots-Tag': 'noindex' } : {}) };   // 상품 피드는 판매자 센터용 — 검색 결과에는 안 나오게
   const since = Date.parse(req.headers['if-modified-since'] || '');
   if (since && since >= Math.floor(f.st.mtimeMs / 1000) * 1000) { res.writeHead(304, headers); res.end(); return; }
   const size = f.st.size;

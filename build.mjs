@@ -126,7 +126,7 @@ const wr = (p, s) => {
 const walk = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
 const IMGS = walk('assets/img');
 const WEBP = new Set(IMGS.filter(f => f.endsWith('.webp')));
-const noWebp = IMGS.filter(f => /\.(jpe?g|png)$/i.test(f) && !WEBP.has(f.replace(/\.(jpe?g|png)$/i, '.webp')));
+const noWebp = IMGS.filter(f => /\.(jpe?g|png)$/i.test(f) && !f.startsWith('assets/img/feed/') && !WEBP.has(f.replace(/\.(jpe?g|png)$/i, '.webp')));
 
 // 어드민에서 고친 상품 값(content/site.json): 빌드(vm)와 각 페이지(window.JAM_OVERRIDES)에 똑같이 넣는다
 const OVERRIDES = fs.existsSync(path.join(ROOT, 'content/site.json')) ? JSON.parse(rd('content/site.json')) : {};
@@ -463,11 +463,37 @@ function mainHTML(p) {
 <div class="buybar" id="buybar"><button class="icon-btn pd-wish" type="button" data-wish="${p.id}" aria-pressed="false" aria-label="찜하기">${R.ICON.heart}</button><a class="buybar__rv" href="#reviews"><span>구매평</span><b>${p.reviews.toLocaleString('ko-KR')}</b></a><button class="btn btn--primary" type="button" id="bb-buy">구매하기</button></div>
 <div class="layer sheet" id="buy" role="dialog" aria-modal="true" aria-labelledby="buy-t" aria-hidden="true" hidden><div class="layer__dim"></div><div class="sheet__box"><div class="sheet__grip" aria-hidden="true"></div><div class="drawer__head" style="border:0"><h2 id="buy-t">옵션 선택</h2><button class="icon-btn" type="button" data-close aria-label="닫기">${svg('i-x')}</button></div><div class="drawer__body" id="buy-slot"></div><div class="drawer__foot"><div class="pd-btns" style="margin:0"><button class="btn btn--line" type="button" id="sh-cart">장바구니</button><button class="btn btn--primary" type="button" id="sh-buy">구매하기</button></div></div></div></div>`;
 }
+// 옵션 조합 → 판매 단위 한 줄씩(번호·사이즈·색상·사진·주소). 구조화 데이터(hasVariant)와 구글 쇼핑 피드(feed/google.tsv)가 같이 쓴다 — 번호(sku = 피드 id)는 광고 기록이 이어지므로 형식을 바꾸지 말 것
+const variants = p => {
+  const o = OPT.of(p); if (!o) return [];
+  const isColor = g => g.values.some(v => v.hex) || /색|컬러|color/i.test(g.name);
+  const cg = o.groups.findIndex(isColor), other = o.groups.map((g, i) => i).filter(i => i !== cg);
+  const lab = (c, i) => { const v = o.groups[i].values.find(x => x.id === c.vals[i]); return v.label + (v.sub ? ' ' + String(v.sub).replace(/\s*×\s*/g, '×') : ''); };
+  return OPT.combos(o.groups).map(v => OPT.info(p, v)).filter(Boolean).map(c => {
+    const sku = `JAM-${p.id}-${c.vals.join('-')}`, size = other.map(i => lab(c, i)).join(' '), color = cg >= 0 ? lab(c, cg) : '';
+    return { ...c, sku, size, color, url: `${SITE}product-${p.id}.html?opt=${encodeURIComponent(sku)}`, photo: variantPhoto(p, o, c, cg, size, color) };
+  });
+};
+// 옵션 사진: ① 어드민에서 옵션에 연결한 사진 ② 아래 표(첫 사진의 색이 다르거나 글자·로고가 있는 상품) ③ 상품 첫 사진.
+//   구글 쇼핑은 다른 색 사진·글자나 로고를 얹은 사진을 거절한다. null = 그 색이 보이는 사진이 없음 → 피드에서 뺀다(어드민에서 옵션에 사진을 연결하면 자동으로 들어감)
+const PIMG = 'assets/img/products/', FIMG = 'assets/img/feed/';
+const VARIANT_PHOTO = {
+  30: { 네이비: PIMG + '30/ss-02.jpg', 아이보리: PIMG + '30/ss-02.jpg' },   // 세 색이 나란히 있는 사진(한 색만 찍은 사진이 아직 없음)
+  36: { 아이보리: PIMG + '36/08.jpg' },
+  37: { 머스터드: PIMG + '37/09.jpg', 스카이블루: PIMG + '37/09.jpg', 아이보리: PIMG + '37/08.jpg' },
+  38: { 머스터드: FIMG + '38-mustard.jpg', 브라운: FIMG + '38-brown.jpg', 오렌지: FIMG + '38-orange.jpg', 코랄핑크: FIMG + '38-coralpink.jpg', 퍼플: FIMG + '38-purple.jpg', 스카이블루: FIMG + '38-skyblue.jpg', 핫핑크: null },
+  41: { '슬림형 베이지': FIMG + '41-slim-beige.jpg', '슬림형 핑크': FIMG + '41-slim-pink.jpg', '와이드형 베이지': FIMG + '41-wide-beige.jpg', '와이드형 핑크': FIMG + '41-wide-pink.jpg' },
+};
+function variantPhoto(p, o, c, cg, size, color) {
+  if (o.groups.some((g, i) => { const v = g.values.find(x => x.id === c.vals[i]); return v.img != null && p.imgs[v.img]; })) return c.img;
+  const t = VARIANT_PHOTO[p.id] || {}, k = [`${size} ${color}`, color].find(x => x in t);
+  return k ? t[k] : c.img;
+}
 function productLD(p) {
   const url = SITE + `product-${p.id}.html`;
   // 배송·반품 정보는 모든 판매 조건(Offer)에 붙인다(구글 판매자 정보 권장 항목)
   const sell = { availability: 'https://schema.org/InStock', url, seller: { '@id': SITE + '#org' }, shippingDetails: SHIPPING, hasMerchantReturnPolicy: returnPolicy(p.cat === 'mattress' ? 36000 : 0) };
-  const o = OPT.of(p), combos = o ? OPT.combos(o.groups).map(v => OPT.info(p, v)).filter(Boolean) : [], live = combos.filter(c => !c.off);
+  const o = OPT.of(p), combos = variants(p), live = combos.filter(c => !c.off);
   const offers = o && live.length
     ? { '@type': 'AggregateOffer', priceCurrency: 'KRW', lowPrice: Math.min(...live.map(c => c.price)), highPrice: Math.max(...live.map(c => c.price)), offerCount: live.length, ...sell }
     : { '@type': 'Offer', priceCurrency: 'KRW', price: p.price, ...sell };
@@ -481,16 +507,13 @@ function productLD(p) {
   };
   // 옵션(사이즈·두께·색상 등)이 있는 상품: ProductGroup + 조합마다 변형(hasVariant) — 'OO 슈퍼싱글 가격' 같은 질문에 옵션 가격이 바로 잡히게
   if (o && combos.length) {
-    const isColor = g => g.values.some(v => v.hex) || /색|컬러|color/i.test(g.name);
-    const cg = o.groups.findIndex(isColor), other = o.groups.map((g, i) => i).filter(i => i !== cg);
-    const lab = (c, i) => { const v = o.groups[i].values.find(x => x.id === c.vals[i]); return v.label + (v.sub ? ' ' + String(v.sub).replace(/\s*×\s*/g, '×') : ''); };
     Object.assign(prod, {
-      '@type': 'ProductGroup', productGroupID: `JAM-${p.id}`, variesBy: [...(other.length ? ['https://schema.org/size'] : []), ...(cg >= 0 ? ['https://schema.org/color'] : [])],
+      '@type': 'ProductGroup', productGroupID: `JAM-${p.id}`, variesBy: [...(combos[0].size ? ['https://schema.org/size'] : []), ...(combos[0].color ? ['https://schema.org/color'] : [])],
       hasVariant: combos.slice(0, 60).map(c => ({
-        '@type': 'Product', '@id': `${url}#v-${c.vals.join('-')}`, sku: `JAM-${p.id}-${c.vals.join('-')}`,
-        name: `${p.name} ${c.label.replace(/ \/ /g, ' ')}`, ...(other.length ? { size: other.map(i => lab(c, i)).join(' ') } : {}), ...(cg >= 0 ? { color: lab(c, cg) } : {}),
-        image: SITE + c.img,
-        offers: { '@type': 'Offer', priceCurrency: 'KRW', price: c.price, ...sell, ...(c.off ? { availability: 'https://schema.org/OutOfStock' } : {}) },
+        '@type': 'Product', '@id': `${url}#v-${c.vals.join('-')}`, sku: c.sku,
+        name: `${p.name} ${c.label.replace(/ \/ /g, ' ')}`, ...(c.size ? { size: c.size } : {}), ...(c.color ? { color: c.color } : {}),
+        image: SITE + (c.photo || c.img),
+        offers: { '@type': 'Offer', priceCurrency: 'KRW', price: c.price, ...sell, url: c.url, ...(c.off ? { availability: 'https://schema.org/OutOfStock' } : {}) },
       })),
     });
   }
@@ -652,6 +675,30 @@ for (const [file, title, desc] of [
   ['privacy.html', '개인정보처리방침 | 잠스쿨 공식 홈페이지', '잠스쿨 공식 홈페이지(jamschool.kr) 개인정보처리방침'],
 ]) page(file, { title, desc, bodyclass: 'page-legal', main: rd(`src/pages/${file}`), js: [] });
 console.log('shop pages: shop.html, cart.html, checkout.html, order-complete.html, terms.html, privacy.html');
+
+// ───────── 구글 쇼핑 상품 피드(2026-12-29 광고 대행 요청): https://jamschool.kr/feed/google.tsv — 구글 판매자 센터가 매일 가져간다
+// 옵션 1개 = 1줄. 어드민에서 가격·품절·상품을 고치면 다시 빌드되므로 늘 화면 가격과 같다. price = 정가, sale_price = 판매가(할인 중일 때만)
+{
+  const cell = s => String(s ?? '').replace(/["\t\r\n]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+  const tidy = s => String(s).replace(/_/g, ' ').replace(/^잠스쿨\s+/, '').replace(/(\d)\s*[xX×]\s*(?=\d)/g, '$1×').replace(/\((cm)\)/g, '$1');
+  // 설명: 상품 요약에서 특정 옵션에만 맞는 치수(8cm·20cm 높이)는 뺀다
+  const about = p => { const a = p.summary.split(' · '), b = a.filter(x => !/\d\s*cm/.test(x)); return (b.length ? b.join(', ') : p.summary.replace(/\d+\s*cm(\s*높이)?\s*/g, '')).trim(); };
+  const COLS = ['id', 'item_group_id', 'title', 'description', 'link', 'image_link', 'price', 'sale_price', 'availability', 'brand', 'condition', 'size', 'color', 'identifier_exists'];
+  const rows = [], skipped = [];
+  for (const p of PRODUCTS) {
+    const vs = variants(p);
+    for (const c of vs.length ? vs : [{ sku: `JAM-${p.id}`, size: '', color: '', price: p.price, list: p.list, off: false, url: `${SITE}product-${p.id}.html`, photo: p.imgs[0] }]) {
+      if (!(c.price > 0)) continue;
+      if (!c.photo) { skipped.push(`${c.sku}(${c.color})`); continue; }
+      const size = tidy(c.size), color = tidy(c.color), opt = [size, color].filter(Boolean);
+      rows.push([c.sku, vs.length ? `JAM-${p.id}` : '', [p.name, ...opt].join(' '), `${p.name}. ${about(p)}.${opt.length ? ` 옵션: ${opt.join(', ')}.` : ''}`, c.url, encodeURI(SITE + c.photo),
+        `${Math.max(c.list || 0, c.price)} KRW`, c.list > c.price ? `${c.price} KRW` : '', c.off ? 'out_of_stock' : 'in_stock', p.brand || '잠스쿨', 'new', size, color, 'no'].map(cell).join('\t'));
+    }
+  }
+  fs.mkdirSync(path.join(ROOT, 'feed'), { recursive: true });
+  wr('feed/google.tsv', [COLS.join('\t'), ...rows].join('\n') + '\n');
+  console.log(`feed: google.tsv ${rows.length}줄${skipped.length ? ` · 색상 사진이 없어 뺀 옵션 ${skipped.length}개: ${skipped.join(', ')}` : ''}`);
+}
 
 // ───────── sitemap / robots / llms.txt
 

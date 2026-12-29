@@ -54,6 +54,17 @@
       });
     });
   }
+  // 고른 옵션의 정가(삭선)·할인율·할인가
+  function showPrice(x) {
+    priceEl.textContent = won(x.price);
+    $('.pd-price__now .from')?.remove();
+    // 정가를 비운(할인 없는) 조합은 삭선·할인율을 숨긴다
+    const disc = x.list > x.price;
+    $('.pd-price__list').innerHTML = disc ? `<span class="sr-only">정가</span>${won(x.list)}` : '';
+    $('.pd-price__list').hidden = !disc;
+    $('.pd-price__now .rate').textContent = disc ? `${RENDER.rateOf(x.list, x.price)}%` : '';
+    $('.pd-price__now .rate').hidden = !disc;
+  }
   if (o) {
     $$('.pd-opt [role="radiogroup"]').forEach(g => {
       const gi = o.groups.findIndex(x => `po-${x.id}-g` === g.id), bs = $$('[role="radio"]', g).filter(b => !b.disabled);
@@ -76,17 +87,11 @@
           const x = inf(st);
           if (!x || x.off) { toast('품절된 옵션입니다. 다른 옵션을 골라 주세요.'); return; }
           const f = sel.find(y => y.key === x.key);
-          if (f) { f.qty = Math.min(99, f.qty + 1); toast('이미 고른 옵션이라 수량을 1개 늘렸습니다.'); }
-          else sel.push({ key: x.key, vals: x.vals, qty: 1 });
-          // 고른 옵션의 정가(삭선)·할인율·할인가
-          priceEl.textContent = won(x.price);
-          $('.pd-price__now .from')?.remove();
-          // 정가를 비운(할인 없는) 조합은 삭선·할인율을 숨긴다
-          const disc = x.list > x.price;
-          $('.pd-price__list').innerHTML = disc ? `<span class="sr-only">정가</span>${won(x.list)}` : '';
-          $('.pd-price__list').hidden = !disc;
-          $('.pd-price__now .rate').textContent = disc ? `${RENDER.rateOf(x.list, x.price)}%` : '';
-          $('.pd-price__now .rate').hidden = !disc;
+          // 주소(?opt=)로 미리 담긴 옵션은 손님이 직접 고르면 그것으로 바꾼다(모르고 2개를 사지 않게)
+          if (f && f.auto) { f.auto = false; toast('선택하신 옵션이 담겨 있습니다.'); }
+          else if (f) { f.qty = Math.min(99, f.qty + 1); toast('이미 고른 옵션이라 수량을 1개 늘렸습니다.'); }
+          else { const a = sel.findIndex(y => y.auto); if (a >= 0) sel.splice(a, 1); sel.push({ key: x.key, vals: x.vals, qty: 1 }); }
+          showPrice(x);
           // 첫 묶음은 두고 나머지는 다음 선택을 위해 비운다
           o.groups.forEach((gr, i) => { if (!i) return; st[i] = null; $$(`#po-${CSS.escape(gr.id)}-g [role="radio"]`).forEach(y => y.setAttribute('aria-checked', 'false')); });
           groupPrices();
@@ -98,12 +103,24 @@
         }
       }
     });
+    // 옵션을 고른 채로 여는 주소: product-29.html?opt=JAM-29-12-Q-gray (구글 쇼핑 피드·구조화 데이터가 쓰는 번호 — build.mjs variants)
+    //   직접 고른 것과 같은 모습: 선택 목록에 1개 담기고 가격·사진이 그 옵션 것으로. 품절 옵션은 가격만 보이고 담지 않는다. 없는 번호는 무시
+    const want = OPT.parse(p, (new URLSearchParams(location.search).get('opt') || '').replace(/^JAM-/i, ''));
+    if (want) {
+      st[0] = want.vals[0];
+      $$(`#po-${CSS.escape(o.groups[0].id)}-g [role="radio"]`).forEach(b => { const on = b.dataset.v === st[0]; b.setAttribute('aria-checked', on); if (!b.disabled) b.tabIndex = on ? 0 : -1; });
+      showPrice(want);
+      const pv = o.groups.map((g, i) => g.values.find(v => v.id === want.vals[i])).filter(v => v.img != null && p.imgs[v.img]).pop();
+      if (pv) goto(pv.img, false);
+      if (want.off) $('#pd-hint').textContent = `${want.label} 옵션은 품절입니다. 다른 옵션을 골라 주세요.`;
+      else sel.push({ key: want.key, vals: want.vals, qty: 1, auto: true });
+    }
     groupPrices();
     $('#pd-sel').addEventListener('click', e => {
       const row = e.target.closest('.pd-sel__row'); if (!row) return;
       const it = sel.find(x => x.key === row.dataset.key);
       const q = e.target.closest('[data-sq]');
-      if (q) { it.qty = Math.max(1, Math.min(99, it.qty + +q.dataset.sq)); renderSel(); }
+      if (q) { it.auto = false; it.qty = Math.max(1, Math.min(99, it.qty + +q.dataset.sq)); renderSel(); }
       if (e.target.closest('[data-sdel]')) { sel.splice(sel.indexOf(it), 1); renderSel(); }
     });
     renderSel();

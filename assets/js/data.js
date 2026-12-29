@@ -385,13 +385,13 @@
     },
     names: (o, sep) => { const n = o.groups.map(g => g.name); return sep ? josa(n.join(sep), '을', '를') : n.length === 1 ? josa(n[0], '을', '를') : josa(n[0], '과', '와') + ' ' + josa(n.slice(1).join(', '), '을', '를'); },
   };
-  // 3단 기본 옵션(위 OPTIONS_29 에서): 두께·사이즈는 가격이 달라지고 색상은 같다. 아이보리는 9번째 사진
+  // 3단 기본 옵션(위 OPTIONS_29 에서): 두께·사이즈는 가격이 달라지고 색상은 같다. 아이보리는 6번째 사진
   { const p29 = PRODUCTS.find(p => p.id === 29);
     if (p29) p29.opts = {
       groups: [
         { id: 't', name: '두께', note: '침대 위엔 7cm, 바닥엔 12cm', price: true, values: OPTIONS_29.thickness.map(t => ({ id: t.id, label: t.label, sub: t.sub })) },
         { id: 's', name: '사이즈', note: '폭 × 길이 200cm', price: true, values: OPTIONS_29.size.map(s => ({ id: s.id, label: s.label, sub: `${s.w} × 200` })) },
-        { id: 'c', name: '색상', note: '', price: false, values: OPTIONS_29.color.map(c => ({ id: c.id, label: c.label, hex: c.hex, ...(c.id === 'ivory' ? { img: 8 } : {}) })) },
+        { id: 'c', name: '색상', note: '', price: false, values: OPTIONS_29.color.map(c => ({ id: c.id, label: c.label, hex: c.hex, ...(c.id === 'ivory' ? { img: 5 } : {}) })) },
       ],
       prices: Object.fromEntries(Object.keys(OPTIONS_29.price).map(k => [k, { price: OPTIONS_29.price[k], list: OPTIONS_29.list[k] }])),
     }; }

@@ -18,7 +18,7 @@ await ok('3단 기본 옵션 = 예전 가격표(두께×사이즈 6개 × 색상
     const x = J.OPT.parse(P29, `29-${t.id}-${s.id}-${c.id}`);
     assert.equal(x.price, O.price[`${t.id}-${s.id}`]); assert.equal(x.list, O.list[`${t.id}-${s.id}`]);
     assert.equal(x.label, `${t.label} ${t.sub} / ${s.label} ${s.w}×200 / ${c.label}`);
-    assert.equal(x.img, c.id === 'ivory' ? P29.imgs[8] : P29.imgs[0]);
+    assert.equal(x.img, c.id === 'ivory' ? P29.imgs[5] : P29.imgs[0]);
   }
   assert.equal(P29.price, 139000); assert.equal(P29.list, 269000); assert.equal(P29.from, true);
   assert.equal(J.OPT.parse(P29, '29-12-XX-gray'), null); assert.equal(J.OPT.parse(P29, '30-12-SS-gray'), null);
