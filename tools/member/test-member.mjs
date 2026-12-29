@@ -1,5 +1,6 @@
 // 홈페이지 회원·적립금 시험 — node tools/member/test-member.mjs
 //   임시 폴더(DATA_DIR)·가짜 가맹점 키만 쓰고, 씨드페이먼츠로는 아무 요청도 보내지 않는다(fetch 를 바꿔 끼움)
+//   상품 값은 어드민이 바꾸는 content/site.json 대신 고정 자료(tools/fixed-site.mjs)를 쓴다
 //   가입·로그인·쿠키·찾기·탈퇴, 주문서 적립금(잡아 둠 → 승인 차감 / 실패 풀림), 배송 완료 7일 뒤 적립, 부분 환불 회수, 전체 취소 돌려줌, 회원 API
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -7,11 +8,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { Readable } from 'node:stream';
+import { fixSite, ORDER_SITE } from '../fixed-site.mjs';
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-mem-'));
 Object.assign(process.env, { DATA_DIR: TMP, SEEDPAY_MID: 'testmid00m', SEEDPAY_MERCHANT_KEY: 'TEST-ONLY-KEY-' + crypto.randomBytes(8).toString('hex'), CANONICAL_HOST: 'jamschool.kr' });
 delete process.env.SEEDPAY_ENV; delete process.env.NOTIFY_TELEGRAM_TOKEN; delete process.env.SESSION_SECRET; delete process.env.SOLAPI_API_KEY;
 const KEY = process.env.SEEDPAY_MERCHANT_KEY, MID = process.env.SEEDPAY_MID;
+const FIXED = fixSite(ORDER_SITE);
 const M = await import('./store.mjs');
 const PAY = await import('../pay/seedpay.mjs');
 const { handleMember } = await import('./api.mjs');
@@ -90,9 +93,15 @@ try {
 
   // 4) 주문서 적립금: 규칙 확인 → 잡아 둠 → 결제창 금액 = 주문 금액 - 적립금
   M.adjust(m1.id, 5000, '시험 지급', admin);
-  const total = PAY._test.siteData().PRODUCTS.find(p => p.id === 43).price * 2;
+  const total = PAY._test.siteData().PRODUCTS.find(p => p.id === 43).price * 2; assert.ok(FIXED.used() > 0, '고정 자료(fixed-site.mjs)를 읽지 않음');
   const H = (c = cookie2) => ({ 'content-type': 'application/json', cookie: c });
   assert.equal((await pay('POST', '/api/pay/ready', { ...ORDER, points: 3000 }, { 'content-type': 'application/json' })).code, 401, '로그인 없이 적립금');
+  // 로그인 쿠키를 꾸며도 401, 금액이 이상하면 할인 0원 — 로그인 없이는 한 푼도 못 쓴다
+  const [cp, cs] = cookie2.slice('jam_m='.length).split('.'), late = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(cp, 'base64url')), e: Date.now() + 9e9 })).toString('base64url');
+  for (const [why, c] of [['표시 쿠키만', 'jam_mn=1'], ['서명 없음', `jam_m=${cp}`], ['서명 위조', `jam_m=${cp}.${'A'.repeat(cs.length)}`], ['내용 바꾸고 서명 재사용', `jam_m=${late}.${cs}`], ['비밀번호 바꾸기 전 쿠키', cookie]])
+    assert.equal((await pay('POST', '/api/pay/ready', { ...ORDER, points: 3000 }, H(c))).code, 401, why);
+  for (const points of [-3000, 3000.5, '1e4', { a: 1 }, true]) { const z = await pay('POST', '/api/pay/ready', { ...ORDER, points }, { 'content-type': 'application/json' }); assert.equal(+z.json.fields.goodsAmt, total, `적립금 ${JSON.stringify(points)}`); }
+  assert.equal(M.available(M.get(m1.id)), 5000, '회원 적립금 그대로');
   assert.match((await pay('POST', '/api/pay/ready', { ...ORDER, points: 500 }, H())).json.error, /1,000원 이상/);
   assert.match((await pay('POST', '/api/pay/ready', { ...ORDER, points: 9000 }, H())).json.error, /쓸 수 있는 적립금보다/);
   const r1 = await pay('POST', '/api/pay/ready', { ...ORDER, points: 3000 }, H());
@@ -104,7 +113,7 @@ try {
   let mm = M.get(m1.id); assert.equal(mm.points, 2000); assert.deepEqual(Object.keys(mm.holds), []); assert.equal(mm.log[0].type, 'use');
   // 비회원 주문은 그대로
   const g = await pay('POST', '/api/pay/ready', ORDER, { 'content-type': 'application/json' }); assert.equal(+g.json.fields.goodsAmt, total); assert.ok(!order(g.json.moid).member);
-  ok(`주문서 적립금: 로그인 없으면 401·1,000원 미만·보유보다 많으면 거절, 3,000원 쓰면 결제창 ${total - 3000}원·잡아 둠 → 승인 때 차감(5,000→2,000), 비회원 주문 그대로`);
+  ok(`주문서 적립금: 로그인 없거나 쿠키를 꾸미면 401·1,000원 미만·보유보다 많으면 거절, 3,000원 쓰면 결제창 ${total - 3000}원·잡아 둠 → 승인 때 차감(5,000→2,000), 비회원 주문 그대로`);
 
   // 5) 결제 실패 → 잡아 둔 적립금 풀림
   const r2 = await pay('POST', '/api/pay/ready', { ...ORDER, points: 1500 }, H());

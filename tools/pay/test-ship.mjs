@@ -1,9 +1,11 @@
 // 발송(날짜별 목록·일괄 발송·택배/3PL 엑셀)·시험 기록 정리 시험 — node tools/pay/test-ship.mjs
+//   3PL 품목명에 쓰는 옵션 이름은 어드민이 바꾸는 content/site.json 대신 고정 자료(tools/fixed-site.mjs)를 쓴다
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import assert from 'node:assert/strict';
+import { fixSite, ORDER_SITE } from '../fixed-site.mjs';
 
 const T = fs.mkdtempSync(path.join(os.tmpdir(), 'jam-ship-'));
 process.env.ORDERS_DIR = path.join(T, 'orders'); process.env.STATS_DIR = path.join(T, 'analytics');
@@ -31,6 +33,7 @@ const ready = mk(10, 'ready', { name: '결제중' });
 mk(5 * 60, 'ready', { name: '버려진' });
 fs.writeFileSync(path.join(process.env.ORDERS_DIR, 'settings.json'), JSON.stringify({ enabled: true }));
 
+const FIXED = fixSite(ORDER_SITE);
 const PAY = await import('./seedpay.mjs');
 const { shipExport } = await import('./ship-export.mjs');
 const STATS = await import('../admin/stats.mjs');
@@ -80,6 +83,7 @@ assert.deepEqual(p3.slice(1).map(r => r[7]).sort(), ['3단 매트리스 바닥�
 const fu = cells(unzip(shipExport(orders, 'full', ctx).buf)['xl/worksheets/sheet1.xml']);
 assert.equal(fu[0].length, 26); assert.equal(fu[0][4], '배송 단계'); assert.equal(fu[0][25], '유입 경로');   // 11-26 유입 경로 열 추가
 const cs = cells(unzip(shipExport(orders, 'courier', ctx).buf)['xl/worksheets/sheet1.xml']); assert.equal(cs[0][10], '송하인명'); assert.equal(fu.find(r => r[15] === '오늘손님')[9], 214800);
+assert.ok(FIXED.used() > 0, '고정 자료(fixed-site.mjs)를 읽지 않음');
 ok('택배 접수용(주문 1줄·전화 하이픈·우편번호 08502·제주 표시·송하인)·3PL 발주서(샘플 열·상품 1개 1줄·품목명·판매처 표시)·전체 정보(배송 단계·송장·환불), 결제 완료만');
 
 // 3) 일괄 발송·되돌리기
