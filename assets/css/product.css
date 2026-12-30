@@ -86,6 +86,8 @@
 .wrap--narrow { max-width: calc(880px + var(--gutter) * 2); }
 .pd-h2 { font-size: clamp(22px, 5vw, 28px); margin-bottom: 20px; }
 .pd-h3 { margin: 32px 0 12px; font-size: 18px; }
+.fit-tbl { margin-top: 16px; } .fit-tbl th { max-width: none; } .fit-tbl td:last-child { white-space: nowrap; }
+.fit-no { display: grid; gap: 8px; } .fit-no a { text-decoration: underline; }
 
 /* 상세 이미지 */
 .dt-wrap { position: relative; margin: 0 calc(var(--gutter) * -1); }

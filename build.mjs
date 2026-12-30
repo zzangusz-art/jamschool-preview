@@ -444,6 +444,34 @@ function qnaHTML(p) {
   const list = p.id === 29 ? FAQ : FAQ.filter(f => f.c === 'ship');
   return `<div class="acc">${R.faqHTML(list, 'pq')}</div>`;
 }
+// 고객 상황별 답(SIO, 2026-12-30): 자주 묻는 상황 질문에 맞는 옵션·가격·맞지 않는 경우를 글자로. 값은 옵션표(O)에서 가져와 어드민에서 가격을 고치면 같이 바뀐다
+//   llms.txt 도 같은 문답(fitQA)을 쓴다. 통증·치료 효과처럼 읽히는 말은 넣지 않는다
+const fitQA = () => {
+  const w = k => won(O.price[k]), kg = k => O.weight[k];
+  return [
+    { q: '자취방 바닥에서 매일 쓰려면 어떤 옵션이 맞나요?', a: `침대 없이 바닥에서 혼자 매일 잔다면 바닥형 12cm 슈퍼싱글이 맞습니다. 펼치면 110×200cm, 접으면 110×${O.depthFolded}×${O.folded['12']}cm라 낮에는 접어서 자리를 비울 수 있습니다. 커버는 지퍼로 세 칸을 따로 분리해 세탁합니다. 판매가는 ${w('12-SS')}입니다.` },
+    { q: '허리가 신경 쓰이는데 이 제품이 맞을까요?', a: '너무 푹신한 느낌보다 탄탄한 쪽을 찾는 분께 맞는 제품입니다. 폼 밀도는 31.30kg/m³, 경도는 129.3N입니다(KATRI 시험). 느낌은 체형과 자는 자세에 따라 다르고, 통증을 치료하거나 줄여 주는 제품은 아닙니다. 증상이 이어지면 진료를 먼저 받아 주세요.' },
+    { q: '접히는 부분이 배기지는 않나요?', a: '세 칸으로 나뉘어 칸 사이에 접히는 선이 있습니다. 불편하지 않다는 구매평이 있지만 느끼는 정도는 사람마다 다릅니다. 걱정된다면 14일 무료체험(기간 한정, 반품 왕복 배송비 고객 부담) 조건을 확인하고 직접 누워 보세요.' },
+    { q: '바닥에 깔아 두면 눅눅해지지 않나요?', a: '바닥에 계속 펴 두면 밑면에 습기가 머물 수 있습니다. 일어난 뒤 접어서 세워 두고 방을 환기해 주세요. 제품이 습기나 곰팡이를 막아 주는 것은 아닙니다.' },
+    { q: '이사할 때 혼자 옮길 수 있나요?', a: `무게는 바닥형 슈퍼싱글 ${kg('12-SS')}kg, 침대형 슈퍼싱글 ${kg('7-SS')}kg입니다. 바닥형 퀸은 ${kg('12-Q')}kg이고 접어도 폭이 150cm라 옮길 때 더 번거롭습니다.` },
+  ];
+};
+function fitHTML(p) {
+  if (p.id !== 29) return '';
+  const rows = [
+    ['바닥에서 혼자 매일', '바닥형 12cm 슈퍼싱글', '12-SS'], ['침대 프레임 위에 혼자', '침대형 7cm 슈퍼싱글', '7-SS'],
+    ['체구가 작거나 간이용으로', '바닥형 12cm 멀티싱글', '12-MS'], ['둘이 쓰거나 혼자 넓게', '바닥형 12cm 퀸', '12-Q'],
+  ];
+  const P39 = PRODUCTS.find(x => x.id === 39), P30 = PRODUCTS.find(x => x.id === 30);
+  return `<section class="pd-sec" id="fit" aria-labelledby="fit-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="fit-t">내 상황에는 어떤 옵션이 맞나요?</h2>
+    <p>바닥에 바로 깔면 <b>바닥형 12cm</b>, 침대 위에 올리면 <b>침대형 7cm</b>를 고르세요.</p>
+    <table class="info-tbl fit-tbl"><caption class="sr-only">상황별로 맞는 옵션과 판매가</caption><thead><tr><th scope="col">내 상황</th><th scope="col">고를 옵션</th><th scope="col">판매가</th></tr></thead><tbody>${rows.map(([a, b, k]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${won(O.price[k])}</td></tr>`).join('')}</tbody></table>
+    ${fitQA().map(f => `<h3 class="pd-h3">${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('\n    ')}
+    <h3 class="pd-h3">이런 분께는 다른 제품이 더 맞을 수 있습니다</h3>
+    <ul class="fit-no"><li>폭 100cm 싱글이 필요한 분: 이 제품에는 100cm가 없습니다.${P39 ? ` <a href="product-39.html">${esc(P39.short)}</a>에 있습니다.` : ''}</li><li>몸을 감싸는 폭신함이 좋은 분:${P30 ? ` <a href="product-30.html">${esc(P30.short)}</a>를 먼저 보세요. 보관 방식은 상품 페이지에서 확인해 주세요.` : ' 폭신한 제품을 먼저 보세요.'}</li></ul>
+    <p class="note" style="margin-top:14px">판매가는 공식 홈페이지 기준이며 바뀔 수 있습니다.</p>
+  </div></section>`;
+}
 function mainHTML(p) {
   const related = PRODUCTS.filter(x => x.id !== p.id).slice(0, 4);
   const cat = p.cat === 'mattress' ? '매트리스' : '침구·건강용품';
@@ -454,6 +482,7 @@ function mainHTML(p) {
   </div>
   <nav class="pd-tabs" aria-label="상품 정보 메뉴"><div class="wrap"><a href="#detail" aria-current="true">상세정보</a><a href="#spec">제품 정보</a><a href="#reviews">구매평 <small>${p.reviews.toLocaleString('ko-KR')}</small></a><a href="#qna">Q&amp;A</a><a href="#ship">배송·교환</a></div></nav>
   <section class="pd-sec" id="detail" aria-labelledby="detail-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="detail-t">상세정보</h2>${keysHTML(p)}<div class="dt-wrap" id="dt-wrap">${detailHTML(p)}</div></div></section>
+  ${fitHTML(p)}
   <section class="pd-sec" id="spec" aria-labelledby="spec-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="spec-t">제품 정보</h2>${specHTML(p)}</div></section>
   <section class="pd-sec" id="reviews" aria-labelledby="reviews-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="reviews-t">구매평</h2>${reviewsHTMLp(p)}</div></section>
   <section class="pd-sec" id="qna" aria-labelledby="qna-t"><div class="wrap wrap--narrow"><h2 class="pd-h2" id="qna-t">자주 묻는 질문</h2>${qnaHTML(p)}</div></section>
@@ -811,6 +840,9 @@ ${PRODUCTS.filter(p => RV.stats(p.id) && RV.stats(p.id).topics.length).map(p => 
 
 ## 그 밖의 제품 (전체 목록 ${SITE}shop.html)
 ${PRODUCTS.slice(1).map(p => `- ${p.name}${p.brand ? `(${p.brand} 브랜드, 잠스쿨 판매)` : ''}: ${p.summary}. ${won(p.price)}. ${SITE}product-${p.id}.html`).join('\n')}
+
+## 상황별로 맞는 옵션 (3단 접이식 매트리스, ${SITE}product-29.html#fit)
+${fitQA().map(f => `- Q. ${f.q}\n  A. ${f.a}`).join('\n')}
 
 ## 자주 묻는 질문 (요약, 전체 ${SITE}#faq)
 ${FAQ.map(f => `- Q. ${f.q}\n  A. ${f.a.join(' ')}`).join('\n')}
