@@ -2393,7 +2393,9 @@
   "angle": "8cm·12cm × 멀티싱글·싱글·슈퍼싱글·퀸 정가와 할인가 표, 두께·폭을 바꿀 때 무엇이 달라지는지. 계산한 차액 숫자는 사실 목록에 없으면 쓰지 않음.",
   "category": "구매 가이드",
   "product": 30,
-  "status": "todo"
+  "status": "done",
+  "slug": "ttok-price",
+  "date": "2026-12-31"
  },
  {
   "id": "double-side-price",
